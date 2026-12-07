@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-07T15:02:51.045Z",
-  "total": 138,
+  "generatedAt": "2026-12-07T15:05:44.851Z",
+  "total": 141,
   "perDay": [
     0,
     0,
@@ -91,9 +91,30 @@
     6,
     0,
     0,
-    4
+    7
   ],
   "commits": [
+    {
+      "repo": "portfolio",
+      "sha": "99c3209",
+      "message": "chore: atualiza retrato do git",
+      "date": "2026-12-07T15:03:36Z",
+      "url": "https://github.com/pedrolucas201/portfolio/commit/99c3209f532e59ccdccb753c18d0c6a7e4c35cca"
+    },
+    {
+      "repo": "portfolio",
+      "sha": "56f7f6b",
+      "message": "feat: foto no lugar das iniciais (início, menu e currículo)",
+      "date": "2026-12-07T15:03:36Z",
+      "url": "https://github.com/pedrolucas201/portfolio/commit/56f7f6b64f5836544c2c10f77987fda97d995647"
+    },
+    {
+      "repo": "portfolio",
+      "sha": "e28a104",
+      "message": "content: texto da prévia do link sem disponibilidade (envelhece no cache)",
+      "date": "2026-12-07T15:01:37Z",
+      "url": "https://github.com/pedrolucas201/portfolio/commit/e28a104f667ca5eb095f0720d9ea4d8a0ada4634"
+    },
     {
       "repo": "portfolio",
       "sha": "afc65bc",
@@ -114,27 +135,6 @@
       "message": "content: regera cv-pt/en.pdf (Go na frente, Invo sem PostgreSQL/S3, sem CI)",
       "date": "2026-12-07T12:15:20Z",
       "url": "https://github.com/pedrolucas201/portfolio/commit/d3ea4db77fb2f76da58b52c3237c6c54beff3377"
-    },
-    {
-      "repo": "portfolio",
-      "sha": "537d626",
-      "message": "content: Go (Golang) na frente pra vaga Jr Go; Invo sem PostgreSQL/AWS S3; gás sem 'usuários reais'; tira CI; favicon PL; '1 incidente resolvido'",
-      "date": "2026-12-07T12:13:45Z",
-      "url": "https://github.com/pedrolucas201/portfolio/commit/537d6260211f61d0116938086307ae433212f213"
-    },
-    {
-      "repo": "pede-direto",
-      "sha": "98eb02a",
-      "message": "Merge pull request #70 from pedrolucas201/feat/combo-la-burgue",
-      "date": "2026-12-04T01:02:17Z",
-      "url": "https://github.com/pedrolucas201/pede-direto/commit/98eb02aa3e91c8999a4c1a4a6c1a7915159134c9"
-    },
-    {
-      "repo": "pede-direto",
-      "sha": "1fb4c21",
-      "message": "feat(cardapio): o combo passa a se chamar La Burgue",
-      "date": "2026-12-04T01:01:52Z",
-      "url": "https://github.com/pedrolucas201/pede-direto/commit/1fb4c2119856e41a4615265d7f8ddf42604877f0"
     }
   ],
   "repos": {
@@ -234,27 +234,27 @@
     },
     "portfolio": {
       "private": false,
-      "total": 33,
+      "total": 36,
       "capped": false,
-      "lastDate": "2026-12-07T12:21:37Z",
+      "lastDate": "2026-12-07T15:03:36Z",
       "recent": [
         {
-          "date": "2026-12-07T12:21:37Z",
+          "date": "2026-12-07T15:03:36Z",
           "message": "chore: atualiza retrato do git",
-          "url": "https://github.com/pedrolucas201/portfolio/commit/afc65bc05986e3b58e4b29059c5a777ae4ee50d9"
+          "url": "https://github.com/pedrolucas201/portfolio/commit/99c3209f532e59ccdccb753c18d0c6a7e4c35cca"
         },
         {
-          "date": "2026-12-07T12:20:01Z",
-          "message": "fix: tela limpa na barra do topo (não cobre texto no celular); Pierfans encerrada (jun–out/2026); gás com usuários reais",
-          "url": "https://github.com/pedrolucas201/portfolio/commit/f76b40d4e5e8796720539e2bde3c28b00798f84f"
+          "date": "2026-12-07T15:03:36Z",
+          "message": "feat: foto no lugar das iniciais (início, menu e currículo)",
+          "url": "https://github.com/pedrolucas201/portfolio/commit/56f7f6b64f5836544c2c10f77987fda97d995647"
         },
         {
-          "date": "2026-12-07T12:15:20Z",
-          "message": "content: regera cv-pt/en.pdf (Go na frente, Invo sem PostgreSQL/S3, sem CI)",
-          "url": "https://github.com/pedrolucas201/portfolio/commit/d3ea4db77fb2f76da58b52c3237c6c54beff3377"
+          "date": "2026-12-07T15:01:37Z",
+          "message": "content: texto da prévia do link sem disponibilidade (envelhece no cache)",
+          "url": "https://github.com/pedrolucas201/portfolio/commit/e28a104f667ca5eb095f0720d9ea4d8a0ada4634"
         }
       ]
     }
   },
-  "reposAt": "2026-12-07T15:02:51.045Z"
+  "reposAt": "2026-12-07T15:05:44.851Z"
 }
