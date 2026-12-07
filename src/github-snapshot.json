@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-11-16T16:06:16.798Z",
-  "total": 133,
+  "generatedAt": "2026-12-07T12:20:13.486Z",
+  "total": 137,
   "perDay": [
     0,
     0,
@@ -44,36 +44,15 @@
     0,
     0,
     0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
     4,
     0,
     0,
-    4,
     0,
-    15,
     0,
-    24,
-    7,
+    0,
+    0,
+    0,
+    1,
     17,
     2,
     0,
@@ -91,50 +70,71 @@
     18,
     0,
     0,
-    9
+    2,
+    8,
+    0,
+    8,
+    0,
+    6,
+    2,
+    0,
+    0,
+    0,
+    0,
+    4,
+    19,
+    0,
+    4,
+    0,
+    0,
+    0,
+    6,
+    0,
+    0,
+    3
   ],
   "commits": [
     {
       "repo": "portfolio",
-      "sha": "ab66b8c",
-      "message": "chore: atualiza retrato do git",
-      "date": "2026-11-16T16:01:17Z",
-      "url": "https://github.com/pedrolucas201/portfolio/commit/ab66b8cbd21bb4d63619c3de30d339d3340985d8"
+      "sha": "f76b40d",
+      "message": "fix: tela limpa na barra do topo (não cobre texto no celular); Pierfans encerrada (jun–out/2026); gás com usuários reais",
+      "date": "2026-12-07T12:20:01Z",
+      "url": "https://github.com/pedrolucas201/portfolio/commit/f76b40d4e5e8796720539e2bde3c28b00798f84f"
     },
     {
       "repo": "portfolio",
-      "sha": "f7a1e17",
-      "message": "fix: 'último Xd' conta até a data do retrato, não até hoje",
-      "date": "2026-11-16T15:59:37Z",
-      "url": "https://github.com/pedrolucas201/portfolio/commit/f7a1e17680d6d402e033443f4b74a68175249baa"
+      "sha": "d3ea4db",
+      "message": "content: regera cv-pt/en.pdf (Go na frente, Invo sem PostgreSQL/S3, sem CI)",
+      "date": "2026-12-07T12:15:20Z",
+      "url": "https://github.com/pedrolucas201/portfolio/commit/d3ea4db77fb2f76da58b52c3237c6c54beff3377"
     },
     {
       "repo": "portfolio",
-      "sha": "760816e",
-      "message": "feat: data do retrato embaixo do KPI de commits (o número envelhece até o próximo deploy)",
-      "date": "2026-11-16T15:58:18Z",
-      "url": "https://github.com/pedrolucas201/portfolio/commit/760816e3352da028bc87649015978794aad36c09"
+      "sha": "537d626",
+      "message": "content: Go (Golang) na frente pra vaga Jr Go; Invo sem PostgreSQL/AWS S3; gás sem 'usuários reais'; tira CI; favicon PL; '1 incidente resolvido'",
+      "date": "2026-12-07T12:13:45Z",
+      "url": "https://github.com/pedrolucas201/portfolio/commit/537d6260211f61d0116938086307ae433212f213"
     },
     {
-      "repo": "portfolio",
-      "sha": "4652047",
-      "message": "fix: commits só do retrato do build, sem chamar a API do GitHub no navegador",
-      "date": "2026-11-16T15:56:40Z",
-      "url": "https://github.com/pedrolucas201/portfolio/commit/465204759c76e461888fafc13ef87689c0b6ec09"
+      "repo": "pede-direto",
+      "sha": "98eb02a",
+      "message": "Merge pull request #70 from pedrolucas201/feat/combo-la-burgue",
+      "date": "2026-12-04T01:02:17Z",
+      "url": "https://github.com/pedrolucas201/pede-direto/commit/98eb02aa3e91c8999a4c1a4a6c1a7915159134c9"
     },
     {
-      "repo": "portfolio",
-      "sha": "efae5d7",
-      "message": "chore: atualiza retrato do git",
-      "date": "2026-11-16T15:46:11Z",
-      "url": "https://github.com/pedrolucas201/portfolio/commit/efae5d78ed6605a56b9a3a9a6c68e986f0d87a0a"
+      "repo": "pede-direto",
+      "sha": "1fb4c21",
+      "message": "feat(cardapio): o combo passa a se chamar La Burgue",
+      "date": "2026-12-04T01:01:52Z",
+      "url": "https://github.com/pedrolucas201/pede-direto/commit/1fb4c2119856e41a4615265d7f8ddf42604877f0"
     },
     {
-      "repo": "portfolio",
-      "sha": "18a572c",
-      "message": "chore: atualiza retrato do git",
-      "date": "2026-11-16T15:42:22Z",
-      "url": "https://github.com/pedrolucas201/portfolio/commit/18a572cbb4a7e71f5cbf4c064b0c99022036a628"
+      "repo": "pede-direto",
+      "sha": "01a5494",
+      "message": "Merge pull request #69 from pedrolucas201/feat/combo-manso",
+      "date": "2026-12-03T23:58:35Z",
+      "url": "https://github.com/pedrolucas201/pede-direto/commit/01a5494dcef378e8ef28b2a80bd5fc5299bfe61e"
     }
   ],
   "repos": {
@@ -142,22 +142,22 @@
       "private": false,
       "total": 100,
       "capped": true,
-      "lastDate": "2026-11-16T02:01:46Z",
+      "lastDate": "2026-12-04T01:02:17Z",
       "recent": [
         {
-          "date": "2026-11-16T02:01:46Z",
-          "message": "Merge pull request #50 from pedrolucas201/fix/matuto-sem-cebola",
-          "url": "https://github.com/pedrolucas201/pede-direto/commit/7d73f20a586a9622c2f2ce51974d785018dab173"
+          "date": "2026-12-04T01:02:17Z",
+          "message": "Merge pull request #70 from pedrolucas201/feat/combo-la-burgue",
+          "url": "https://github.com/pedrolucas201/pede-direto/commit/98eb02aa3e91c8999a4c1a4a6c1a7915159134c9"
         },
         {
-          "date": "2026-11-16T02:01:29Z",
-          "message": "fix: Matuto sem cebola caramelizada (só o Bruto leva)",
-          "url": "https://github.com/pedrolucas201/pede-direto/commit/75340e7f1279527110d8f6f6bcdeb95ed08858cb"
+          "date": "2026-12-04T01:01:52Z",
+          "message": "feat(cardapio): o combo passa a se chamar La Burgue",
+          "url": "https://github.com/pedrolucas201/pede-direto/commit/1fb4c2119856e41a4615265d7f8ddf42604877f0"
         },
         {
-          "date": "2026-11-13T00:22:03Z",
-          "message": "Merge pull request #49 from pedrolucas201/fix/e2e-espera",
-          "url": "https://github.com/pedrolucas201/pede-direto/commit/0e0e11517b11f4d66d433d28309f2262eb8ad5f6"
+          "date": "2026-12-03T23:58:35Z",
+          "message": "Merge pull request #69 from pedrolucas201/feat/combo-manso",
+          "url": "https://github.com/pedrolucas201/pede-direto/commit/01a5494dcef378e8ef28b2a80bd5fc5299bfe61e"
         }
       ]
     },
@@ -200,7 +200,7 @@
     },
     "pierfans": {
       "private": true,
-      "total": 63,
+      "total": 46,
       "capped": false,
       "lastDate": "2026-10-23T19:52:02Z",
       "recent": [
@@ -217,44 +217,44 @@
     },
     "invo": {
       "private": true,
-      "total": 106,
+      "total": 300,
       "capped": true,
-      "lastDate": "2026-11-13T15:57:18Z",
+      "lastDate": "2026-12-04T17:37:24Z",
       "recent": [
         {
-          "date": "2026-11-13T15:57:18Z"
+          "date": "2026-12-04T17:37:24Z"
         },
         {
-          "date": "2026-11-12T16:45:31Z"
+          "date": "2026-12-04T17:37:24Z"
         },
         {
-          "date": "2026-11-12T16:41:40Z"
+          "date": "2026-12-04T17:36:27Z"
         }
       ]
     },
     "portfolio": {
       "private": false,
-      "total": 28,
+      "total": 32,
       "capped": false,
-      "lastDate": "2026-11-16T16:01:17Z",
+      "lastDate": "2026-12-07T12:20:01Z",
       "recent": [
         {
-          "date": "2026-11-16T16:01:17Z",
-          "message": "chore: atualiza retrato do git",
-          "url": "https://github.com/pedrolucas201/portfolio/commit/ab66b8cbd21bb4d63619c3de30d339d3340985d8"
+          "date": "2026-12-07T12:20:01Z",
+          "message": "fix: tela limpa na barra do topo (não cobre texto no celular); Pierfans encerrada (jun–out/2026); gás com usuários reais",
+          "url": "https://github.com/pedrolucas201/portfolio/commit/f76b40d4e5e8796720539e2bde3c28b00798f84f"
         },
         {
-          "date": "2026-11-16T15:59:37Z",
-          "message": "fix: 'último Xd' conta até a data do retrato, não até hoje",
-          "url": "https://github.com/pedrolucas201/portfolio/commit/f7a1e17680d6d402e033443f4b74a68175249baa"
+          "date": "2026-12-07T12:15:20Z",
+          "message": "content: regera cv-pt/en.pdf (Go na frente, Invo sem PostgreSQL/S3, sem CI)",
+          "url": "https://github.com/pedrolucas201/portfolio/commit/d3ea4db77fb2f76da58b52c3237c6c54beff3377"
         },
         {
-          "date": "2026-11-16T15:58:18Z",
-          "message": "feat: data do retrato embaixo do KPI de commits (o número envelhece até o próximo deploy)",
-          "url": "https://github.com/pedrolucas201/portfolio/commit/760816e3352da028bc87649015978794aad36c09"
+          "date": "2026-12-07T12:13:45Z",
+          "message": "content: Go (Golang) na frente pra vaga Jr Go; Invo sem PostgreSQL/AWS S3; gás sem 'usuários reais'; tira CI; favicon PL; '1 incidente resolvido'",
+          "url": "https://github.com/pedrolucas201/portfolio/commit/537d6260211f61d0116938086307ae433212f213"
         }
       ]
     }
   },
-  "reposAt": "2026-11-16T16:06:16.798Z"
+  "reposAt": "2026-12-07T12:20:13.486Z"
 }
