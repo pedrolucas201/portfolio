@@ -21,9 +21,7 @@ export function Overview({ c, commits, asOf, roll, ready }: Props) {
       <div className="relative overflow-hidden rounded-2xl border border-line bg-panel/80 p-5 backdrop-blur sm:p-6">
         <div aria-hidden className="absolute -top-24 -right-24 size-64 rounded-full bg-accent/10 blur-3xl" />
         <div className="relative flex flex-wrap items-start gap-4">
-          <div className="grid size-16 shrink-0 place-items-center rounded-2xl border border-accent/40 bg-gradient-to-br from-accent/25 to-info/10 font-mono text-xl font-bold text-accent">
-            {c.initials}
-          </div>
+          <img src="/pedro.webp" alt="" width={64} height={64} className="size-16 shrink-0 rounded-2xl border border-accent/40 object-cover" />
           <div className="min-w-0 flex-1">
             <p className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-2.5 py-0.5 font-mono text-[11px] text-accent">
               <span aria-hidden className="size-1.5 animate-pulse-ring rounded-full bg-accent" />

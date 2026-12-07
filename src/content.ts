@@ -82,7 +82,6 @@ export type Content = {
   }
   name: string // curto: sidebar e abertura
   fullName: string // título do início e currículo
-  initials: string
   role: string
   availability: string
   location: string
@@ -266,7 +265,6 @@ export const content: Record<Lang, Content> = {
     },
     name: 'Pedro Lucas',
     fullName: 'Pedro Lucas Gomes da Silva',
-    initials: 'PL',
     role: 'Desenvolvedor Go (Golang) · Back-end · Flutter',
     availability: 'Disponível · remoto · tempo integral',
     location: 'Vitória de Santo Antão, PE, Brasil',
@@ -491,7 +489,6 @@ export const content: Record<Lang, Content> = {
     },
     name: 'Pedro Lucas',
     fullName: 'Pedro Lucas Gomes da Silva',
-    initials: 'PL',
     role: 'Go (Golang) Developer · Back-end · Flutter',
     availability: 'Available · remote · full-time',
     location: 'Vitória de Santo Antão, PE, Brazil',

@@ -71,9 +71,7 @@ export function CvPage({ c }: { c: Content }) {
       <div className="mt-5 rounded-xl border border-line bg-bg/50 p-5 sm:p-7">
         <div className="flex flex-wrap items-start justify-between gap-5 border-b border-line pb-5">
           <div className="flex items-center gap-4">
-            <div className="grid size-16 shrink-0 place-items-center rounded-xl border border-accent/40 bg-gradient-to-br from-accent/25 to-info/10 font-mono text-xl font-bold text-accent">
-              {c.initials}
-            </div>
+            <img src="/pedro.webp" alt="" width={64} height={64} className="size-16 shrink-0 rounded-xl border border-accent/40 object-cover" />
             <div>
               <p className="text-2xl font-bold tracking-tight">{c.fullName}</p>
               <p className="font-medium text-accent">{c.role}</p>
