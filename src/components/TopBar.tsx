@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react'
 import type { Content } from '../content'
 import { careerUptime } from '../lib/uptime'
+import { Icon } from './Icon'
 
-type Props = { c: Content; onPalette: () => void; onLang: () => void }
+// Tela limpa mora na barra fixa (não flutua): sempre à vista sem cobrir conteúdo. Na tela limpa vira "voltar".
+type Props = { c: Content; onPalette: () => void; onLang: () => void; clean: boolean; onClean: () => void }
 
-export function TopBar({ c, onPalette, onLang }: Props) {
+export function TopBar({ c, onPalette, onLang, clean, onClean }: Props) {
   const [now, setNow] = useState(() => new Date())
   useEffect(() => {
     const t = setInterval(() => setNow(new Date()), 1000)
@@ -28,6 +30,18 @@ export function TopBar({ c, onPalette, onLang }: Props) {
       </button>
       <button type="button" onClick={onPalette} className="rounded border border-line px-2 py-0.5 hover:text-fg lg:hidden">
         {c.ui.palette.hint}
+      </button>
+      <button
+        type="button"
+        aria-pressed={clean}
+        aria-label={clean ? c.ui.clean.back : c.ui.clean.button}
+        onClick={onClean}
+        className={`inline-flex items-center gap-1.5 rounded border px-2 py-0.5 lowercase transition-colors ${
+          clean ? 'border-accent bg-accent text-bg hover:bg-accent/85' : 'border-accent/50 text-accent hover:bg-accent/15'
+        }`}
+      >
+        <Icon name="eye" className="size-3.5" />
+        <span className="hidden sm:inline">{clean ? c.ui.clean.back : c.ui.clean.button}</span>
       </button>
     </div>
   )

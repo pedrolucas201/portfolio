@@ -12,7 +12,7 @@ import { ContactPage, MethodPage } from './components/Pages'
 import { RequestPage } from './components/RequestPage'
 import { Section } from './components/Section'
 import { ServiceCard } from './components/ServiceCard'
-import { Icon, type IconName } from './components/Icon'
+import type { IconName } from './components/Icon'
 import { Sidebar, type NavItem } from './components/Sidebar'
 import { StackPage } from './components/StackPage'
 import { TabBar, type Tab } from './components/TabBar'
@@ -213,7 +213,7 @@ export default function App() {
         />
         <div className="min-w-0 flex-1">
           <div className="sticky top-0 z-30">
-            <TopBar c={c} onPalette={() => setPalette(true)} onLang={toggleLang} />
+            <TopBar c={c} onPalette={() => setPalette(true)} onLang={toggleLang} clean={clean} onClean={() => setCleanOn(clean ? null : active)} />
             <TabBar tabs={tabBar} active={active} onSelect={open} onClose={close} closeLabel={c.ui.service.close} ariaLabel={c.ui.nav.tabs} />
           </div>
           <main
@@ -233,19 +233,6 @@ export default function App() {
           empty={c.ui.palette.none}
         />
       )}
-      {/* Tela limpa: botão flutuante, sempre à vista. Na tela limpa ele vira "voltar". */}
-      <button
-        type="button"
-        aria-pressed={clean}
-        onClick={() => setCleanOn(clean ? null : active)}
-        className={`fixed right-4 bottom-4 z-30 inline-flex items-center gap-2 rounded-full border px-4 py-2.5 text-sm font-medium lowercase shadow-lg shadow-black/50 backdrop-blur transition-colors sm:right-6 sm:bottom-6 ${
-          clean ? 'border-accent bg-accent text-bg hover:bg-accent/85' : 'border-accent/50 bg-panel/90 text-accent hover:border-accent hover:bg-accent/15'
-        }`}
-      >
-        <Icon name="eye" />
-        {clean ? c.ui.clean.back : c.ui.clean.button}
-      </button>
-
       {toast && (
         <p role="status" className="fixed bottom-6 left-1/2 z-50 -translate-x-1/2 animate-rise rounded-lg border border-accent/40 bg-panel px-4 py-2 font-mono text-sm text-accent">
           ✓ {toast}

@@ -271,15 +271,15 @@ export const content: Record<Lang, Content> = {
     availability: 'Disponível · remoto · tempo integral',
     location: 'Vitória de Santo Antão, PE, Brasil',
     summary:
-      'Backends em Go (Golang) em produção desde fev/2026, com APIs REST, em projetos de clientes e em produto próprio. Também desenvolvo apps Flutter e mantenho uma plataforma em Laravel, do levantamento de requisitos ao suporte pós-lançamento.',
+      'Backends em Go (Golang) em produção desde fev/2026, com APIs REST, em projetos de clientes e em produto próprio. Também desenvolvo apps Flutter e já mantive plataforma Laravel (PHP) em produção.',
     contacts,
     cv: { label: 'Currículo (PDF)', href: '/cv-pt.pdf' },
     work: [
       {
         id: 'pierfans',
         name: 'Pierfans',
-        status: 'ok',
-        period: 'jun/2026 – hoje',
+        status: 'ended',
+        period: 'jun/2026 – out/2026',
         role: 'Desenvolvedor Full Stack (PJ, remoto)',
         summary: 'Plataforma de conteúdo por assinatura. Evolução e manutenção da plataforma web em produção.',
         stack: ['Laravel 11', 'PHP 8.3', 'MySQL'],
@@ -333,7 +333,7 @@ export const content: Record<Lang, Content> = {
         name: 'Gestão de revenda de gás',
         status: 'ok',
         summary:
-          'Produto próprio no ar: painel web, app offline-first pro entregador e backend em Go. Código privado.',
+          'Produto próprio em produção, com usuários reais: painel web, app offline-first pro entregador e backend em Go. Código privado.',
         stack: ['React', 'Vite', 'React Native', 'Go', 'PostgreSQL'],
       },
       {
@@ -380,7 +380,7 @@ export const content: Record<Lang, Content> = {
     education: ['Análise e Desenvolvimento de Sistemas, UNINASSAU (2026 – 2028, em andamento)', 'Português nativo · inglês intermediário'],
     about: [
       { title: 'Origem', text: 'Comecei na Virtual Vision, em Recife, em novembro de 2024, já em produção crítica: o ConectaSUAS, SaaS multi-tenant de gestão pública usado por 5 prefeituras. Ali aprendi a manter sistema no ar, achar causa raiz lendo log e subir hotfix com rollback planejado. Também acumulei o papel de QA do time.' },
-      { title: 'Hoje', text: 'Trabalho como PJ, remoto. Na Pierfans, evoluo uma plataforma de conteúdo por assinatura em Laravel; nos projetos da Invo, entrego apps Flutter e backends Go, do levantamento de requisitos ao suporte depois do lançamento. Por fora, mantenho produtos meus no ar, como o Pede Direto, e curso ADS na UNINASSAU.' },
+      { title: 'Hoje', text: 'Trabalho como PJ, remoto, nos projetos da Invo: entrego apps Flutter e backends Go, do levantamento de requisitos ao suporte depois do lançamento. Por fora, mantenho produtos meus no ar, como o Pede Direto, e curso ADS na UNINASSAU.' },
       { title: 'Como trabalho', text: 'Antes de codar, escrevo o critério de pronto, incluindo o que não pode acontecer. Causa raiz eu confiro no código e no estado real, não suponho. Teste verde só prova o que exercita: quando depende do aparelho, valido em aparelho real. E em produção sem staging, subo com o rollback pronto.' },
     ],
     method: [
@@ -496,15 +496,15 @@ export const content: Record<Lang, Content> = {
     availability: 'Available · remote · full-time',
     location: 'Vitória de Santo Antão, PE, Brazil',
     summary:
-      'Go (Golang) backends in production since Feb 2026, with REST APIs, on client projects and on a product of my own. I also build Flutter apps and maintain a Laravel platform, from requirements to post-launch support.',
+      'Go (Golang) backends in production since Feb 2026, with REST APIs, on client projects and on a product of my own. I also build Flutter apps and have maintained a Laravel (PHP) platform in production.',
     contacts,
     cv: { label: 'Resume (PDF)', href: '/cv-en.pdf' },
     work: [
       {
         id: 'pierfans',
         name: 'Pierfans',
-        status: 'ok',
-        period: 'Jun 2026 – now',
+        status: 'ended',
+        period: 'Jun 2026 – Oct 2026',
         role: 'Full Stack Developer (contractor, remote)',
         summary: 'Subscription content platform. Evolving and maintaining the web platform in production.',
         stack: ['Laravel 11', 'PHP 8.3', 'MySQL'],
@@ -557,7 +557,7 @@ export const content: Record<Lang, Content> = {
         id: 'gas',
         name: 'Gas distributor management',
         status: 'ok',
-        summary: 'My own product, live: web dashboard, offline-first delivery app and Go backend. Private code.',
+        summary: 'My own product, in production with real users: web dashboard, offline-first delivery app and Go backend. Private code.',
         stack: ['React', 'Vite', 'React Native', 'Go', 'PostgreSQL'],
       },
       {
@@ -603,7 +603,7 @@ export const content: Record<Lang, Content> = {
     education: ['Systems Analysis and Development, UNINASSAU (2026 – 2028, in progress)', 'Portuguese native · English intermediate'],
     about: [
       { title: 'Origin', text: 'I started at Virtual Vision, in Recife, in November 2024, already in critical production: ConectaSUAS, a multi-tenant public-management SaaS used by 5 city governments. There I learned to keep a system running, find root causes by reading logs and ship hotfixes with a planned rollback. I also took on the team’s QA role.' },
-      { title: 'Today', text: 'I work as a remote contractor. At Pierfans I evolve a subscription content platform in Laravel; on Invo projects I deliver Flutter apps and Go backends, from requirements to post-launch support. On the side, I keep products of my own running, like Pede Direto, and study Systems Analysis and Development at UNINASSAU.' },
+      { title: 'Today', text: 'I work as a remote contractor on Invo projects: I deliver Flutter apps and Go backends, from requirements to post-launch support. On the side, I keep products of my own running, like Pede Direto, and study Systems Analysis and Development at UNINASSAU.' },
       { title: 'How I work', text: 'Before coding, I write the definition of done, including what must not happen. I check root causes in the code and the live state instead of assuming. A green test proves only what it exercises: when it depends on the device, I validate on a real device. And in production without staging, I ship with the rollback ready.' },
     ],
     method: [
