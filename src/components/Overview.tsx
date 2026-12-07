@@ -12,7 +12,7 @@ export function Overview({ c, commits, asOf, roll, ready }: Props) {
   const kpis: [string, string | number, string?][] = [
     [c.ui.kpi.operational, all.filter((s) => s.status === 'ok').length],
     [c.ui.kpi.commits, commits ?? '…', `${c.ui.activity.snapshot} ${asOf}`],
-    [c.ui.kpi.incidents, c.incidents.length],
+    [c.incidents.length === 1 ? c.ui.kpi.incident : c.ui.kpi.incidents, c.incidents.length],
     [c.ui.kpi.stack, c.stack.prod.length],
   ]
 

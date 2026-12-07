@@ -65,7 +65,7 @@ export type Content = {
     contact: { intro: string; copy: string }
     boot: { skip: string; lines: [string, string][]; done: string }
     top: { since: string; local: string }
-    kpi: { operational: string; commits: string; incidents: string; stack: string }
+    kpi: { operational: string; commits: string; incident: string; incidents: string; stack: string }
     service: { open: string; close: string; architecture: string; live: string; fullArchitecture: string }
     incident: { symptom: string; cause: string; fix: string; replay: string; backoff: string; resolved: string }
     activity: { title: string; snapshot: string }
@@ -136,7 +136,7 @@ const contacts: Link[] = [
 const repo = (name: string): Link => ({ label: 'GitHub', href: `https://github.com/${GITHUB_USER}/${name}` })
 
 const stack = {
-  prod: ['Flutter', 'Dart', 'Go', 'React', 'React Native', 'PHP / Laravel', 'MySQL', 'PostgreSQL', 'Firebase', 'GCP', 'AWS S3', 'GitHub Actions'],
+  prod: ['Flutter', 'Dart', 'Go', 'React', 'React Native', 'PHP / Laravel', 'MySQL', 'PostgreSQL', 'Firebase', 'GCP', 'GitHub Actions'],
   known: ['TypeScript', 'Node.js', 'Java', 'Angular', 'Ionic'],
 }
 
@@ -220,6 +220,7 @@ export const content: Record<Lang, Content> = {
       kpi: {
         operational: 'serviços operacionais',
         commits: 'commits públicos · 90 dias',
+        incident: 'incidente resolvido',
         incidents: 'incidentes resolvidos',
         stack: 'tecnologias em produção',
       },
@@ -266,11 +267,11 @@ export const content: Record<Lang, Content> = {
     name: 'Pedro Lucas',
     fullName: 'Pedro Lucas Gomes da Silva',
     initials: 'PL',
-    role: 'Software Engineer · Flutter · Go',
+    role: 'Desenvolvedor Go (Golang) · Back-end · Flutter',
     availability: 'Disponível · remoto · tempo integral',
     location: 'Vitória de Santo Antão, PE, Brasil',
     summary:
-      'Desenvolvo e mantenho sistemas em produção do levantamento de requisitos ao suporte pós-lançamento: apps Flutter, backends Go e Laravel.',
+      'Backends em Go (Golang) em produção desde fev/2026, com APIs REST, em projetos de clientes e em produto próprio. Também desenvolvo apps Flutter e mantenho uma plataforma em Laravel, do levantamento de requisitos ao suporte pós-lançamento.',
     contacts,
     cv: { label: 'Currículo (PDF)', href: '/cv-pt.pdf' },
     work: [
@@ -291,7 +292,7 @@ export const content: Record<Lang, Content> = {
         role: 'Desenvolvedor Mobile e Backend (PJ, remoto)',
         summary:
           'Projetos de clientes: app Flutter de navegação para transporte de carga, em produção com motoristas, e plataforma fiscal B2B. CI e versões beta validadas em aparelho real.',
-        stack: ['Flutter', 'Go', 'PostgreSQL', 'MySQL', 'GCP', 'AWS S3', 'GitHub Actions'],
+        stack: ['Go', 'Flutter', 'MySQL', 'GCP', 'GitHub Actions'],
       },
       {
         id: 'virtual-vision',
@@ -332,7 +333,7 @@ export const content: Record<Lang, Content> = {
         name: 'Gestão de revenda de gás',
         status: 'ok',
         summary:
-          'Produto próprio em produção, com usuários reais: painel web, app offline-first pro entregador e backend. Código privado.',
+          'Produto próprio no ar: painel web, app offline-first pro entregador e backend em Go. Código privado.',
         stack: ['React', 'Vite', 'React Native', 'Go', 'PostgreSQL'],
       },
       {
@@ -340,7 +341,7 @@ export const content: Record<Lang, Content> = {
         name: 'Portfólio',
         status: 'ok',
         summary:
-          'Portfólio em formato de console de monitoramento: React 19 + TypeScript, abas com #hash, Ctrl+K, CV em PDF gerado do mesmo conteúdo, atividade lida do git, testes e CI. Código aberto.',
+          'Portfólio em formato de console de monitoramento: React 19 + TypeScript, abas com #hash, Ctrl+K, CV em PDF gerado do mesmo conteúdo, atividade lida do git e testes. Código aberto.',
         stack: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Vitest', 'GitHub Actions'],
         links: [repo('portfolio')],
       },
@@ -372,9 +373,9 @@ export const content: Record<Lang, Content> = {
     stackGroups: [
       { label: 'Linguagens', items: ['Dart', 'Go', 'PHP', 'JavaScript', 'TypeScript', 'Java'] },
       { label: 'Mobile e front-end', items: ['Flutter', 'React', 'React Native', 'Vite', 'Tailwind CSS', 'Angular', 'Ionic', 'Android'] },
-      { label: 'Back-end', items: ['Laravel', 'Node.js', 'JSP'] },
+      { label: 'Back-end', items: ['Go', 'Laravel', 'Node.js', 'JSP'] },
       { label: 'Dados', items: ['PostgreSQL', 'MySQL', 'Firebase', 'Firestore'] },
-      { label: 'Infra e CI', items: ['GCP', 'AWS S3', 'GitHub Actions'] },
+      { label: 'Infra e CI', items: ['GCP', 'GitHub Actions'] },
     ],
     education: ['Análise e Desenvolvimento de Sistemas, UNINASSAU (2026 – 2028, em andamento)', 'Português nativo · inglês intermediário'],
     about: [
@@ -444,6 +445,7 @@ export const content: Record<Lang, Content> = {
       kpi: {
         operational: 'operational services',
         commits: 'public commits · 90 days',
+        incident: 'resolved incident',
         incidents: 'resolved incidents',
         stack: 'technologies in production',
       },
@@ -490,11 +492,11 @@ export const content: Record<Lang, Content> = {
     name: 'Pedro Lucas',
     fullName: 'Pedro Lucas Gomes da Silva',
     initials: 'PL',
-    role: 'Software Engineer · Flutter · Go',
+    role: 'Go (Golang) Developer · Back-end · Flutter',
     availability: 'Available · remote · full-time',
     location: 'Vitória de Santo Antão, PE, Brazil',
     summary:
-      'I build and run production systems from requirements to post-launch support: Flutter apps, Go and Laravel backends.',
+      'Go (Golang) backends in production since Feb 2026, with REST APIs, on client projects and on a product of my own. I also build Flutter apps and maintain a Laravel platform, from requirements to post-launch support.',
     contacts,
     cv: { label: 'Resume (PDF)', href: '/cv-en.pdf' },
     work: [
@@ -515,7 +517,7 @@ export const content: Record<Lang, Content> = {
         role: 'Mobile & Backend Developer (contractor, remote)',
         summary:
           'Client projects: a Flutter navigation app for freight transport, in production with drivers, and a B2B tax platform. CI and beta builds validated on real devices.',
-        stack: ['Flutter', 'Go', 'PostgreSQL', 'MySQL', 'GCP', 'AWS S3', 'GitHub Actions'],
+        stack: ['Go', 'Flutter', 'MySQL', 'GCP', 'GitHub Actions'],
       },
       {
         id: 'virtual-vision',
@@ -555,7 +557,7 @@ export const content: Record<Lang, Content> = {
         id: 'gas',
         name: 'Gas distributor management',
         status: 'ok',
-        summary: 'My own product, in production with real users: web dashboard, offline-first delivery app and backend. Private code.',
+        summary: 'My own product, live: web dashboard, offline-first delivery app and Go backend. Private code.',
         stack: ['React', 'Vite', 'React Native', 'Go', 'PostgreSQL'],
       },
       {
@@ -563,7 +565,7 @@ export const content: Record<Lang, Content> = {
         name: 'Portfolio',
         status: 'ok',
         summary:
-          'Portfolio styled as a monitoring console: React 19 + TypeScript, #hash tabs, Ctrl+K, a PDF resume generated from the same content, activity read from git, tests and CI. Open source.',
+          'Portfolio styled as a monitoring console: React 19 + TypeScript, #hash tabs, Ctrl+K, a PDF resume generated from the same content, activity read from git, and tests. Open source.',
         stack: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Vitest', 'GitHub Actions'],
         links: [repo('portfolio')],
       },
@@ -594,9 +596,9 @@ export const content: Record<Lang, Content> = {
     stackGroups: [
       { label: 'Languages', items: ['Dart', 'Go', 'PHP', 'JavaScript', 'TypeScript', 'Java'] },
       { label: 'Mobile & front-end', items: ['Flutter', 'React', 'React Native', 'Vite', 'Tailwind CSS', 'Angular', 'Ionic', 'Android'] },
-      { label: 'Back-end', items: ['Laravel', 'Node.js', 'JSP'] },
+      { label: 'Back-end', items: ['Go', 'Laravel', 'Node.js', 'JSP'] },
       { label: 'Data', items: ['PostgreSQL', 'MySQL', 'Firebase', 'Firestore'] },
-      { label: 'Infra & CI', items: ['GCP', 'AWS S3', 'GitHub Actions'] },
+      { label: 'Infra & CI', items: ['GCP', 'GitHub Actions'] },
     ],
     education: ['Systems Analysis and Development, UNINASSAU (2026 – 2028, in progress)', 'Portuguese native · English intermediate'],
     about: [
