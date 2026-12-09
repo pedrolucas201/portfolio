@@ -6,7 +6,8 @@ export type Status = 'ok' | 'testing' | 'ended' | 'off'
 
 export type Link = { label: string; href: string }
 
-// Diagrama só de projeto com código público. x/y em % do quadro.
+// Diagrama de código público, ou de produto próprio privado só em blocos genéricos (sem nome interno, endpoint
+// ou dado). Cada bloco tem lastro no código (fonte em comentário). x/y em % do quadro.
 export type Diagram = {
   nodes: { id: string; label: string; x: number; y: number }[]
   edges: { from: string; to: string; label?: string }[]
@@ -140,6 +141,40 @@ const stack = {
   prod: ['Flutter', 'Dart', 'Go', 'React', 'React Native', 'PHP / Laravel', 'MySQL', 'PostgreSQL', 'Firebase', 'GCP', 'GitHub Actions'],
   known: ['TypeScript', 'Node.js', 'Java', 'Angular', 'Ionic'],
 }
+
+// Fonte: gas-manager (privado). App: expo-sqlite + lib/sync/outbox.ts; painel: web/ (React + Vite);
+// API: backend/cmd/server (Go); banco: pgx/v5 no backend/go.mod; GCP: onde o backend roda (HANDOFF do gas-manager).
+const gasDiagram = (l: { app: string; web: string; api: string }): Diagram => ({
+  nodes: [
+    { id: 'app', label: l.app, x: 17, y: 25 },
+    { id: 'web', label: l.web, x: 17, y: 75 },
+    { id: 'api', label: l.api, x: 52, y: 50 },
+    { id: 'db', label: 'PostgreSQL', x: 85, y: 50 },
+  ],
+  edges: [
+    { from: 'app', to: 'api' },
+    { from: 'web', to: 'api' },
+    { from: 'api', to: 'db' },
+  ],
+})
+
+// Fonte: este repo. Conteúdo: src/content.ts; retrato: scripts/github-snapshot.mjs (prebuild);
+// PDFs: scripts/cv-pdf.mjs sobre o cv.html do build; publicação: vercel deploy --prebuilt.
+const portfolioDiagram = (l: { content: string; github: string; build: string; site: string; cv: string }): Diagram => ({
+  nodes: [
+    { id: 'content', label: l.content, x: 18, y: 25 },
+    { id: 'github', label: l.github, x: 18, y: 75 },
+    { id: 'build', label: l.build, x: 50, y: 50 },
+    { id: 'site', label: l.site, x: 82, y: 25 },
+    { id: 'cv', label: l.cv, x: 82, y: 75 },
+  ],
+  edges: [
+    { from: 'content', to: 'build' },
+    { from: 'github', to: 'build' },
+    { from: 'build', to: 'site' },
+    { from: 'build', to: 'cv' },
+  ],
+})
 
 // Fonte: README do repo público dashunlock.
 const dashUnlockDiagram = (l: { unit: string; app: string; report: string }): Diagram => ({
@@ -338,6 +373,7 @@ export const content: Record<Lang, Content> = {
         summary:
           'Produto próprio em produção, com usuários reais: painel web, app offline-first pro entregador e backend em Go. Código privado.',
         stack: ['React', 'Vite', 'React Native', 'Go', 'PostgreSQL'],
+        diagram: gasDiagram({ app: 'App do entregador (offline, SQLite)', web: 'Painel web', api: 'API Go (GCP)' }),
       },
       {
         id: 'portfolio',
@@ -347,6 +383,7 @@ export const content: Record<Lang, Content> = {
           'Portfólio em formato de console de monitoramento: React 19 + TypeScript, abas com #hash, Ctrl+K, CV em PDF gerado do mesmo conteúdo, atividade lida do git e testes. Código aberto.',
         stack: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Vitest', 'GitHub Actions'],
         links: [repo('portfolio')],
+        diagram: portfolioDiagram({ content: 'Conteúdo pt/en', github: 'API do GitHub', build: 'Build (retrato do git)', site: 'Site (Vercel)', cv: 'CV em PDF' }),
       },
     ],
     incidents: [
@@ -580,6 +617,7 @@ export const content: Record<Lang, Content> = {
         status: 'ok',
         summary: 'My own product, in production with real users: web dashboard, offline-first delivery app and Go backend. Private code.',
         stack: ['React', 'Vite', 'React Native', 'Go', 'PostgreSQL'],
+        diagram: gasDiagram({ app: 'Delivery app (offline, SQLite)', web: 'Web dashboard', api: 'Go API (GCP)' }),
       },
       {
         id: 'portfolio',
@@ -589,6 +627,7 @@ export const content: Record<Lang, Content> = {
           'Portfolio styled as a monitoring console: React 19 + TypeScript, #hash tabs, Ctrl+K, a PDF resume generated from the same content, activity read from git, and tests. Open source.',
         stack: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Vitest', 'GitHub Actions'],
         links: [repo('portfolio')],
+        diagram: portfolioDiagram({ content: 'Content pt/en', github: 'GitHub API', build: 'Build (git snapshot)', site: 'Site (Vercel)', cv: 'PDF resume' }),
       },
     ],
     incidents: [

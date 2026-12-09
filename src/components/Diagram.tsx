@@ -38,7 +38,7 @@ export function Diagram({ data, title }: { data: DiagramData; title: string }) {
           {data.nodes.map((n) => (
             <li
               key={n.id}
-              className="absolute max-w-28 -translate-x-1/2 -translate-y-1/2 rounded-md border border-line bg-panel-2 px-2 py-1 text-center font-mono text-[11px] leading-tight text-fg shadow-lg shadow-black/40"
+              className="absolute w-max max-w-28 -translate-x-1/2 -translate-y-1/2 rounded-md border border-line bg-panel-2 px-2 py-1 text-center font-mono text-[11px] leading-tight text-fg shadow-lg shadow-black/40"
               style={{ left: `${n.x}%`, top: `${n.y}%` }}
             >
               {n.label}
