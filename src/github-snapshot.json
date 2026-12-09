@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-09T01:02:42.466Z",
-  "total": 45,
+  "generatedAt": "2026-12-09T02:11:29.649Z",
+  "total": 49,
   "perDay": [
     0,
     0,
@@ -91,9 +91,37 @@
     0,
     0,
     8,
-    3
+    7
   ],
   "commits": [
+    {
+      "repo": "portfolio",
+      "sha": "86922e7",
+      "message": "chore: atualiza retrato do git",
+      "date": "2026-12-09T01:05:55Z",
+      "url": "https://github.com/pedrolucas201/portfolio/commit/86922e703cda788140ecd5287dd7868e080825d3"
+    },
+    {
+      "repo": "portfolio",
+      "sha": "2310029",
+      "message": "Merge feat/kpi-privados",
+      "date": "2026-12-09T01:02:40Z",
+      "url": "https://github.com/pedrolucas201/portfolio/commit/2310029ac572b8a4227ab36e6986ee87ffbc1a98"
+    },
+    {
+      "repo": "portfolio",
+      "sha": "5dd7354",
+      "message": "content: link do site da Lima Paz Advogados",
+      "date": "2026-12-09T00:59:43Z",
+      "url": "https://github.com/pedrolucas201/portfolio/commit/5dd7354941354de08e3392286cd3bb0fa5254338"
+    },
+    {
+      "repo": "portfolio",
+      "sha": "9914bc6",
+      "message": "feat: commits em repositórios privados somados e rotulados no KPI; retrato pagina a API (sem teto de 100) e conta só commits do autor",
+      "date": "2026-12-09T00:57:48Z",
+      "url": "https://github.com/pedrolucas201/portfolio/commit/9914bc63fd03d6bfbb92df617a743b8415cb8b31"
+    },
     {
       "repo": "portfolio",
       "sha": "d359c28",
@@ -107,34 +135,6 @@
       "message": "Merge feat/freelas",
       "date": "2026-12-09T00:51:25Z",
       "url": "https://github.com/pedrolucas201/portfolio/commit/c0996e544a9ba46e18fc815b9cd908e68c036f68"
-    },
-    {
-      "repo": "portfolio",
-      "sha": "a7901c8",
-      "message": "content: freelas em cards próprios (La Carne Burger, Galeteria WJ, Lima Paz Advogados); CV com os freelas em uma linha",
-      "date": "2026-12-09T00:51:02Z",
-      "url": "https://github.com/pedrolucas201/portfolio/commit/a7901c842684769e88eb78b298413d88ae413577"
-    },
-    {
-      "repo": "portfolio",
-      "sha": "e4b7261",
-      "message": "chore: atualiza retrato do git",
-      "date": "2026-12-07T15:07:03Z",
-      "url": "https://github.com/pedrolucas201/portfolio/commit/e4b7261ef40b85ee80cacb807e6f1703788f556f"
-    },
-    {
-      "repo": "portfolio",
-      "sha": "99c3209",
-      "message": "chore: atualiza retrato do git",
-      "date": "2026-12-07T15:03:36Z",
-      "url": "https://github.com/pedrolucas201/portfolio/commit/99c3209f532e59ccdccb753c18d0c6a7e4c35cca"
-    },
-    {
-      "repo": "portfolio",
-      "sha": "56f7f6b",
-      "message": "feat: foto no lugar das iniciais (início, menu e currículo)",
-      "date": "2026-12-07T15:03:36Z",
-      "url": "https://github.com/pedrolucas201/portfolio/commit/56f7f6b64f5836544c2c10f77987fda97d995647"
     }
   ],
   "repos": {
@@ -177,7 +177,7 @@
     },
     "pierfans": {
       "private": true,
-      "total": 46,
+      "total": 45,
       "capped": false,
       "lastDate": "2026-10-23T19:52:02Z",
       "recent": [
@@ -211,24 +211,24 @@
     },
     "portfolio": {
       "private": false,
-      "total": 40,
+      "total": 44,
       "capped": false,
-      "lastDate": "2026-12-09T00:52:48Z",
+      "lastDate": "2026-12-09T01:05:55Z",
       "recent": [
         {
-          "date": "2026-12-09T00:52:48Z",
+          "date": "2026-12-09T01:05:55Z",
           "message": "chore: atualiza retrato do git",
-          "url": "https://github.com/pedrolucas201/portfolio/commit/d359c28674a0468744544193751687686679a34b"
+          "url": "https://github.com/pedrolucas201/portfolio/commit/86922e703cda788140ecd5287dd7868e080825d3"
         },
         {
-          "date": "2026-12-09T00:51:25Z",
-          "message": "Merge feat/freelas",
-          "url": "https://github.com/pedrolucas201/portfolio/commit/c0996e544a9ba46e18fc815b9cd908e68c036f68"
+          "date": "2026-12-09T01:02:40Z",
+          "message": "Merge feat/kpi-privados",
+          "url": "https://github.com/pedrolucas201/portfolio/commit/2310029ac572b8a4227ab36e6986ee87ffbc1a98"
         },
         {
-          "date": "2026-12-09T00:51:02Z",
-          "message": "content: freelas em cards próprios (La Carne Burger, Galeteria WJ, Lima Paz Advogados); CV com os freelas em uma linha",
-          "url": "https://github.com/pedrolucas201/portfolio/commit/a7901c842684769e88eb78b298413d88ae413577"
+          "date": "2026-12-09T00:59:43Z",
+          "message": "content: link do site da Lima Paz Advogados",
+          "url": "https://github.com/pedrolucas201/portfolio/commit/5dd7354941354de08e3392286cd3bb0fa5254338"
         }
       ]
     },
@@ -284,5 +284,5 @@
       ]
     }
   },
-  "reposAt": "2026-12-09T01:02:42.466Z"
+  "reposAt": "2026-12-09T02:11:29.649Z"
 }
