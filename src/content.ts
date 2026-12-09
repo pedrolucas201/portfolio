@@ -319,6 +319,7 @@ export const content: Record<Lang, Content> = {
         summary:
           'Freela: site institucional de um escritório de advocacia, pensado pro celular e pra anúncio pago: áreas de atuação, contato pelo WhatsApp e mapa, dentro das regras de publicidade da OAB. Meta e Google só carregam depois do aceite de cookies.',
         stack: ['React', 'Vite', 'Tailwind CSS', 'Firebase'],
+        live: 'https://limapaz.adv.br',
       },
       {
         id: 'dashunlock',
@@ -561,6 +562,7 @@ export const content: Record<Lang, Content> = {
         summary:
           'Freelance: website for a law firm, built for mobile and paid ads: practice areas, WhatsApp contact and map, within the Brazilian Bar’s advertising rules. Meta and Google only load after cookie consent.',
         stack: ['React', 'Vite', 'Tailwind CSS', 'Firebase'],
+        live: 'https://limapaz.adv.br',
       },
       {
         id: 'dashunlock',
