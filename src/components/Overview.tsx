@@ -4,14 +4,15 @@ import { Odometer } from './Odometer'
 
 // roll: primeira visita da sessão (tem abertura); ready: a abertura fechou.
 // asOf: data do retrato dos commits (o número envelhece até o próximo deploy).
-type Props = { c: Content; commits: number | null; asOf: string; roll: boolean; ready: boolean }
+// privateCommits: soma dos repositórios privados, já formatada; vai rotulada na nota, separada do número público.
+type Props = { c: Content; commits: number | null; privateCommits: string; asOf: string; roll: boolean; ready: boolean }
 
 // Perfil + "sobre" (trajetória, hoje, o que busca) + indicadores. O essencial dos primeiros 30 s está aqui.
-export function Overview({ c, commits, asOf, roll, ready }: Props) {
+export function Overview({ c, commits, privateCommits, asOf, roll, ready }: Props) {
   const all = [...c.work, ...c.projects]
   const kpis: [string, string | number, string?][] = [
     [c.ui.kpi.operational, all.filter((s) => s.status === 'ok').length],
-    [c.ui.kpi.commits, commits ?? '…', `${c.ui.activity.snapshot} ${asOf}`],
+    [c.ui.kpi.commits, commits ?? '…', `+${privateCommits} ${c.ui.kpi.private} · ${c.ui.activity.snapshot} ${asOf}`],
     [c.incidents.length === 1 ? c.ui.kpi.incident : c.ui.kpi.incidents, c.incidents.length],
     [c.ui.kpi.stack, c.stack.prod.length],
   ]

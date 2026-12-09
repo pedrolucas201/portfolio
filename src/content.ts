@@ -66,7 +66,7 @@ export type Content = {
     contact: { intro: string; copy: string }
     boot: { skip: string; lines: [string, string][]; done: string }
     top: { since: string; local: string }
-    kpi: { operational: string; commits: string; incident: string; incidents: string; stack: string }
+    kpi: { operational: string; commits: string; private: string; incident: string; incidents: string; stack: string }
     service: { open: string; close: string; architecture: string; live: string; fullArchitecture: string }
     incident: { symptom: string; cause: string; fix: string; replay: string; backoff: string; resolved: string }
     activity: { title: string; snapshot: string }
@@ -204,6 +204,7 @@ export const content: Record<Lang, Content> = {
       kpi: {
         operational: 'serviços operacionais',
         commits: 'commits públicos · 90 dias',
+        private: 'em repos privados',
         incident: 'incidente resolvido',
         incidents: 'incidentes resolvidos',
         stack: 'tecnologias em produção',
@@ -318,6 +319,7 @@ export const content: Record<Lang, Content> = {
         summary:
           'Freela: site institucional de um escritório de advocacia, pensado pro celular e pra anúncio pago: áreas de atuação, contato pelo WhatsApp e mapa, dentro das regras de publicidade da OAB. Meta e Google só carregam depois do aceite de cookies.',
         stack: ['React', 'Vite', 'Tailwind CSS', 'Firebase'],
+        live: 'https://limapaz.adv.br',
       },
       {
         id: 'dashunlock',
@@ -445,6 +447,7 @@ export const content: Record<Lang, Content> = {
       kpi: {
         operational: 'operational services',
         commits: 'public commits · 90 days',
+        private: 'in private repos',
         incident: 'resolved incident',
         incidents: 'resolved incidents',
         stack: 'technologies in production',
@@ -559,6 +562,7 @@ export const content: Record<Lang, Content> = {
         summary:
           'Freelance: website for a law firm, built for mobile and paid ads: practice areas, WhatsApp contact and map, within the Brazilian Bar’s advertising rules. Meta and Google only load after cookie consent.',
         stack: ['React', 'Vite', 'Tailwind CSS', 'Firebase'],
+        live: 'https://limapaz.adv.br',
       },
       {
         id: 'dashunlock',
