@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-09T00:52:06.040Z",
-  "total": 42,
+  "generatedAt": "2026-12-09T00:56:22.022Z",
+  "total": 45,
   "perDay": [
     0,
     0,
@@ -91,9 +91,30 @@
     0,
     0,
     8,
-    0
+    3
   ],
   "commits": [
+    {
+      "repo": "portfolio",
+      "sha": "d359c28",
+      "message": "chore: atualiza retrato do git",
+      "date": "2026-12-09T00:52:48Z",
+      "url": "https://github.com/pedrolucas201/portfolio/commit/d359c28674a0468744544193751687686679a34b"
+    },
+    {
+      "repo": "portfolio",
+      "sha": "c0996e5",
+      "message": "Merge feat/freelas",
+      "date": "2026-12-09T00:51:25Z",
+      "url": "https://github.com/pedrolucas201/portfolio/commit/c0996e544a9ba46e18fc815b9cd908e68c036f68"
+    },
+    {
+      "repo": "portfolio",
+      "sha": "a7901c8",
+      "message": "content: freelas em cards próprios (La Carne Burger, Galeteria WJ, Lima Paz Advogados); CV com os freelas em uma linha",
+      "date": "2026-12-09T00:51:02Z",
+      "url": "https://github.com/pedrolucas201/portfolio/commit/a7901c842684769e88eb78b298413d88ae413577"
+    },
     {
       "repo": "portfolio",
       "sha": "e4b7261",
@@ -114,27 +135,6 @@
       "message": "feat: foto no lugar das iniciais (início, menu e currículo)",
       "date": "2026-12-07T15:03:36Z",
       "url": "https://github.com/pedrolucas201/portfolio/commit/56f7f6b64f5836544c2c10f77987fda97d995647"
-    },
-    {
-      "repo": "portfolio",
-      "sha": "e28a104",
-      "message": "content: texto da prévia do link sem disponibilidade (envelhece no cache)",
-      "date": "2026-12-07T15:01:37Z",
-      "url": "https://github.com/pedrolucas201/portfolio/commit/e28a104f667ca5eb095f0720d9ea4d8a0ada4634"
-    },
-    {
-      "repo": "portfolio",
-      "sha": "afc65bc",
-      "message": "chore: atualiza retrato do git",
-      "date": "2026-12-07T12:21:37Z",
-      "url": "https://github.com/pedrolucas201/portfolio/commit/afc65bc05986e3b58e4b29059c5a777ae4ee50d9"
-    },
-    {
-      "repo": "portfolio",
-      "sha": "f76b40d",
-      "message": "fix: tela limpa na barra do topo (não cobre texto no celular); Pierfans encerrada (jun–out/2026); gás com usuários reais",
-      "date": "2026-12-07T12:20:01Z",
-      "url": "https://github.com/pedrolucas201/portfolio/commit/f76b40d4e5e8796720539e2bde3c28b00798f84f"
     }
   ],
   "repos": {
@@ -194,8 +194,8 @@
     },
     "invo": {
       "private": true,
-      "total": 300,
-      "capped": true,
+      "total": 1009,
+      "capped": false,
       "lastDate": "2026-12-08T17:54:18Z",
       "recent": [
         {
@@ -211,31 +211,31 @@
     },
     "portfolio": {
       "private": false,
-      "total": 37,
+      "total": 40,
       "capped": false,
-      "lastDate": "2026-12-07T15:07:03Z",
+      "lastDate": "2026-12-09T00:52:48Z",
       "recent": [
         {
-          "date": "2026-12-07T15:07:03Z",
+          "date": "2026-12-09T00:52:48Z",
           "message": "chore: atualiza retrato do git",
-          "url": "https://github.com/pedrolucas201/portfolio/commit/e4b7261ef40b85ee80cacb807e6f1703788f556f"
+          "url": "https://github.com/pedrolucas201/portfolio/commit/d359c28674a0468744544193751687686679a34b"
         },
         {
-          "date": "2026-12-07T15:03:36Z",
-          "message": "chore: atualiza retrato do git",
-          "url": "https://github.com/pedrolucas201/portfolio/commit/99c3209f532e59ccdccb753c18d0c6a7e4c35cca"
+          "date": "2026-12-09T00:51:25Z",
+          "message": "Merge feat/freelas",
+          "url": "https://github.com/pedrolucas201/portfolio/commit/c0996e544a9ba46e18fc815b9cd908e68c036f68"
         },
         {
-          "date": "2026-12-07T15:03:36Z",
-          "message": "feat: foto no lugar das iniciais (início, menu e currículo)",
-          "url": "https://github.com/pedrolucas201/portfolio/commit/56f7f6b64f5836544c2c10f77987fda97d995647"
+          "date": "2026-12-09T00:51:02Z",
+          "message": "content: freelas em cards próprios (La Carne Burger, Galeteria WJ, Lima Paz Advogados); CV com os freelas em uma linha",
+          "url": "https://github.com/pedrolucas201/portfolio/commit/a7901c842684769e88eb78b298413d88ae413577"
         }
       ]
     },
     "lacarne": {
       "private": true,
-      "total": 100,
-      "capped": true,
+      "total": 290,
+      "capped": false,
       "lastDate": "2026-12-04T01:02:17Z",
       "recent": [
         {
@@ -251,8 +251,8 @@
     },
     "galeteria": {
       "private": true,
-      "total": 100,
-      "capped": true,
+      "total": 149,
+      "capped": false,
       "lastDate": "2026-12-09T00:00:54Z",
       "recent": [
         {
@@ -268,8 +268,8 @@
     },
     "limapaz": {
       "private": true,
-      "total": 100,
-      "capped": true,
+      "total": 114,
+      "capped": false,
       "lastDate": "2026-12-08T19:42:50Z",
       "recent": [
         {
@@ -284,5 +284,5 @@
       ]
     }
   },
-  "reposAt": "2026-12-09T00:52:06.040Z"
+  "reposAt": "2026-12-09T00:56:22.022Z"
 }

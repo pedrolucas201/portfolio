@@ -17,7 +17,7 @@ import { Sidebar, type NavItem } from './components/Sidebar'
 import { StackPage } from './components/StackPage'
 import { TabBar, type Tab } from './components/TabBar'
 import { TopBar } from './components/TopBar'
-import { activity } from './activity'
+import { activity, privateTotal } from './activity'
 import { useTabs } from './hooks/useTabs'
 
 // Menu recolhido é preferência de quem visita: fica no navegador dele. Sem storage, abre normal.
@@ -147,6 +147,7 @@ export default function App() {
     overview: () => <Overview
         c={c}
         commits={activity.total}
+        privateCommits={privateTotal.toLocaleString(lang === 'pt' ? 'pt-BR' : 'en')}
         asOf={new Intl.DateTimeFormat(lang === 'pt' ? 'pt-BR' : 'en', { day: '2-digit', month: 'short' }).format(new Date(activity.snapshotAt!))}
         roll={firstVisit}
         ready={!booting}

@@ -31,11 +31,23 @@ function token() {
 const auth = token()
 const headers = auth ? { Authorization: `Bearer ${auth}` } : {}
 
+// Todas as páginas (a API devolve no máximo 100 por vez), só commits do Pedro. null = 404.
+async function allCommits(full) {
+  const list = []
+  for (let page = 1; ; page++) {
+    const res = await fetch(`https://api.github.com/repos/${full}/commits?per_page=100&page=${page}&since=${since}&author=${USER}`, { headers })
+    if (res.status === 404) return null
+    if (!res.ok) throw new Error(`${full}: HTTP ${res.status}`)
+    const batch = await res.json()
+    list.push(...batch)
+    if (batch.length < 100) return list
+  }
+}
+
 async function commits(repo) {
-  const res = await fetch(`https://api.github.com/repos/${USER}/${repo}/commits?per_page=100&since=${since}`, { headers })
-  if (res.status === 404) return null // não existe (ainda) ou é privado sem token
-  if (!res.ok) throw new Error(`${repo}: HTTP ${res.status}`)
-  return (await res.json()).map((c) => ({
+  const list = await allCommits(`${USER}/${repo}`)
+  if (!list) return null // não existe (ainda) ou é privado sem token
+  return list.map((c) => ({
     repo,
     sha: c.sha.slice(0, 7),
     message: c.commit.message.split('\n')[0],
@@ -79,7 +91,7 @@ for (const repo of ACTIVITY) {
     out.repos[repo] = {
       private: priv,
       total: list.length,
-      capped: list.length === 100,
+      capped: false,
       lastDate: list[0]?.date ?? null,
       // Repo privado: só a data. Mensagem e link nunca saem daqui.
       recent: list.slice(0, 3).map((c) => (priv ? { date: c.date } : { date: c.date, message: c.message, url: c.url })),
@@ -98,19 +110,16 @@ if (existsSync(PRIVATE_MAP)) {
   for (const [key, fullNames] of Object.entries(groups)) {
     try {
       const dates = []
-      let capped = false
       for (const full of fullNames) {
-        const res = await fetch(`https://api.github.com/repos/${full}/commits?per_page=100&since=${since}&author=${USER}`, { headers })
-        if (!res.ok) throw new Error(`HTTP ${res.status}`)
-        const list = await res.json()
-        capped ||= list.length === 100
+        const list = await allCommits(full)
+        if (!list) throw new Error('HTTP 404')
         dates.push(...list.map((c) => c.commit.author.date))
       }
       dates.sort((a, b) => b.localeCompare(a))
       out.repos[key] = {
         private: true,
         total: dates.length,
-        capped,
+        capped: false,
         lastDate: dates[0] ?? null,
         recent: dates.slice(0, 3).map((date) => ({ date })),
       }

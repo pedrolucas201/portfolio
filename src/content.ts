@@ -66,7 +66,7 @@ export type Content = {
     contact: { intro: string; copy: string }
     boot: { skip: string; lines: [string, string][]; done: string }
     top: { since: string; local: string }
-    kpi: { operational: string; commits: string; incident: string; incidents: string; stack: string }
+    kpi: { operational: string; commits: string; private: string; incident: string; incidents: string; stack: string }
     service: { open: string; close: string; architecture: string; live: string; fullArchitecture: string }
     incident: { symptom: string; cause: string; fix: string; replay: string; backoff: string; resolved: string }
     activity: { title: string; snapshot: string }
@@ -204,6 +204,7 @@ export const content: Record<Lang, Content> = {
       kpi: {
         operational: 'serviços operacionais',
         commits: 'commits públicos · 90 dias',
+        private: 'em repos privados',
         incident: 'incidente resolvido',
         incidents: 'incidentes resolvidos',
         stack: 'tecnologias em produção',
@@ -445,6 +446,7 @@ export const content: Record<Lang, Content> = {
       kpi: {
         operational: 'operational services',
         commits: 'public commits · 90 days',
+        private: 'in private repos',
         incident: 'resolved incident',
         incidents: 'resolved incidents',
         stack: 'technologies in production',
