@@ -95,9 +95,9 @@ export function IncidentReplay({ incident: i, labels }: Props) {
       </dl>
 
       <footer className="mt-4 flex gap-4 text-sm">
-        <a href={i.link.href} className="text-info underline-offset-4 hover:underline">
+        {i.link && <a href={i.link.href} className="text-info underline-offset-4 hover:underline">
           {i.link.label} ↗
-        </a>
+        </a>}
         <button type="button" onClick={() => {
             setShown(0)
             setRun((r) => r + 1)

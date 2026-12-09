@@ -24,6 +24,7 @@ export type Service = {
   architecture?: string // diagrama completo (archify), só de projeto próprio e em alto nível
   links?: Link[]
   diagram?: Diagram
+  freela?: true // no PDF do CV vira uma linha só (cvFreelance), pra caber em 1 página
 }
 
 export type LogLine = { t: string; level: 'err' | 'warn' | 'ok' | 'info'; text: string }
@@ -37,7 +38,7 @@ export type Incident = {
   fix: string
   log: LogLine[]
   backoffMinutes: number[]
-  link: Link
+  link?: Link
 }
 
 export type Content = {
@@ -77,6 +78,7 @@ export type Content = {
     stackPage: { intro: string; legend: string; query: string; usedIn: string; none: string }
     education: string
     cvWork: string
+    cvFreelance: string
     cvPage: { subtitle: string; summary: string; skills: string; download: string }
     projects: string
   }
@@ -120,10 +122,10 @@ export const PHONE = { label: '+55 (81) 99325-9534', href: `tel:+${WHATSAPP}` }
 export const GITHUB_USER = 'pedrolucas201'
 // Repositórios públicos do gráfico de atividade e do total de commits. Lista fechada de propósito:
 // nada de repo de cliente entra por acidente.
-export const PUBLIC_REPOS = ['pede-direto', 'dashunlock', 'portfolio']
+export const PUBLIC_REPOS = ['dashunlock', 'portfolio']
 // Repositórios próprios da aba "agora". Privado mostra só contagem e data. Trabalho de cliente entra somado por
 // empresa, com o mapa de repos fora do git (activity.private.json).
-export const ACTIVITY_REPOS = ['pede-direto', 'dashunlock', 'gas-manager', 'portfolio']
+export const ACTIVITY_REPOS = ['dashunlock', 'gas-manager', 'portfolio']
 export const CAREER_START = new Date(2024, 10, 1) // nov/2024, primeiro emprego como dev (CV)
 
 const contacts: Link[] = [
@@ -139,23 +141,6 @@ const stack = {
   known: ['TypeScript', 'Node.js', 'Java', 'Angular', 'Ionic'],
 }
 
-// Fonte: descrição e README do repo público pede-direto.
-const pedeDiretoDiagram = (l: { client: string; site: string; panel: string; wa: string }): Diagram => ({
-  nodes: [
-    { id: 'client', label: l.client, x: 10, y: 50 },
-    { id: 'site', label: l.site, x: 38, y: 50 },
-    { id: 'db', label: 'Firestore', x: 66, y: 22 },
-    { id: 'wa', label: l.wa, x: 66, y: 78 },
-    { id: 'panel', label: l.panel, x: 90, y: 22 },
-  ],
-  edges: [
-    { from: 'client', to: 'site' },
-    { from: 'site', to: 'db', label: 'App Check' },
-    { from: 'site', to: 'wa' },
-    { from: 'db', to: 'panel' },
-  ],
-})
-
 // Fonte: README do repo público dashunlock.
 const dashUnlockDiagram = (l: { unit: string; app: string; report: string }): Diagram => ({
   nodes: [
@@ -169,7 +154,7 @@ const dashUnlockDiagram = (l: { unit: string; app: string; report: string }): Di
   ],
 })
 
-// Fonte: PR #36 público do pede-direto. As linhas "teste" são do teste com 403 simulado, não de produção.
+// Fonte: PR #36 do repo da La Carne (privado desde 12/2026). As linhas "teste" são do teste com 403 simulado, não de produção.
 const incidentLog = (l: { fixTag: string; testTag: string; blocked: string; down: string; watch: string; r1: string; r2: string; reset: string }): LogLine[] => [
   { t: '22:05', level: 'err', text: 'permission-denied | App Check: 403 (appCheck/throttled)' },
   { t: '22:05', level: 'warn', text: l.blocked },
@@ -260,6 +245,7 @@ export const content: Record<Lang, Content> = {
       },
       education: 'Formação',
       cvWork: 'Experiência',
+      cvFreelance: 'Freelas: sites de pedidos com painel da loja (La Carne Burger, Galeteria WJ) e site institucional (Lima Paz Advogados).',
       cvPage: { subtitle: 'Mesmo conteúdo do site, em formato de currículo.', summary: 'Resumo', skills: 'Competências', download: 'Baixar PDF' },
       projects: 'Projetos próprios',
     },
@@ -305,16 +291,33 @@ export const content: Record<Lang, Content> = {
     ],
     projects: [
       {
-        id: 'pede-direto',
-        name: 'Pede Direto · La Carne Burger',
+        id: 'lacarne',
+        name: 'La Carne Burger',
         status: 'ok',
+        freela: true,
         summary:
-          'Site de pedidos que manda o pedido pronto pro WhatsApp da loja, sem app de delivery no meio, com painel pra loja. Feito pra um cliente real e pensado como white label.',
+          'Freela: site de pedidos de uma hamburgueria, que manda o pedido pronto pro WhatsApp da loja, sem app de delivery no meio, com painel pra loja.',
         stack: ['JavaScript', 'Firebase', 'Firestore', 'App Check'],
         live: 'https://lacarne.com.br',
-        architecture: '/arquitetura/pede-direto.html',
-        links: [repo('pede-direto')],
-        diagram: pedeDiretoDiagram({ client: 'Cliente', site: 'Site de pedidos', panel: 'Painel da loja', wa: 'WhatsApp da loja' }),
+      },
+      {
+        id: 'galeteria',
+        name: 'Galeteria WJ',
+        status: 'ok',
+        freela: true,
+        summary:
+          'Freela: site de pedidos de um restaurante, com painel do balcão e app Android que toca alarme a cada pedido novo, mesmo com a tela apagada, e imprime a comanda na térmica. O WhatsApp abre no aceite e na saída pra entrega.',
+        stack: ['React', 'TypeScript', 'Vite', 'Firebase', 'Firestore', 'Kotlin', 'Android'],
+        live: 'https://galeteriawj.com.br',
+      },
+      {
+        id: 'limapaz',
+        name: 'Lima Paz Advogados',
+        status: 'ok',
+        freela: true,
+        summary:
+          'Freela: site institucional de um escritório de advocacia, pensado pro celular e pra anúncio pago: áreas de atuação, contato pelo WhatsApp e mapa, dentro das regras de publicidade da OAB. Meta e Google só carregam depois do aceite de cookies.',
+        stack: ['React', 'Vite', 'Tailwind CSS', 'Firebase'],
       },
       {
         id: 'dashunlock',
@@ -347,7 +350,7 @@ export const content: Record<Lang, Content> = {
     incidents: [
       {
         date: '08/11/2026',
-        service: 'Pede Direto',
+        service: 'La Carne Burger',
         title: 'Painel da loja fora por 16 min',
         symptom: 'Das 22:05 às 22:21 o painel parou com "App Check: 403 (throttled)".',
         cause:
@@ -364,7 +367,6 @@ export const content: Record<Lang, Content> = {
           reset: 'token bom → contagem zerada · 63/63 testes',
         }),
         backoffMinutes: [1, 2, 4, 8, 15],
-        link: { label: 'PR #36', href: 'https://github.com/pedrolucas201/pede-direto/pull/36' },
       },
     ],
     stack,
@@ -378,7 +380,7 @@ export const content: Record<Lang, Content> = {
     education: ['Análise e Desenvolvimento de Sistemas, UNINASSAU (2026 – 2028, em andamento)', 'Português nativo · inglês intermediário'],
     about: [
       { title: 'Origem', text: 'Comecei na Virtual Vision, em Recife, em novembro de 2024, já em produção crítica: o ConectaSUAS, SaaS multi-tenant de gestão pública usado por 5 prefeituras. Ali aprendi a manter sistema no ar, achar causa raiz lendo log e subir hotfix com rollback planejado. Também acumulei o papel de QA do time.' },
-      { title: 'Hoje', text: 'Trabalho como PJ, remoto, nos projetos da Invo: entrego apps Flutter e backends Go, do levantamento de requisitos ao suporte depois do lançamento. Por fora, mantenho produtos meus no ar, como o Pede Direto, e curso ADS na UNINASSAU.' },
+      { title: 'Hoje', text: 'Trabalho como PJ, remoto, nos projetos da Invo: entrego apps Flutter e backends Go, do levantamento de requisitos ao suporte depois do lançamento. Por fora, faço sites pra clientes de freela, mantenho um produto meu no ar e curso ADS na UNINASSAU.' },
       { title: 'Como trabalho', text: 'Antes de codar, escrevo o critério de pronto, incluindo o que não pode acontecer. Causa raiz eu confiro no código e no estado real, não suponho. Teste verde só prova o que exercita: quando depende do aparelho, valido em aparelho real. E em produção sem staging, subo com o rollback pronto.' },
     ],
     method: [
@@ -484,6 +486,7 @@ export const content: Record<Lang, Content> = {
       },
       education: 'Education',
       cvWork: 'Experience',
+      cvFreelance: 'Freelance: ordering sites with a store dashboard (La Carne Burger, Galeteria WJ) and a law firm website (Lima Paz Advogados).',
       cvPage: { subtitle: 'Same content as the site, in resume format.', summary: 'Summary', skills: 'Skills', download: 'Download PDF' },
       projects: 'Own projects',
     },
@@ -529,16 +532,33 @@ export const content: Record<Lang, Content> = {
     ],
     projects: [
       {
-        id: 'pede-direto',
-        name: 'Pede Direto · La Carne Burger',
+        id: 'lacarne',
+        name: 'La Carne Burger',
         status: 'ok',
+        freela: true,
         summary:
-          'Ordering site that sends the finished order to the restaurant’s WhatsApp, no delivery app in between, plus a store dashboard. Built for a real client, designed as white label.',
+          'Freelance: ordering site for a burger place that sends the finished order to the restaurant’s WhatsApp, no delivery app in between, plus a store dashboard.',
         stack: ['JavaScript', 'Firebase', 'Firestore', 'App Check'],
         live: 'https://lacarne.com.br',
-        architecture: '/arquitetura/pede-direto.html',
-        links: [repo('pede-direto')],
-        diagram: pedeDiretoDiagram({ client: 'Customer', site: 'Ordering site', panel: 'Store dashboard', wa: 'Store WhatsApp' }),
+      },
+      {
+        id: 'galeteria',
+        name: 'Galeteria WJ',
+        status: 'ok',
+        freela: true,
+        summary:
+          'Freelance: ordering site for a restaurant, with a counter dashboard and an Android app that rings an alarm on every new order, even with the screen off, and prints the ticket on the thermal printer. WhatsApp opens when an order is accepted and when it leaves for delivery.',
+        stack: ['React', 'TypeScript', 'Vite', 'Firebase', 'Firestore', 'Kotlin', 'Android'],
+        live: 'https://galeteriawj.com.br',
+      },
+      {
+        id: 'limapaz',
+        name: 'Lima Paz Advogados',
+        status: 'ok',
+        freela: true,
+        summary:
+          'Freelance: website for a law firm, built for mobile and paid ads: practice areas, WhatsApp contact and map, within the Brazilian Bar’s advertising rules. Meta and Google only load after cookie consent.',
+        stack: ['React', 'Vite', 'Tailwind CSS', 'Firebase'],
       },
       {
         id: 'dashunlock',
@@ -570,7 +590,7 @@ export const content: Record<Lang, Content> = {
     incidents: [
       {
         date: '2026-11-08',
-        service: 'Pede Direto',
+        service: 'La Carne Burger',
         title: 'Store dashboard down for 16 min',
         symptom: 'From 22:05 to 22:21 the dashboard stopped with "App Check: 403 (throttled)".',
         cause: 'When the App Check token exchange returns 403, the SDK locks the tab for 24 h. The lock lives only in memory.',
@@ -586,7 +606,6 @@ export const content: Record<Lang, Content> = {
           reset: 'good token → counter reset · 63/63 tests',
         }),
         backoffMinutes: [1, 2, 4, 8, 15],
-        link: { label: 'PR #36', href: 'https://github.com/pedrolucas201/pede-direto/pull/36' },
       },
     ],
     stack,
@@ -600,7 +619,7 @@ export const content: Record<Lang, Content> = {
     education: ['Systems Analysis and Development, UNINASSAU (2026 – 2028, in progress)', 'Portuguese native · English intermediate'],
     about: [
       { title: 'Origin', text: 'I started at Virtual Vision, in Recife, in November 2024, already in critical production: ConectaSUAS, a multi-tenant public-management SaaS used by 5 city governments. There I learned to keep a system running, find root causes by reading logs and ship hotfixes with a planned rollback. I also took on the team’s QA role.' },
-      { title: 'Today', text: 'I work as a remote contractor on Invo projects: I deliver Flutter apps and Go backends, from requirements to post-launch support. On the side, I keep products of my own running, like Pede Direto, and study Systems Analysis and Development at UNINASSAU.' },
+      { title: 'Today', text: 'I work as a remote contractor on Invo projects: I deliver Flutter apps and Go backends, from requirements to post-launch support. On the side, I build websites for freelance clients, keep a product of my own running, and study Systems Analysis and Development at UNINASSAU.' },
       { title: 'How I work', text: 'Before coding, I write the definition of done, including what must not happen. I check root causes in the code and the live state instead of assuming. A green test proves only what it exercises: when it depends on the device, I validate on a real device. And in production without staging, I ship with the rollback ready.' },
     ],
     method: [
