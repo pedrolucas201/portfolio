@@ -167,7 +167,7 @@ describe('lógica', () => {
     const ids = (t: string) => usedIn(content.pt, t).map((s) => s.id)
     expect(ids('Laravel')).toEqual(['pierfans'])
     expect(ids('Java')).toEqual(['virtual-vision', 'dashunlock'])
-    expect(ids('JavaScript')).toEqual(['virtual-vision', 'pede-direto'])
+    expect(ids('JavaScript')).toEqual(['virtual-vision', 'lacarne'])
     expect(ids('Go')).toEqual(['invo', 'gas'])
     expect(inProduction(content.pt, 'Node.js')).toBe(false)
   })
@@ -176,8 +176,8 @@ describe('lógica', () => {
     const ids = (t: string) => usedIn(content.pt, t).map((s) => s.id)
     expect(ids('Dart')).toEqual(['invo'])
     expect(ids('PHP')).toEqual(['pierfans'])
-    expect(ids('TypeScript')).toEqual(['portfolio'])
-    expect(ids('React')).toEqual(['gas', 'portfolio'])
+    expect(ids('TypeScript')).toEqual(['galeteria', 'portfolio'])
+    expect(ids('React')).toEqual(['galeteria', 'limapaz', 'gas', 'portfolio'])
     for (const lang of ['pt', 'en'] as const) {
       for (const tech of content[lang].stackGroups.flatMap((g) => g.items)) {
         if (inProduction(content[lang], tech)) expect(usedIn(content[lang], tech), tech).not.toHaveLength(0)

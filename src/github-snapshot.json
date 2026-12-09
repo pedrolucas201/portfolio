@@ -1,9 +1,7 @@
 {
-  "generatedAt": "2026-12-07T15:05:44.851Z",
-  "total": 141,
+  "generatedAt": "2026-12-09T00:49:40.399Z",
+  "total": 42,
   "perDay": [
-    0,
-    0,
     0,
     0,
     0,
@@ -53,8 +51,6 @@
     0,
     0,
     1,
-    17,
-    2,
     0,
     0,
     0,
@@ -63,37 +59,48 @@
     0,
     0,
     0,
-    23,
-    0,
-    2,
-    8,
-    18,
     0,
     0,
-    2,
-    8,
+    0,
+    21,
+    0,
+    0,
+    0,
+    0,
+    0,
     0,
     8,
     0,
-    6,
-    2,
     0,
     0,
     0,
     0,
-    4,
-    19,
-    0,
-    4,
     0,
     0,
     0,
-    6,
     0,
     0,
-    7
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    8,
+    0
   ],
   "commits": [
+    {
+      "repo": "portfolio",
+      "sha": "e4b7261",
+      "message": "chore: atualiza retrato do git",
+      "date": "2026-12-07T15:07:03Z",
+      "url": "https://github.com/pedrolucas201/portfolio/commit/e4b7261ef40b85ee80cacb807e6f1703788f556f"
+    },
     {
       "repo": "portfolio",
       "sha": "99c3209",
@@ -128,39 +135,9 @@
       "message": "fix: tela limpa na barra do topo (não cobre texto no celular); Pierfans encerrada (jun–out/2026); gás com usuários reais",
       "date": "2026-12-07T12:20:01Z",
       "url": "https://github.com/pedrolucas201/portfolio/commit/f76b40d4e5e8796720539e2bde3c28b00798f84f"
-    },
-    {
-      "repo": "portfolio",
-      "sha": "d3ea4db",
-      "message": "content: regera cv-pt/en.pdf (Go na frente, Invo sem PostgreSQL/S3, sem CI)",
-      "date": "2026-12-07T12:15:20Z",
-      "url": "https://github.com/pedrolucas201/portfolio/commit/d3ea4db77fb2f76da58b52c3237c6c54beff3377"
     }
   ],
   "repos": {
-    "pede-direto": {
-      "private": false,
-      "total": 100,
-      "capped": true,
-      "lastDate": "2026-12-04T01:02:17Z",
-      "recent": [
-        {
-          "date": "2026-12-04T01:02:17Z",
-          "message": "Merge pull request #70 from pedrolucas201/feat/combo-la-burgue",
-          "url": "https://github.com/pedrolucas201/pede-direto/commit/98eb02aa3e91c8999a4c1a4a6c1a7915159134c9"
-        },
-        {
-          "date": "2026-12-04T01:01:52Z",
-          "message": "feat(cardapio): o combo passa a se chamar La Burgue",
-          "url": "https://github.com/pedrolucas201/pede-direto/commit/1fb4c2119856e41a4615265d7f8ddf42604877f0"
-        },
-        {
-          "date": "2026-12-03T23:58:35Z",
-          "message": "Merge pull request #69 from pedrolucas201/feat/combo-manso",
-          "url": "https://github.com/pedrolucas201/pede-direto/commit/01a5494dcef378e8ef28b2a80bd5fc5299bfe61e"
-        }
-      ]
-    },
     "dashunlock": {
       "private": false,
       "total": 5,
@@ -219,25 +196,30 @@
       "private": true,
       "total": 300,
       "capped": true,
-      "lastDate": "2026-12-07T12:43:26Z",
+      "lastDate": "2026-12-08T17:54:18Z",
       "recent": [
         {
-          "date": "2026-12-07T12:43:26Z"
+          "date": "2026-12-08T17:54:18Z"
         },
         {
-          "date": "2026-12-07T12:43:26Z"
+          "date": "2026-12-08T17:54:18Z"
         },
         {
-          "date": "2026-12-07T12:42:45Z"
+          "date": "2026-12-08T17:53:27Z"
         }
       ]
     },
     "portfolio": {
       "private": false,
-      "total": 36,
+      "total": 37,
       "capped": false,
-      "lastDate": "2026-12-07T15:03:36Z",
+      "lastDate": "2026-12-07T15:07:03Z",
       "recent": [
+        {
+          "date": "2026-12-07T15:07:03Z",
+          "message": "chore: atualiza retrato do git",
+          "url": "https://github.com/pedrolucas201/portfolio/commit/e4b7261ef40b85ee80cacb807e6f1703788f556f"
+        },
         {
           "date": "2026-12-07T15:03:36Z",
           "message": "chore: atualiza retrato do git",
@@ -247,14 +229,60 @@
           "date": "2026-12-07T15:03:36Z",
           "message": "feat: foto no lugar das iniciais (início, menu e currículo)",
           "url": "https://github.com/pedrolucas201/portfolio/commit/56f7f6b64f5836544c2c10f77987fda97d995647"
+        }
+      ]
+    },
+    "lacarne": {
+      "private": true,
+      "total": 100,
+      "capped": true,
+      "lastDate": "2026-12-04T01:02:17Z",
+      "recent": [
+        {
+          "date": "2026-12-04T01:02:17Z"
         },
         {
-          "date": "2026-12-07T15:01:37Z",
-          "message": "content: texto da prévia do link sem disponibilidade (envelhece no cache)",
-          "url": "https://github.com/pedrolucas201/portfolio/commit/e28a104f667ca5eb095f0720d9ea4d8a0ada4634"
+          "date": "2026-12-04T01:01:52Z"
+        },
+        {
+          "date": "2026-12-03T23:58:35Z"
+        }
+      ]
+    },
+    "galeteria": {
+      "private": true,
+      "total": 100,
+      "capped": true,
+      "lastDate": "2026-12-09T00:00:54Z",
+      "recent": [
+        {
+          "date": "2026-12-09T00:00:54Z"
+        },
+        {
+          "date": "2026-12-09T00:00:47Z"
+        },
+        {
+          "date": "2026-12-08T23:52:46Z"
+        }
+      ]
+    },
+    "limapaz": {
+      "private": true,
+      "total": 100,
+      "capped": true,
+      "lastDate": "2026-12-08T19:42:50Z",
+      "recent": [
+        {
+          "date": "2026-12-08T19:42:50Z"
+        },
+        {
+          "date": "2026-12-08T19:42:50Z"
+        },
+        {
+          "date": "2026-12-08T19:42:45Z"
         }
       ]
     }
   },
-  "reposAt": "2026-12-07T15:05:44.851Z"
+  "reposAt": "2026-12-09T00:49:40.399Z"
 }

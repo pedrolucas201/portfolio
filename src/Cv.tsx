@@ -57,9 +57,10 @@ export function Cv({ c }: { c: Content }) {
         ))}
       </Block>
       <Block title={c.ui.projects}>
-        {c.projects.map((s) => (
+        {c.projects.filter((s) => !s.freela).map((s) => (
           <Entry key={s.name} s={s} />
         ))}
+        <p>{c.ui.cvFreelance}</p>
       </Block>
       <Block title={c.ui.nav.stack}>
         <p>

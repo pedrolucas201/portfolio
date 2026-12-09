@@ -17,7 +17,9 @@ const repos = (snapshot as { repos?: Record<string, RepoActivity> }).repos ?? {}
 const SERVICE_OF: Record<string, string> = {
   pierfans: 'pierfans',
   invo: 'invo',
-  'pede-direto': 'pede-direto',
+  lacarne: 'lacarne',
+  galeteria: 'galeteria',
+  limapaz: 'limapaz',
   dashunlock: 'dashunlock',
   'gas-manager': 'gas',
   portfolio: 'portfolio',
@@ -34,7 +36,7 @@ export function NowPage({ c, lang, onOpen, activity }: Props) {
   const now = new Date(snapshot.generatedAt).getTime()
   const fmt = new Intl.DateTimeFormat(lang, { day: '2-digit', month: 'short' })
   const services = [...c.work, ...c.projects]
-  const cards = ['pierfans', 'invo', ...ACTIVITY_REPOS]
+  const cards = ['pierfans', 'invo', 'lacarne', 'galeteria', 'limapaz', ...ACTIVITY_REPOS]
     .filter((r) => repos[r]?.lastDate)
     .map((r) => ({ repo: r, a: repos[r], service: services.find((s) => s.id === SERVICE_OF[r]) }))
     .sort((x, y) => y.a.lastDate!.localeCompare(x.a.lastDate!))
