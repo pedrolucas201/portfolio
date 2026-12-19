@@ -29,3 +29,4 @@ activity.private.json
 public/arquitetura/*.json
 
 .vercel
+.env*
