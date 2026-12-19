@@ -307,8 +307,8 @@ export const content: Record<Lang, Content> = {
       {
         id: 'invo',
         name: 'Invo Consulting',
-        status: 'ok',
-        period: 'fev/2026 – hoje',
+        status: 'ended',
+        period: 'fev/2026 – dez/2026',
         role: 'Desenvolvedor Mobile e Backend (PJ, remoto)',
         summary:
           'Projetos de clientes: app Flutter de navegação para transporte de carga, em produção com motoristas, e plataforma fiscal B2B. CI e versões beta validadas em aparelho real.',
@@ -419,7 +419,7 @@ export const content: Record<Lang, Content> = {
     education: ['Análise e Desenvolvimento de Sistemas, UNINASSAU (2026 – 2028, em andamento)', 'Português nativo · inglês intermediário'],
     about: [
       { title: 'Origem', text: 'Comecei na Virtual Vision, em Recife, em novembro de 2024, já em produção crítica: o ConectaSUAS, SaaS multi-tenant de gestão pública usado por 5 prefeituras. Ali aprendi a manter sistema no ar, achar causa raiz lendo log e subir hotfix com rollback planejado. Também acumulei o papel de QA do time.' },
-      { title: 'Hoje', text: 'Trabalho como PJ, remoto, nos projetos da Invo: entrego apps Flutter e backends Go, do levantamento de requisitos ao suporte depois do lançamento. Por fora, faço sites pra clientes de freela, mantenho um produto meu no ar e curso ADS na UNINASSAU.' },
+      { title: 'Hoje', text: 'Até dezembro de 2026, trabalhei como PJ, remoto, nos projetos da Invo, entregando apps Flutter e backends Go do levantamento de requisitos ao suporte depois do lançamento. Hoje estou disponível para uma vaga remota em tempo integral e curso ADS na UNINASSAU.' },
       { title: 'Como trabalho', text: 'Antes de codar, escrevo o critério de pronto, incluindo o que não pode acontecer. Causa raiz eu confiro no código e no estado real, não suponho. Teste verde só prova o que exercita: quando depende do aparelho, valido em aparelho real. E em produção sem staging, subo com o rollback pronto.' },
     ],
     method: [
@@ -552,8 +552,8 @@ export const content: Record<Lang, Content> = {
       {
         id: 'invo',
         name: 'Invo Consulting',
-        status: 'ok',
-        period: 'Feb 2026 – now',
+        status: 'ended',
+        period: 'Feb 2026 – Dec 2026',
         role: 'Mobile & Backend Developer (contractor, remote)',
         summary:
           'Client projects: a Flutter navigation app for freight transport, in production with drivers, and a B2B tax platform. CI and beta builds validated on real devices.',
@@ -662,7 +662,7 @@ export const content: Record<Lang, Content> = {
     education: ['Systems Analysis and Development, UNINASSAU (2026 – 2028, in progress)', 'Portuguese native · English intermediate'],
     about: [
       { title: 'Origin', text: 'I started at Virtual Vision, in Recife, in November 2024, already in critical production: ConectaSUAS, a multi-tenant public-management SaaS used by 5 city governments. There I learned to keep a system running, find root causes by reading logs and ship hotfixes with a planned rollback. I also took on the team’s QA role.' },
-      { title: 'Today', text: 'I work as a remote contractor on Invo projects: I deliver Flutter apps and Go backends, from requirements to post-launch support. On the side, I build websites for freelance clients, keep a product of my own running, and study Systems Analysis and Development at UNINASSAU.' },
+      { title: 'Today', text: 'Until December 2026, I worked as a remote contractor on Invo projects, delivering Flutter apps and Go backends from requirements to post-launch support. I am now available for a full-time remote role, and I study Systems Analysis and Development at UNINASSAU.' },
       { title: 'How I work', text: 'Before coding, I write the definition of done, including what must not happen. I check root causes in the code and the live state instead of assuming. A green test proves only what it exercises: when it depends on the device, I validate on a real device. And in production without staging, I ship with the rollback ready.' },
     ],
     method: [
