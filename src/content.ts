@@ -309,7 +309,7 @@ export const content: Record<Lang, Content> = {
         name: 'Invo Consulting',
         status: 'ended',
         period: 'fev/2026 – dez/2026',
-        role: 'Desenvolvedor Mobile e Backend (PJ, remoto)',
+        role: 'Desenvolvedor Backend Go e Mobile Flutter (PJ, remoto)',
         summary:
           'Projetos de clientes: app Flutter de navegação para transporte de carga, em produção com motoristas, e plataforma fiscal B2B. CI e versões beta validadas em aparelho real.',
         stack: ['Go', 'Flutter', 'MySQL', 'GCP', 'GitHub Actions'],
@@ -554,7 +554,7 @@ export const content: Record<Lang, Content> = {
         name: 'Invo Consulting',
         status: 'ended',
         period: 'Feb 2026 – Dec 2026',
-        role: 'Mobile & Backend Developer (contractor, remote)',
+        role: 'Go Backend & Flutter Mobile Developer (contractor, remote)',
         summary:
           'Client projects: a Flutter navigation app for freight transport, in production with drivers, and a B2B tax platform. CI and beta builds validated on real devices.',
         stack: ['Go', 'Flutter', 'MySQL', 'GCP', 'GitHub Actions'],
