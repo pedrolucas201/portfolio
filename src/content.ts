@@ -318,7 +318,7 @@ export const content: Record<Lang, Content> = {
         id: 'virtual-vision',
         name: 'Virtual Vision',
         status: 'ended',
-        period: 'nov/2024 – fev/2026',
+        period: 'nov/2024 – jan/2026',
         role: 'Desenvolvedor Full Stack (presencial, Recife)',
         summary:
           'ConectaSUAS, SaaS multi-tenant de gestão pública atendendo 5 prefeituras. Também acumulei o papel de QA do time.',
@@ -563,7 +563,7 @@ export const content: Record<Lang, Content> = {
         id: 'virtual-vision',
         name: 'Virtual Vision',
         status: 'ended',
-        period: 'Nov 2024 – Feb 2026',
+        period: 'Nov 2024 – Jan 2026',
         role: 'Full Stack Developer (on-site, Recife)',
         summary:
           'ConectaSUAS, a multi-tenant public-management SaaS serving 5 city governments. I also took on the team’s QA role.',
