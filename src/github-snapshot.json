@@ -1,21 +1,7 @@
 {
-  "generatedAt": "2026-12-09T02:11:29.649Z",
-  "total": 49,
+  "generatedAt": "2026-12-23T17:55:59.262Z",
+  "total": 57,
   "perDay": [
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
     0,
     0,
     0,
@@ -61,7 +47,6 @@
     0,
     0,
     0,
-    0,
     21,
     0,
     0,
@@ -91,50 +76,65 @@
     0,
     0,
     8,
-    7
+    0,
+    10,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    2,
+    0,
+    0,
+    1
   ],
   "commits": [
     {
       "repo": "portfolio",
-      "sha": "86922e7",
+      "sha": "e1b674a",
+      "message": "fix: atualiza períodos e texto da trajetória (site e CVs)",
+      "date": "2026-12-23T17:55:33Z",
+      "url": "https://github.com/pedrolucas201/portfolio/commit/e1b674ae901ec5b55023fefb2f894c86431db16b"
+    },
+    {
+      "repo": "portfolio",
+      "sha": "109fcbc",
+      "message": "fix: cargo da Invo alinhado ao LinkedIn e ao CV",
+      "date": "2026-12-20T03:31:33Z",
+      "url": "https://github.com/pedrolucas201/portfolio/commit/109fcbcf97171e1e3024c564d998968e8a22b8d1"
+    },
+    {
+      "repo": "portfolio",
+      "sha": "9269ded",
+      "message": "fix: Virtual Vision termina em jan/2026 (site e CVs)",
+      "date": "2026-12-20T03:30:28Z",
+      "url": "https://github.com/pedrolucas201/portfolio/commit/9269dedc85a023d0ae7aa4afa0c67ac45587889a"
+    },
+    {
+      "repo": "portfolio",
+      "sha": "827eb62",
+      "message": "chore: ignora arquivos .env (token da Vercel CLI)",
+      "date": "2026-12-19T01:59:11Z",
+      "url": "https://github.com/pedrolucas201/portfolio/commit/827eb62b6827d7f446e4be7e4bb8dd485520f59c"
+    },
+    {
+      "repo": "portfolio",
+      "sha": "a1e057c",
+      "message": "fix: Invo encerrada em dez/2026; seção Hoje e CVs atualizados",
+      "date": "2026-12-19T00:34:09Z",
+      "url": "https://github.com/pedrolucas201/portfolio/commit/a1e057c0177f720a78625d678c24642b3a8af90b"
+    },
+    {
+      "repo": "portfolio",
+      "sha": "009c692",
       "message": "chore: atualiza retrato do git",
-      "date": "2026-12-09T01:05:55Z",
-      "url": "https://github.com/pedrolucas201/portfolio/commit/86922e703cda788140ecd5287dd7868e080825d3"
-    },
-    {
-      "repo": "portfolio",
-      "sha": "2310029",
-      "message": "Merge feat/kpi-privados",
-      "date": "2026-12-09T01:02:40Z",
-      "url": "https://github.com/pedrolucas201/portfolio/commit/2310029ac572b8a4227ab36e6986ee87ffbc1a98"
-    },
-    {
-      "repo": "portfolio",
-      "sha": "5dd7354",
-      "message": "content: link do site da Lima Paz Advogados",
-      "date": "2026-12-09T00:59:43Z",
-      "url": "https://github.com/pedrolucas201/portfolio/commit/5dd7354941354de08e3392286cd3bb0fa5254338"
-    },
-    {
-      "repo": "portfolio",
-      "sha": "9914bc6",
-      "message": "feat: commits em repositórios privados somados e rotulados no KPI; retrato pagina a API (sem teto de 100) e conta só commits do autor",
-      "date": "2026-12-09T00:57:48Z",
-      "url": "https://github.com/pedrolucas201/portfolio/commit/9914bc63fd03d6bfbb92df617a743b8415cb8b31"
-    },
-    {
-      "repo": "portfolio",
-      "sha": "d359c28",
-      "message": "chore: atualiza retrato do git",
-      "date": "2026-12-09T00:52:48Z",
-      "url": "https://github.com/pedrolucas201/portfolio/commit/d359c28674a0468744544193751687686679a34b"
-    },
-    {
-      "repo": "portfolio",
-      "sha": "c0996e5",
-      "message": "Merge feat/freelas",
-      "date": "2026-12-09T00:51:25Z",
-      "url": "https://github.com/pedrolucas201/portfolio/commit/c0996e544a9ba46e18fc815b9cd908e68c036f68"
+      "date": "2026-12-09T02:12:32Z",
+      "url": "https://github.com/pedrolucas201/portfolio/commit/009c692c97d42eefaddf238ce0ab22e260a73691"
     }
   ],
   "repos": {
@@ -177,7 +177,7 @@
     },
     "pierfans": {
       "private": true,
-      "total": 45,
+      "total": 29,
       "capped": false,
       "lastDate": "2026-10-23T19:52:02Z",
       "recent": [
@@ -194,95 +194,95 @@
     },
     "invo": {
       "private": true,
-      "total": 1009,
+      "total": 1479,
       "capped": false,
-      "lastDate": "2026-12-08T17:54:18Z",
+      "lastDate": "2026-12-23T15:20:18Z",
       "recent": [
         {
-          "date": "2026-12-08T17:54:18Z"
+          "date": "2026-12-23T15:20:18Z"
         },
         {
-          "date": "2026-12-08T17:54:18Z"
+          "date": "2026-12-23T15:20:17Z"
         },
         {
-          "date": "2026-12-08T17:53:27Z"
+          "date": "2026-12-23T15:19:00Z"
         }
       ]
     },
     "portfolio": {
       "private": false,
-      "total": 44,
+      "total": 52,
       "capped": false,
-      "lastDate": "2026-12-09T01:05:55Z",
+      "lastDate": "2026-12-23T17:55:33Z",
       "recent": [
         {
-          "date": "2026-12-09T01:05:55Z",
-          "message": "chore: atualiza retrato do git",
-          "url": "https://github.com/pedrolucas201/portfolio/commit/86922e703cda788140ecd5287dd7868e080825d3"
+          "date": "2026-12-23T17:55:33Z",
+          "message": "fix: atualiza períodos e texto da trajetória (site e CVs)",
+          "url": "https://github.com/pedrolucas201/portfolio/commit/e1b674ae901ec5b55023fefb2f894c86431db16b"
         },
         {
-          "date": "2026-12-09T01:02:40Z",
-          "message": "Merge feat/kpi-privados",
-          "url": "https://github.com/pedrolucas201/portfolio/commit/2310029ac572b8a4227ab36e6986ee87ffbc1a98"
+          "date": "2026-12-20T03:31:33Z",
+          "message": "fix: cargo da Invo alinhado ao LinkedIn e ao CV",
+          "url": "https://github.com/pedrolucas201/portfolio/commit/109fcbcf97171e1e3024c564d998968e8a22b8d1"
         },
         {
-          "date": "2026-12-09T00:59:43Z",
-          "message": "content: link do site da Lima Paz Advogados",
-          "url": "https://github.com/pedrolucas201/portfolio/commit/5dd7354941354de08e3392286cd3bb0fa5254338"
+          "date": "2026-12-20T03:30:28Z",
+          "message": "fix: Virtual Vision termina em jan/2026 (site e CVs)",
+          "url": "https://github.com/pedrolucas201/portfolio/commit/9269dedc85a023d0ae7aa4afa0c67ac45587889a"
         }
       ]
     },
     "lacarne": {
       "private": true,
-      "total": 290,
+      "total": 294,
       "capped": false,
-      "lastDate": "2026-12-04T01:02:17Z",
+      "lastDate": "2026-12-23T16:34:32Z",
       "recent": [
         {
-          "date": "2026-12-04T01:02:17Z"
+          "date": "2026-12-23T16:34:32Z"
         },
         {
-          "date": "2026-12-04T01:01:52Z"
+          "date": "2026-12-23T16:31:00Z"
         },
         {
-          "date": "2026-12-03T23:58:35Z"
+          "date": "2026-12-23T13:45:11Z"
         }
       ]
     },
     "galeteria": {
       "private": true,
-      "total": 149,
+      "total": 159,
       "capped": false,
-      "lastDate": "2026-12-09T00:00:54Z",
+      "lastDate": "2026-12-13T18:50:16Z",
       "recent": [
         {
-          "date": "2026-12-09T00:00:54Z"
+          "date": "2026-12-13T18:50:16Z"
         },
         {
-          "date": "2026-12-09T00:00:47Z"
+          "date": "2026-12-13T18:44:33Z"
         },
         {
-          "date": "2026-12-08T23:52:46Z"
+          "date": "2026-12-13T14:32:02Z"
         }
       ]
     },
     "limapaz": {
       "private": true,
-      "total": 114,
+      "total": 120,
       "capped": false,
-      "lastDate": "2026-12-08T19:42:50Z",
+      "lastDate": "2026-12-16T16:59:23Z",
       "recent": [
         {
-          "date": "2026-12-08T19:42:50Z"
+          "date": "2026-12-16T16:59:23Z"
         },
         {
-          "date": "2026-12-08T19:42:50Z"
+          "date": "2026-12-16T16:59:20Z"
         },
         {
-          "date": "2026-12-08T19:42:45Z"
+          "date": "2026-12-16T16:59:18Z"
         }
       ]
     }
   },
-  "reposAt": "2026-12-09T02:11:29.649Z"
+  "reposAt": "2026-12-23T17:55:59.262Z"
 }
