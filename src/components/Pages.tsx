@@ -1,4 +1,5 @@
 import { EMAIL, type Content } from '../content'
+import { whatsapp } from '../lib/request'
 import { DownloadIcon } from './DownloadIcon'
 import { Section } from './Section'
 
@@ -25,6 +26,11 @@ export function ContactPage({ c, onCopy }: { c: Content; onCopy: () => void }) {
     <Section id="contact" title={c.ui.nav.contact}>
       <p className="mb-4 text-muted">{c.ui.contact.intro}</p>
       <ul className="grid gap-3 sm:grid-cols-2">
+        <li className={card}>
+          <a href={whatsapp(c.ui.cta.hello)} target="_blank" rel="noreferrer" className="font-medium hover:text-accent">
+            WhatsApp ↗
+          </a>
+        </li>
         {c.contacts.map((l) => (
           <li key={l.href} className={`${card} flex items-center justify-between gap-3`}>
             <a href={l.href} className="min-w-0 truncate font-medium hover:text-accent">

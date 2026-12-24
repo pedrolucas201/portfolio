@@ -29,6 +29,7 @@ export function Boot({ boot, name, onDone }: Props) {
     <div
       role="status"
       aria-label={boot.done}
+      onClick={onDone}
       className={`fixed inset-0 z-50 grid place-items-center bg-bg/95 px-4 backdrop-blur transition-opacity duration-300 ${shown > total ? 'opacity-0' : ''}`}
     >
       <div className="w-full max-w-md rounded-xl border border-line bg-panel p-5 font-mono text-[13px] shadow-2xl shadow-black/60">

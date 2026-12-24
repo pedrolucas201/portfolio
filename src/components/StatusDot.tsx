@@ -3,6 +3,7 @@ import type { Status } from '../content'
 const color: Record<Status, string> = {
   ok: 'bg-accent text-accent',
   testing: 'bg-warn',
+  paused: 'bg-off',
   ended: 'bg-off',
   off: 'bg-off',
 }

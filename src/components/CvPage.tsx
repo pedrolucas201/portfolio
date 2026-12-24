@@ -18,7 +18,7 @@ function Entry({ s }: { s: Service }) {
         <h4 className="font-semibold">
           {s.name}
           {(s.live || s.links?.[0]) && (
-            <a href={s.live ?? s.links![0].href} aria-label={s.live ?? s.links![0].label} className="ml-1.5 text-muted hover:text-accent">
+            <a href={s.live ?? s.links![0].href} aria-label={s.live ?? s.links![0].label} className="ml-1.5 inline-block px-1 text-muted underline underline-offset-4 hover:text-accent">
               ↗
             </a>
           )}
@@ -27,6 +27,13 @@ function Entry({ s }: { s: Service }) {
       </header>
       {s.role && <p className="mt-0.5 font-mono text-[12px] text-accent">{s.role}</p>}
       <p className="mt-2 text-sm leading-relaxed text-fg/85">{s.summary}</p>
+      {s.highlights && (
+        <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-relaxed text-fg/85 marker:text-accent">
+          {s.highlights.map((h) => (
+            <li key={h}>{h}</li>
+          ))}
+        </ul>
+      )}
       <ul className="mt-3 flex flex-wrap gap-1.5">
         {s.stack.map((t) => (
           <li key={t} className="rounded border border-line bg-bg/60 px-1.5 py-0.5 font-mono text-[11px] text-muted">
@@ -84,14 +91,14 @@ export function CvPage({ c }: { c: Content }) {
           <ul className="space-y-1 font-mono text-[12px] text-muted">
             {c.contacts.map((l) => (
               <li key={l.href}>
-                <a href={l.href} className="flex items-center gap-2 hover:text-accent">
+                <a href={l.href} className="flex items-center gap-2 py-1 hover:text-accent">
                   <Icon name={contactIcon(l.href)} className="size-3.5" />
                   {l.label === EMAIL ? EMAIL : shortHref(l.href)}
                 </a>
               </li>
             ))}
             <li>
-              <a href={PHONE.href} className="flex items-center gap-2 hover:text-accent">
+              <a href={PHONE.href} className="flex items-center gap-2 py-1 hover:text-accent">
                 <Icon name="phone" className="size-3.5" />
                 {PHONE.label}
               </a>

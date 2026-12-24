@@ -10,6 +10,7 @@ import { careerUptime } from './lib/uptime'
 import snapshot from './github-snapshot.json'
 import { requestMailto, requestWhatsapp } from './lib/request'
 import { inProduction, usedIn } from './lib/stack'
+import { readStatus, STATUS_URL, withMeasures } from './lib/status'
 
 const hash = (w: string) => createHash('sha256').update(w).digest('hex').slice(0, 16)
 const FORBIDDEN = new Set(['9bc5648bcebea3ab', '83270f787967e067', '8224b82eefe8d232', '52667e8b16cdc074', 'cee373168fe39366', '711438b7374d532d', 'fe14010b4fe83303', 'f8e6ff5696022369', 'a93e7fc04e20e480'])
@@ -70,19 +71,19 @@ describe('App', () => {
     expect(screen.queryByRole('dialog')).toBeNull()
   })
 
-  it('"último Xd" conta até a data do retrato: 30 dias depois, os cards mostram o mesmo', () => {
-    const days = () => {
+  it('data do último commit vem do retrato: 30 dias depois, os cards mostram o mesmo', () => {
+    const dates = () => {
       cleanup()
       render(<App />)
       openTab('now')
-      return screen.getAllByText(/\d+d$/).map((e) => e.textContent)
+      return screen.getAllByText(/(último em|last on) \S+ ?\d\d$/).map((e) => e.textContent)
     }
-    const today = days()
+    const today = dates()
     expect(today.length).toBeGreaterThan(0)
     vi.useFakeTimers({ toFake: ['Date'] })
     vi.setSystemTime(Date.now() + 30 * 86_400_000)
     try {
-      expect(days()).toEqual(today)
+      expect(dates()).toEqual(today)
     } finally {
       vi.useRealTimers()
     }
@@ -93,7 +94,7 @@ describe('App', () => {
     expect(screen.getAllByText(String(snapshot.total)).length).toBeGreaterThan(0)
     openTab('now')
     expect(screen.getByText(/retrato de|snapshot from/)).toBeTruthy()
-    expect(fetch).not.toHaveBeenCalled()
+    for (const [url] of vi.mocked(fetch).mock.calls) expect(url).toBe(STATUS_URL)
   })
 
   it('abas: abre serviço pela paleta, fecha e volta pra vizinha; o #hash acompanha', () => {
@@ -106,6 +107,23 @@ describe('App', () => {
     fireEvent.click(screen.getByRole('button', { name: /(fechar|close) DashUnlock/ }))
     expect(document.getElementById('tab-dashunlock')).toBeNull()
     expect(document.querySelector('[aria-current=page]')!.id).toBe('tab-now')
+  })
+
+  it('voltar até o endereço sem # mostra o Início e não grava outra entrada no histórico', () => {
+    render(<App />)
+    openTab('projects')
+    expect(document.querySelector('[aria-current=page]')!.id).toBe('tab-projects')
+    history.replaceState(null, '', '/')
+    fireEvent.popState(window)
+    expect(document.querySelector('[aria-current=page]')!.id).toBe('tab-overview')
+    expect(location.hash).toBe('')
+  })
+
+  it.each(['curriculo', 'cv', 'email', 'whatsapp', 'orçamento'])('busca do menu acha "%s"', (query) => {
+    render(<App />)
+    fireEvent.keyDown(window, { key: 'k', ctrlKey: true })
+    fireEvent.change(screen.getByRole('combobox'), { target: { value: query } })
+    expect(screen.getAllByRole('option').length).toBeGreaterThan(0)
   })
 
   it('sidebar recolhe, mantém os nomes acessíveis e lembra a escolha', () => {
@@ -168,7 +186,7 @@ describe('lógica', () => {
     expect(ids('Laravel')).toEqual(['pierfans'])
     expect(ids('Java')).toEqual(['virtual-vision', 'dashunlock'])
     expect(ids('JavaScript')).toEqual(['virtual-vision', 'lacarne'])
-    expect(ids('Go')).toEqual(['invo', 'gas'])
+    expect(ids('Go')).toEqual(['invo', 'vigia', 'gas'])
     expect(inProduction(content.pt, 'Node.js')).toBe(false)
   })
 
@@ -182,6 +200,24 @@ describe('lógica', () => {
       for (const tech of content[lang].stackGroups.flatMap((g) => g.items)) {
         if (inProduction(content[lang], tech)) expect(usedIn(content[lang], tech), tech).not.toHaveLength(0)
       }
+    }
+  })
+
+  it('medição do vigia: vale por 1 h, arredonda pra baixo e não inventa status', () => {
+    const now = Date.parse('2026-12-24T05:07:00Z')
+    const file = (ok: boolean, at = '2026-12-24T05:00:00Z') => ({
+      versao: 1,
+      medido_em: at,
+      servicos: [{ id: 'portfolio', ok, dias: [{ medicoes: 5000, ok: 4999 }] }, { id: 'gas', ok, dias: [] }],
+    })
+    const status = (data: unknown) => Object.fromEntries(withMeasures(content.pt, readStatus(data, now)).projects.map((s) => [s.id, s.status]))
+    expect(readStatus(file(true), now).portfolio).toEqual({ ok: true, min: 7, pct: 99.9, days: 1 })
+    expect(status(file(true))).toMatchObject({ portfolio: 'ok', gas: 'ok', lacarne: 'ok' })
+    expect(status(file(false))).toMatchObject({ portfolio: 'off', gas: 'paused', lacarne: 'ok' })
+    // Pausado não mostra "0% no ar".
+    expect(withMeasures(content.pt, readStatus(file(false), now)).projects.find((s) => s.id === 'gas')).not.toHaveProperty('measure')
+    for (const bad of [file(false, '2026-12-24T03:00:00Z'), null, {}, { medido_em: 'x' }, { medido_em: '2026-12-24T05:00:00Z' }]) {
+      expect(readStatus(bad, now)).toEqual({})
     }
   })
 
@@ -204,6 +240,12 @@ describe('content', () => {
     for (const r of Object.values(repos).filter((r) => r.private)) {
       for (const commit of r.recent) expect(Object.keys(commit)).toEqual(['date'])
     }
+  })
+
+  it('retrato do git: ajuste de currículo não aparece como trabalho', () => {
+    const { commits, repos } = snapshot as { commits: { message: string }[]; repos: Record<string, { recent: { message?: string }[] }> }
+    const messages = [...commits, ...Object.values(repos).flatMap((r) => r.recent)].map((c) => c.message ?? '')
+    for (const m of messages) expect(m).not.toMatch(/\bcvs?\b|curr[ií]culo|linkedin|cargo|per[ií]odo|trajet[oó]ria|vaga/i)
   })
 
   // O mapa empresa → repositórios de cliente só existe na máquina do Pedro (fora do git). Onde ele existe,

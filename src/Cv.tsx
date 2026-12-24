@@ -13,6 +13,13 @@ function Entry({ s }: { s: Service }) {
       </p>
       {s.role && <p className="italic">{s.role}</p>}
       <p>{s.summary}</p>
+      {s.highlights && (
+        <ul className="my-1 list-disc pl-4">
+          {s.highlights.map((h) => (
+            <li key={h}>{h}</li>
+          ))}
+        </ul>
+      )}
       <p className="text-zinc-600">
         {s.stack.join(' · ')}
         {s.live && ` · ${printable(s.live)}`}

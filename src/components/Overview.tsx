@@ -1,4 +1,5 @@
 import type { Content } from '../content'
+import { whatsapp } from '../lib/request'
 import { DownloadIcon } from './DownloadIcon'
 import { Odometer } from './Odometer'
 
@@ -25,7 +26,7 @@ export function Overview({ c, commits, privateCommits, asOf, roll, ready }: Prop
           <img src="/pedro.webp" alt="" width={64} height={64} className="size-16 shrink-0 rounded-2xl border border-accent/40 object-cover" />
           <div className="min-w-0 flex-1">
             <p className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-2.5 py-0.5 font-mono text-[11px] text-accent">
-              <span aria-hidden className="size-1.5 animate-pulse-ring rounded-full bg-accent" />
+              <span aria-hidden className="size-1.5 shrink-0 animate-pulse-ring rounded-full bg-accent" />
               {c.availability}
             </p>
             <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">{c.fullName}</h1>
@@ -34,20 +35,31 @@ export function Overview({ c, commits, privateCommits, asOf, roll, ready }: Prop
           </div>
         </div>
         <nav aria-label={c.ui.contactNav} className="relative mt-5 flex flex-wrap gap-2">
-          {c.contacts.map((l) => (
-            <a
-              key={l.href}
-              href={l.href}
-              className="rounded-lg border border-line bg-bg/60 px-3 py-2 text-sm font-medium hover:border-accent hover:text-accent"
-            >
-              {l.label}
-            </a>
-          ))}
-          <a href={c.cv.href} download className="inline-flex items-center gap-2 rounded-lg bg-accent px-3 py-2 text-sm font-semibold text-bg hover:bg-accent/85">
+          <a href={c.cv.href} download className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-accent px-3 text-sm font-semibold text-bg hover:bg-accent/85">
             <DownloadIcon />
             {c.cv.label}
           </a>
+          <a
+            href={whatsapp(c.ui.cta.hello)}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-accent/60 px-3 text-sm font-semibold text-accent hover:bg-accent/15"
+          >
+            WhatsApp
+          </a>
+          {c.contacts.map((l) => (
+            <a key={l.href} href={l.href} className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-line bg-bg/60 px-3 text-sm font-medium hover:border-accent hover:text-accent">
+              {l.label}
+            </a>
+          ))}
         </nav>
+        {/* Segundo público: dono de negócio, que não procura vaga nem lê stack. */}
+        <p className="relative mt-4 border-t border-line pt-3 text-sm leading-relaxed text-fg/90">
+          {c.business}{' '}
+          <a href="#projects" className="inline-block py-1 font-semibold whitespace-nowrap text-accent underline underline-offset-4 hover:text-fg">
+            {c.ui.cta.projects}
+          </a>
+        </p>
       </div>
 
       {/* Sobre: quem é, antes dos números. */}

@@ -24,17 +24,14 @@ const SERVICE_OF: Record<string, string> = {
   'gas-manager': 'gas',
   portfolio: 'portfolio',
 }
-const DAY = 86_400_000
 
 type Props = { c: Content; lang: string; onOpen: (id: string) => void; activity: Activity | null }
 
 // "Agora" lido do git (retrato do build), mais o que não aparece em commit.
 export function NowPage({ c, lang, onOpen, activity }: Props) {
   const p = c.ui.nowPage
-  // "último Xd" conta até a data do retrato, não até hoje: o dado é congelado no deploy, e contar até hoje
-  // faria o portfólio parecer parado entre um deploy e outro. O gráfico acima mostra a data do retrato.
-  const now = new Date(snapshot.generatedAt).getTime()
-  const fmt = new Intl.DateTimeFormat(lang, { day: '2-digit', month: 'short' })
+  // Em inglês, 12/08 é ambíguo: o mês vai por extenso.
+  const fmt = new Intl.DateTimeFormat(lang, { day: '2-digit', month: lang === 'en' ? 'short' : '2-digit' })
   const services = [...c.work, ...c.projects]
   const cards = ['pierfans', 'invo', 'lacarne', 'galeteria', 'limapaz', ...ACTIVITY_REPOS]
     .filter((r) => repos[r]?.lastDate)
@@ -54,13 +51,13 @@ export function NowPage({ c, lang, onOpen, activity }: Props) {
         <ul className="mt-4 grid gap-3 md:grid-cols-2">
           {cards.map(({ repo, a, service }) => {
             const name = service ? service.name.split(' · ')[0] : repo
-            const days = Math.max(0, Math.floor((now - new Date(a.lastDate!).getTime()) / DAY))
             const head = (
-              <span className="flex items-baseline justify-between gap-3">
+              <span className="flex flex-wrap items-baseline justify-between gap-x-3">
                 <span className="font-semibold">{name}</span>
-                <span className="font-mono text-[11px] text-muted">
+                {/* Data, não "há X dias": o retrato é do build e a página pode ser lida semanas depois. */}
+                <span className="font-mono text-[11px] whitespace-nowrap text-muted">
                   {a.total}
-                  {a.capped ? '+' : ''} {p.commits} · {p.last} {days}d
+                  {a.capped ? '+' : ''} {p.commits} · {p.last} {fmt.format(new Date(a.lastDate!))}
                 </span>
               </span>
             )
@@ -73,20 +70,20 @@ export function NowPage({ c, lang, onOpen, activity }: Props) {
                 ) : (
                   head
                 )}
-                <ul className="mt-2.5 space-y-1 font-mono text-[12px]">
-                  {a.recent.map((r, i) => (
-                    <li key={i} className="grid grid-cols-[4.5rem_1fr] gap-2">
-                      <span className="text-accent">{fmt.format(new Date(r.date))}</span>
-                      {r.message && r.url ? (
+                {a.private ? (
+                  <p className="mt-1.5 font-mono text-[12px] text-muted">{p.private}</p>
+                ) : (
+                  <ul className="mt-2.5 space-y-1 font-mono text-[12px]">
+                    {a.recent.map((r) => (
+                      <li key={r.url} className="grid grid-cols-[3rem_1fr] gap-2">
+                        <span className="text-accent">{fmt.format(new Date(r.date))}</span>
                         <a href={r.url} className="truncate text-fg/85 hover:text-accent">
                           {r.message}
                         </a>
-                      ) : (
-                        <span className="truncate text-muted italic">{p.private}</span>
-                      )}
-                    </li>
-                  ))}
-                </ul>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </li>
             )
           })}

@@ -2,7 +2,7 @@
 // ou no repositório público citado. Nada de métrica inventada.
 
 export type Lang = 'pt' | 'en'
-export type Status = 'ok' | 'testing' | 'ended' | 'off'
+export type Status = 'ok' | 'testing' | 'paused' | 'ended' | 'off'
 
 export type Link = { label: string; href: string }
 
@@ -20,8 +20,10 @@ export type Service = {
   period?: string
   role?: string
   summary: string
+  highlights?: string[] // resultados do cargo: aba currículo e PDF
   stack: string[]
   live?: string // site público no ar
+  shot?: string // print do site no ar, em public/shots
   architecture?: string // diagrama completo (archify), só de projeto próprio e em alto nível
   links?: Link[]
   diagram?: Diagram
@@ -38,7 +40,7 @@ export type Incident = {
   cause: string
   fix: string
   log: LogLine[]
-  backoffMinutes: number[]
+  backoffMinutes?: number[]
   link?: Link
 }
 
@@ -66,9 +68,10 @@ export type Content = {
     }
     contact: { intro: string; copy: string }
     boot: { skip: string; lines: [string, string][]; done: string }
-    top: { since: string; local: string }
+    top: { since: string; local: string; menu: string }
+    cta: { projects: string; hello: string }
     kpi: { operational: string; commits: string; private: string; incident: string; incidents: string; stack: string }
-    service: { open: string; close: string; architecture: string; live: string; fullArchitecture: string }
+    service: { open: string; close: string; architecture: string; live: string; code: string; measured: string; fullArchitecture: string }
     incident: { symptom: string; cause: string; fix: string; replay: string; backoff: string; resolved: string }
     activity: { title: string; snapshot: string }
     palette: { hint: string; placeholder: string; copyEmail: string; copied: string; download: string; none: string }
@@ -99,6 +102,7 @@ export type Content = {
   education: string[]
   method: { title: string; text: string }[]
   about: { title: string; text: string }[]
+  business: string // linha do início pra dono de negócio
   request: {
     title: string
     intro: string
@@ -138,8 +142,8 @@ const contacts: Link[] = [
 const repo = (name: string): Link => ({ label: 'GitHub', href: `https://github.com/${GITHUB_USER}/${name}` })
 
 const stack = {
-  prod: ['Flutter', 'Dart', 'Go', 'React', 'React Native', 'PHP / Laravel', 'MySQL', 'PostgreSQL', 'Firebase', 'GCP', 'GitHub Actions'],
-  known: ['TypeScript', 'Node.js', 'Java', 'Angular', 'Ionic'],
+  prod: ['Flutter', 'Dart', 'Go', 'React', 'React Native', 'PHP / Laravel', 'MySQL', 'PostgreSQL', 'Firebase', 'GCP', 'GitHub Actions', 'TypeScript'],
+  known: ['Docker', 'Node.js', 'Java', 'Angular', 'Ionic'],
 }
 
 // Fonte: gas-manager (privado). App: expo-sqlite + lib/sync/outbox.ts; painel: web/ (React + Vite);
@@ -205,7 +209,7 @@ export const content: Record<Lang, Content> = {
     ui: {
       switchLang: 'EN',
       contactNav: 'Contato',
-      statusLabel: { ok: 'operacional', testing: 'em testes', ended: 'encerrado', off: 'fora do ar' },
+      statusLabel: { ok: 'operacional', testing: 'em testes', paused: 'pausado', ended: 'encerrado', off: 'fora do ar' },
       nav: {
         aria: 'Seções',
         tabs: 'Abas abertas',
@@ -223,7 +227,7 @@ export const content: Record<Lang, Content> = {
         requests: 'Pedidos',
         contact: 'Contato',
       },
-      contact: { intro: 'Respondo por e-mail ou pelo LinkedIn.', copy: 'copiar' },
+      contact: { intro: 'Respondo por WhatsApp, e-mail ou LinkedIn.', copy: 'copiar' },
       boot: {
         skip: 'pular',
         lines: [
@@ -235,7 +239,8 @@ export const content: Record<Lang, Content> = {
         ],
         done: 'todos os sistemas operacionais',
       },
-      top: { since: 'em produção desde nov/2024', local: 'Recife' },
+      top: { since: 'em produção desde nov/2024', local: 'Recife', menu: 'menu' },
+      cta: { projects: 'Ver projetos', hello: 'Oi, Pedro! Vi seu portfólio.' },
       kpi: {
         operational: 'serviços operacionais',
         commits: 'commits públicos · 90 dias',
@@ -244,7 +249,7 @@ export const content: Record<Lang, Content> = {
         incidents: 'incidentes resolvidos',
         stack: 'tecnologias em produção',
       },
-      service: { open: 'detalhes', close: 'fechar', architecture: 'Arquitetura', live: 'Ver no ar', fullArchitecture: 'Arquitetura' },
+      service: { open: 'detalhes', close: 'fechar', architecture: 'Arquitetura', live: 'Ver no ar', code: 'Ver código', measured: 'medido há {min} min · {pct}% no ar em {days} d', fullArchitecture: 'Arquitetura' },
       incident: {
         symptom: 'Sintoma',
         cause: 'Causa',
@@ -266,11 +271,11 @@ export const content: Record<Lang, Content> = {
       stackKnown: 'Também trabalho com',
       clean: { button: 'tela limpa', back: 'voltar' },
       nowPage: {
-        title: 'Em execução',
+        title: 'Últimos 90 dias',
         subtitle: 'Gerado do histórico do git a cada build. Nenhum número aqui é escrito à mão.',
-        commits: 'commits · 90 dias',
-        last: 'último há',
-        private: 'repositório privado',
+        commits: 'commits',
+        last: 'último em',
+        private: 'repositório privado: só contagem e data',
       },
       stackPage: {
         intro: 'Clique numa tecnologia pra ver onde ela roda.',
@@ -283,7 +288,7 @@ export const content: Record<Lang, Content> = {
       cvWork: 'Experiência',
       cvFreelance: 'Freelas: sites de pedidos com painel da loja (La Carne Burger, Galeteria WJ) e site institucional (Lima Paz Advogados).',
       cvPage: { subtitle: 'Mesmo conteúdo do site, em formato de currículo.', summary: 'Resumo', skills: 'Competências', download: 'Baixar PDF' },
-      projects: 'Projetos próprios',
+      projects: 'Projetos',
     },
     name: 'Pedro Lucas',
     fullName: 'Pedro Lucas Gomes da Silva',
@@ -291,10 +296,27 @@ export const content: Record<Lang, Content> = {
     availability: 'Disponível · remoto · tempo integral',
     location: 'Vitória de Santo Antão, PE, Brasil',
     summary:
-      'Backends em Go (Golang) em produção desde fev/2026, com APIs REST, em projetos de clientes e em produto próprio. Também desenvolvo apps Flutter e já mantive plataforma Laravel (PHP) em produção.',
+      'Backends em Go (Golang) em produção para clientes, com APIs REST, webhooks idempotentes e testes com banco real, e um produto próprio em Go e PostgreSQL. Também desenvolvo apps Flutter e já mantive plataforma Laravel (PHP) em produção.',
     contacts,
     cv: { label: 'Currículo (PDF)', href: '/cv-pt.pdf' },
     work: [
+      {
+        id: 'invo',
+        name: 'Invo Consulting',
+        status: 'ended',
+        period: 'ago/2024 – dez/2026',
+        role: 'Desenvolvedor Backend Go e Mobile Flutter (PJ, remoto)',
+        summary:
+          'Projetos de clientes: 2 apps Flutter e 2 backends em Go no Google Cloud, do levantamento de requisitos ao suporte. Um app de navegação para transporte de carga, em teste com motorista em campo, e uma plataforma fiscal B2B.',
+        highlights: [
+          'Backend em Go serverless como proxy dos serviços de mapas, com cache, limite de uso por usuário e troca de fornecedor sem lançar nova versão do app.',
+          'Regras novas de servidor lançadas primeiro em "modo sombra": calculam e registram sem alterar a resposta, até serem ativadas por variável de ambiente.',
+          'Webhooks idempotentes e reconciliação diária com várias instâncias no ar; operação irreversível só atrás de flag.',
+          'Telemetria de campo com fila local, envio em lote e backoff, usada para achar chamada sem timeout e recálculo de rota em loop.',
+          'Testes em Go table-driven e de integração com MySQL real; mais de 800 testes automatizados no app Flutter.',
+        ],
+        stack: ['Go', 'Flutter', 'MySQL', 'GCP', 'GitHub Actions'],
+      },
       {
         id: 'pierfans',
         name: 'Pierfans',
@@ -303,16 +325,6 @@ export const content: Record<Lang, Content> = {
         role: 'Desenvolvedor Full Stack (PJ, remoto)',
         summary: 'Plataforma de conteúdo por assinatura. Evolução e manutenção da plataforma web em produção.',
         stack: ['Laravel 11', 'PHP 8.3', 'MySQL'],
-      },
-      {
-        id: 'invo',
-        name: 'Invo Consulting',
-        status: 'ended',
-        period: 'ago/2024 – dez/2026',
-        role: 'Desenvolvedor Backend Go e Mobile Flutter (PJ, remoto)',
-        summary:
-          'Projetos de clientes: app Flutter de navegação para transporte de carga, em produção com motoristas, e plataforma fiscal B2B. CI e versões beta validadas em aparelho real.',
-        stack: ['Go', 'Flutter', 'MySQL', 'GCP', 'GitHub Actions'],
       },
       {
         id: 'virtual-vision',
@@ -335,6 +347,7 @@ export const content: Record<Lang, Content> = {
           'Freela: site de pedidos de uma hamburgueria, que manda o pedido pronto pro WhatsApp da loja, sem app de delivery no meio, com painel pra loja.',
         stack: ['JavaScript', 'Firebase', 'Firestore', 'App Check'],
         live: 'https://lacarne.com.br',
+        shot: '/shots/lacarne.webp',
       },
       {
         id: 'galeteria',
@@ -345,6 +358,7 @@ export const content: Record<Lang, Content> = {
           'Freela: site de pedidos de um restaurante, com painel do balcão e app Android que toca alarme a cada pedido novo, mesmo com a tela apagada, e imprime a comanda na térmica. O WhatsApp abre no aceite e na saída pra entrega.',
         stack: ['React', 'TypeScript', 'Vite', 'Firebase', 'Firestore', 'Kotlin', 'Android'],
         live: 'https://galeteriawj.com.br',
+        shot: '/shots/galeteria.webp',
       },
       {
         id: 'limapaz',
@@ -355,6 +369,25 @@ export const content: Record<Lang, Content> = {
           'Freela: site institucional de um escritório de advocacia, pensado pro celular e pra anúncio pago: áreas de atuação, contato pelo WhatsApp e mapa, dentro das regras de publicidade da OAB. Meta e Google só carregam depois do aceite de cookies.',
         stack: ['React', 'Vite', 'Tailwind CSS', 'Firebase'],
         live: 'https://limapaz.adv.br',
+        shot: '/shots/limapaz.webp',
+      },
+      {
+        id: 'vigia',
+        name: 'vigia',
+        status: 'ok',
+        summary:
+          'Monitor de disponibilidade em Go, só com a biblioteca padrão: mede os serviços em paralelo a cada 15 minutos, tenta três vezes antes de dizer que caiu e publica 30 dias de histórico em JSON. É a medição que aparece no card do Portfólio. Código aberto.',
+        stack: ['Go', 'GitHub Actions'],
+        links: [repo('vigia')],
+      },
+      {
+        id: 'gas',
+        name: 'Gestão de revenda de gás',
+        status: 'paused',
+        summary:
+          'Produto próprio, já usado no dia a dia de uma revenda: painel web, app offline-first pro entregador e backend em Go com sincronização que pode repetir sem duplicar nada. Código privado.',
+        stack: ['React', 'Vite', 'React Native', 'Go', 'PostgreSQL'],
+        diagram: gasDiagram({ app: 'App do entregador (offline, SQLite)', web: 'Painel web', api: 'API Go (GCP)' }),
       },
       {
         id: 'dashunlock',
@@ -365,15 +398,6 @@ export const content: Record<Lang, Content> = {
         stack: ['Java', 'Android'],
         links: [repo('dashunlock')],
         diagram: dashUnlockDiagram({ unit: 'Central multimídia', app: 'DashUnlock (só leitura)', report: 'Relatório' }),
-      },
-      {
-        id: 'gas',
-        name: 'Gestão de revenda de gás',
-        status: 'ok',
-        summary:
-          'Produto próprio em produção, com usuários reais: painel web, app offline-first pro entregador e backend em Go. Código privado.',
-        stack: ['React', 'Vite', 'React Native', 'Go', 'PostgreSQL'],
-        diagram: gasDiagram({ app: 'App do entregador (offline, SQLite)', web: 'Painel web', api: 'API Go (GCP)' }),
       },
       {
         id: 'portfolio',
@@ -407,6 +431,23 @@ export const content: Record<Lang, Content> = {
         }),
         backoffMinutes: [1, 2, 4, 8, 15],
       },
+      {
+        date: '26/06/2026',
+        service: 'Gestão de revenda de gás',
+        title: 'Vendas sumiram da tela sem nenhuma ter sido apagada',
+        symptom: 'Um celular ficou com a sincronização travada e cerca de 16 cancelamentos na fila. Quando destravou, subiram todos de uma vez, e as vendas sumiram do app e do painel.',
+        cause: 'Nada foi apagado: as vendas estavam marcadas como canceladas. O app mandava qualquer quantidade de cancelamentos sem perguntar, e cancelar não tinha volta.',
+        fix: 'Com 3 ou mais cancelamentos pendentes, o app para e pede confirmação. Cancelar passou a ter volta, e cancelar e restaurar seguem uma sequência única, pra todos os aparelhos chegarem ao mesmo resultado.',
+        log: [
+          { t: 'fila', level: 'warn', text: 'celular sem sincronizar, ~16 cancelamentos parados' },
+          { t: 'sync', level: 'err', text: 'destravou e enviou tudo de uma vez' },
+          { t: 'painel', level: 'err', text: 'vendas somem da tela' },
+          { t: 'banco', level: 'info', text: 'nada apagado, só marcado como cancelado' },
+          { t: 'correção', level: 'info', text: '3 ou mais: para e pede confirmação' },
+          { t: 'correção', level: 'info', text: 'cancelar agora tem volta' },
+          { t: '27/06', level: 'ok', text: 'as duas correções em produção' },
+        ],
+      },
     ],
     stack,
     stackGroups: [
@@ -414,14 +455,15 @@ export const content: Record<Lang, Content> = {
       { label: 'Mobile e front-end', items: ['Flutter', 'React', 'React Native', 'Vite', 'Tailwind CSS', 'Angular', 'Ionic', 'Android'] },
       { label: 'Back-end', items: ['Go', 'Laravel', 'Node.js', 'JSP'] },
       { label: 'Dados', items: ['PostgreSQL', 'MySQL', 'Firebase', 'Firestore'] },
-      { label: 'Infra e CI', items: ['GCP', 'GitHub Actions'] },
+      { label: 'Infra e CI', items: ['GCP', 'Docker', 'GitHub Actions'] },
     ],
-    education: ['Análise e Desenvolvimento de Sistemas, UNINASSAU (2026 – 2028, em andamento)', 'Português nativo · inglês intermediário'],
+    education: ['Análise e Desenvolvimento de Sistemas, UNINASSAU (2026 – 2028, em andamento)', 'Português nativo · inglês intermediário-avançado (B2)'],
     about: [
-      { title: 'Origem', text: 'Na Virtual Vision, em Recife, a partir de novembro de 2024, trabalhei já em produção crítica: o ConectaSUAS, SaaS multi-tenant de gestão pública usado por 5 prefeituras. Ali aprendi a manter sistema no ar, achar causa raiz lendo log e subir hotfix com rollback planejado. Também acumulei o papel de QA do time.' },
-      { title: 'Hoje', text: 'Até dezembro de 2026, trabalhei como PJ, remoto, nos projetos da Invo, entregando apps Flutter e backends Go do levantamento de requisitos ao suporte depois do lançamento. Hoje estou disponível para uma vaga remota em tempo integral e curso ADS na UNINASSAU.' },
+      { title: 'Hoje', text: 'Disponível para uma vaga remota em tempo integral. Até dezembro de 2026 trabalhei como PJ, remoto, nos projetos da Invo, entregando apps Flutter e backends em Go, do levantamento de requisitos ao suporte. Curso ADS na UNINASSAU.' },
       { title: 'Como trabalho', text: 'Antes de codar, escrevo o critério de pronto, incluindo o que não pode acontecer. Causa raiz eu confiro no código e no estado real, não suponho. Teste verde só prova o que exercita: quando depende do aparelho, valido em aparelho real. E em produção sem staging, subo com o rollback pronto.' },
+      { title: 'Origem', text: 'Na Virtual Vision, em Recife, a partir de novembro de 2024, trabalhei já em produção crítica: o ConectaSUAS, SaaS multi-tenant de gestão pública usado por 5 prefeituras. Ali aprendi a manter sistema no ar, achar causa raiz lendo log e subir hotfix com rollback planejado. Também acumulei o papel de QA do time.' },
     ],
+    business: 'Também faço sites e sistemas para negócios. Três estão no ar, dois deles com pedido pelo WhatsApp e painel da loja.',
     method: [
       { title: 'Critério de pronto antes do código', text: 'Escrevo o que tem que acontecer, e o que não pode acontecer, antes de implementar.' },
       { title: 'Causa raiz, não sintoma', text: 'Hipótese não é fato: confiro no código e no estado real antes de afirmar a causa.' },
@@ -450,7 +492,7 @@ export const content: Record<Lang, Content> = {
     ui: {
       switchLang: 'PT',
       contactNav: 'Contact',
-      statusLabel: { ok: 'operational', testing: 'in testing', ended: 'ended', off: 'offline' },
+      statusLabel: { ok: 'operational', testing: 'in testing', paused: 'paused', ended: 'ended', off: 'offline' },
       nav: {
         aria: 'Sections',
         tabs: 'Open tabs',
@@ -468,7 +510,7 @@ export const content: Record<Lang, Content> = {
         requests: 'Requests',
         contact: 'Contact',
       },
-      contact: { intro: 'I reply by email or on LinkedIn.', copy: 'copy' },
+      contact: { intro: 'I reply on WhatsApp, by email or on LinkedIn.', copy: 'copy' },
       boot: {
         skip: 'skip',
         lines: [
@@ -480,7 +522,8 @@ export const content: Record<Lang, Content> = {
         ],
         done: 'all systems operational',
       },
-      top: { since: 'in production since Nov 2024', local: 'Recife' },
+      top: { since: 'in production since Nov 2024', local: 'Recife', menu: 'menu' },
+      cta: { projects: 'See projects', hello: 'Hi Pedro! I saw your portfolio.' },
       kpi: {
         operational: 'operational services',
         commits: 'public commits · 90 days',
@@ -489,7 +532,7 @@ export const content: Record<Lang, Content> = {
         incidents: 'resolved incidents',
         stack: 'technologies in production',
       },
-      service: { open: 'details', close: 'close', architecture: 'Architecture', live: 'See it live', fullArchitecture: 'Architecture' },
+      service: { open: 'details', close: 'close', architecture: 'Architecture', live: 'See it live', code: 'View code', measured: 'checked {min} min ago · {pct}% up in {days} d', fullArchitecture: 'Architecture' },
       incident: {
         symptom: 'Symptom',
         cause: 'Cause',
@@ -511,11 +554,11 @@ export const content: Record<Lang, Content> = {
       stackKnown: 'Also work with',
       clean: { button: 'clean screen', back: 'back' },
       nowPage: {
-        title: 'Running now',
+        title: 'Last 90 days',
         subtitle: 'Generated from git history on every build. No number here is typed by hand.',
-        commits: 'commits · 90 days',
-        last: 'last',
-        private: 'private repository',
+        commits: 'commits',
+        last: 'last on',
+        private: 'private repository: count and date only',
       },
       stackPage: {
         intro: 'Click a technology to see where it runs.',
@@ -528,7 +571,7 @@ export const content: Record<Lang, Content> = {
       cvWork: 'Experience',
       cvFreelance: 'Freelance: ordering sites with a store dashboard (La Carne Burger, Galeteria WJ) and a law firm website (Lima Paz Advogados).',
       cvPage: { subtitle: 'Same content as the site, in resume format.', summary: 'Summary', skills: 'Skills', download: 'Download PDF' },
-      projects: 'Own projects',
+      projects: 'Projects',
     },
     name: 'Pedro Lucas',
     fullName: 'Pedro Lucas Gomes da Silva',
@@ -536,10 +579,27 @@ export const content: Record<Lang, Content> = {
     availability: 'Available · remote · full-time',
     location: 'Vitória de Santo Antão, PE, Brazil',
     summary:
-      'Go (Golang) backends in production since Feb 2026, with REST APIs, on client projects and on a product of my own. I also build Flutter apps and have maintained a Laravel (PHP) platform in production.',
+      'Go (Golang) backends in production for clients, with REST APIs, idempotent webhooks and tests against a real database, plus a product of my own in Go and PostgreSQL. I also build Flutter apps and have maintained a Laravel (PHP) platform in production.',
     contacts,
     cv: { label: 'Resume (PDF)', href: '/cv-en.pdf' },
     work: [
+      {
+        id: 'invo',
+        name: 'Invo Consulting',
+        status: 'ended',
+        period: 'Aug 2024 – Dec 2026',
+        role: 'Go Backend & Flutter Mobile Developer (contractor, remote)',
+        summary:
+          'Client projects: 2 Flutter apps and 2 Go backends on Google Cloud, from requirements to post-launch support. A navigation app for freight transport, field-tested by a driver, and a B2B tax platform.',
+        highlights: [
+          'Serverless Go backend acting as a proxy for map services, with caching, per-user usage limits and provider switching without shipping a new app version.',
+          'New server rules shipped first in "shadow mode": they compute and log without changing the response until an environment variable turns them on.',
+          'Idempotent webhooks and daily reconciliation across multiple instances; irreversible operations only behind a flag.',
+          'Field telemetry with a local queue, batching and backoff, used to find calls without a timeout and a route recalculation loop.',
+          'Table-driven Go tests and integration tests against a real MySQL database; more than 800 automated tests in the Flutter app.',
+        ],
+        stack: ['Go', 'Flutter', 'MySQL', 'GCP', 'GitHub Actions'],
+      },
       {
         id: 'pierfans',
         name: 'Pierfans',
@@ -548,16 +608,6 @@ export const content: Record<Lang, Content> = {
         role: 'Full Stack Developer (contractor, remote)',
         summary: 'Subscription content platform. Evolving and maintaining the web platform in production.',
         stack: ['Laravel 11', 'PHP 8.3', 'MySQL'],
-      },
-      {
-        id: 'invo',
-        name: 'Invo Consulting',
-        status: 'ended',
-        period: 'Aug 2024 – Dec 2026',
-        role: 'Go Backend & Flutter Mobile Developer (contractor, remote)',
-        summary:
-          'Client projects: a Flutter navigation app for freight transport, in production with drivers, and a B2B tax platform. CI and beta builds validated on real devices.',
-        stack: ['Go', 'Flutter', 'MySQL', 'GCP', 'GitHub Actions'],
       },
       {
         id: 'virtual-vision',
@@ -580,6 +630,7 @@ export const content: Record<Lang, Content> = {
           'Freelance: ordering site for a burger place that sends the finished order to the restaurant’s WhatsApp, no delivery app in between, plus a store dashboard.',
         stack: ['JavaScript', 'Firebase', 'Firestore', 'App Check'],
         live: 'https://lacarne.com.br',
+        shot: '/shots/lacarne.webp',
       },
       {
         id: 'galeteria',
@@ -590,6 +641,7 @@ export const content: Record<Lang, Content> = {
           'Freelance: ordering site for a restaurant, with a counter dashboard and an Android app that rings an alarm on every new order, even with the screen off, and prints the ticket on the thermal printer. WhatsApp opens when an order is accepted and when it leaves for delivery.',
         stack: ['React', 'TypeScript', 'Vite', 'Firebase', 'Firestore', 'Kotlin', 'Android'],
         live: 'https://galeteriawj.com.br',
+        shot: '/shots/galeteria.webp',
       },
       {
         id: 'limapaz',
@@ -600,6 +652,25 @@ export const content: Record<Lang, Content> = {
           'Freelance: website for a law firm, built for mobile and paid ads: practice areas, WhatsApp contact and map, within the Brazilian Bar’s advertising rules. Meta and Google only load after cookie consent.',
         stack: ['React', 'Vite', 'Tailwind CSS', 'Firebase'],
         live: 'https://limapaz.adv.br',
+        shot: '/shots/limapaz.webp',
+      },
+      {
+        id: 'vigia',
+        name: 'vigia',
+        status: 'ok',
+        summary:
+          'Uptime checker in Go, standard library only: checks every service in parallel every 15 minutes, tries three times before calling one down, and publishes a 30-day history as JSON. It feeds the measurement shown on the Portfolio card. Open source.',
+        stack: ['Go', 'GitHub Actions'],
+        links: [repo('vigia')],
+      },
+      {
+        id: 'gas',
+        name: 'Gas distributor management',
+        status: 'paused',
+        summary:
+          'My own product, already used in a distributor’s daily operation: web dashboard, offline-first delivery app and a Go backend whose sync can be retried without duplicating anything. Private code.',
+        stack: ['React', 'Vite', 'React Native', 'Go', 'PostgreSQL'],
+        diagram: gasDiagram({ app: 'Delivery app (offline, SQLite)', web: 'Web dashboard', api: 'Go API (GCP)' }),
       },
       {
         id: 'dashunlock',
@@ -610,14 +681,6 @@ export const content: Record<Lang, Content> = {
         stack: ['Java', 'Android'],
         links: [repo('dashunlock')],
         diagram: dashUnlockDiagram({ unit: 'Head unit', app: 'DashUnlock (read-only)', report: 'Report' }),
-      },
-      {
-        id: 'gas',
-        name: 'Gas distributor management',
-        status: 'ok',
-        summary: 'My own product, in production with real users: web dashboard, offline-first delivery app and Go backend. Private code.',
-        stack: ['React', 'Vite', 'React Native', 'Go', 'PostgreSQL'],
-        diagram: gasDiagram({ app: 'Delivery app (offline, SQLite)', web: 'Web dashboard', api: 'Go API (GCP)' }),
       },
       {
         id: 'portfolio',
@@ -650,6 +713,23 @@ export const content: Record<Lang, Content> = {
         }),
         backoffMinutes: [1, 2, 4, 8, 15],
       },
+      {
+        date: '2026-06-26',
+        service: 'Gas distributor management',
+        title: 'Sales vanished from the screen, yet none had been deleted',
+        symptom: 'One phone had its sync stuck with about 16 cancellations queued. When it recovered, they all went up at once and the sales vanished from the app and the dashboard.',
+        cause: 'Nothing was deleted: the sales were marked as cancelled. The app would send any number of cancellations without asking, and cancelling could not be undone.',
+        fix: 'With 3 or more pending cancellations, the app stops and asks for confirmation. Cancelling can now be undone, and cancel and restore follow a single sequence so every device reaches the same result.',
+        log: [
+          { t: 'queue', level: 'warn', text: 'phone not syncing, ~16 cancellations waiting' },
+          { t: 'sync', level: 'err', text: 'recovered and sent everything at once' },
+          { t: 'panel', level: 'err', text: 'sales vanish from the screen' },
+          { t: 'db', level: 'info', text: 'nothing deleted, only marked as cancelled' },
+          { t: 'fix', level: 'info', text: '3 or more: stops and asks for confirmation' },
+          { t: 'fix', level: 'info', text: 'cancelling can now be undone' },
+          { t: '06-27', level: 'ok', text: 'both fixes in production' },
+        ],
+      },
     ],
     stack,
     stackGroups: [
@@ -657,14 +737,15 @@ export const content: Record<Lang, Content> = {
       { label: 'Mobile & front-end', items: ['Flutter', 'React', 'React Native', 'Vite', 'Tailwind CSS', 'Angular', 'Ionic', 'Android'] },
       { label: 'Back-end', items: ['Go', 'Laravel', 'Node.js', 'JSP'] },
       { label: 'Data', items: ['PostgreSQL', 'MySQL', 'Firebase', 'Firestore'] },
-      { label: 'Infra & CI', items: ['GCP', 'GitHub Actions'] },
+      { label: 'Infra & CI', items: ['GCP', 'Docker', 'GitHub Actions'] },
     ],
-    education: ['Systems Analysis and Development, UNINASSAU (2026 – 2028, in progress)', 'Portuguese native · English intermediate'],
+    education: ['Systems Analysis and Development, UNINASSAU (2026 – 2028, in progress)', 'Portuguese native · English upper-intermediate (B2)'],
     about: [
-      { title: 'Origin', text: 'At Virtual Vision, in Recife, from November 2024, I worked straight away on critical production: ConectaSUAS, a multi-tenant public-management SaaS used by 5 city governments. There I learned to keep a system running, find root causes by reading logs and ship hotfixes with a planned rollback. I also took on the team’s QA role.' },
-      { title: 'Today', text: 'Until December 2026, I worked as a remote contractor on Invo projects, delivering Flutter apps and Go backends from requirements to post-launch support. I am now available for a full-time remote role, and I study Systems Analysis and Development at UNINASSAU.' },
+      { title: 'Today', text: 'Available for a full-time remote role. Until December 2026 I worked as a remote contractor on Invo projects, delivering Flutter apps and Go backends, from requirements to post-launch support. I study Systems Analysis and Development at UNINASSAU.' },
       { title: 'How I work', text: 'Before coding, I write the definition of done, including what must not happen. I check root causes in the code and the live state instead of assuming. A green test proves only what it exercises: when it depends on the device, I validate on a real device. And in production without staging, I ship with the rollback ready.' },
+      { title: 'Origin', text: 'At Virtual Vision, in Recife, from November 2024, I worked straight away on critical production: ConectaSUAS, a multi-tenant public-management SaaS used by 5 city governments. There I learned to keep a system running, find root causes by reading logs and ship hotfixes with a planned rollback. I also took on the team’s QA role.' },
     ],
+    business: 'I also build websites and systems for businesses. Three are live, two of them with WhatsApp orders and a store dashboard.',
     method: [
       { title: 'Definition of done before code', text: 'I write down what must happen, and what must not, before implementing.' },
       { title: 'Root cause, not symptom', text: 'A hypothesis isn’t a fact: I check the code and the live state before naming the cause.' },

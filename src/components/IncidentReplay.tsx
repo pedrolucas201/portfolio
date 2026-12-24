@@ -36,7 +36,8 @@ export function IncidentReplay({ incident: i, labels }: Props) {
     return () => clearInterval(t)
   }, [run, i.log.length])
 
-  const max = Math.max(...i.backoffMinutes)
+  const backoff = i.backoffMinutes ?? []
+  const max = Math.max(...backoff)
   const done = shown >= i.log.length
 
   return (
@@ -51,33 +52,37 @@ export function IncidentReplay({ incident: i, labels }: Props) {
         <span className="rounded-full border border-accent/30 bg-accent/10 px-2 py-0.5 font-mono text-[11px] text-accent">{labels.resolved}</span>
       </header>
 
-      <div className="mt-3 overflow-x-auto rounded-lg border border-line bg-bg p-3 font-mono text-[12px] leading-relaxed">
+      <div className="mt-3 rounded-lg border border-line bg-bg p-3 font-mono text-[12px] leading-relaxed">
         {/* Todas as linhas ocupam espaço desde o início: o card não cresce e não empurra a página. */}
         {i.log.map((l, idx) => (
-          <p key={`${run}-${idx}`} className={`whitespace-nowrap ${idx < shown ? 'animate-rise' : 'invisible'}`}>
-            <span className="text-muted">{l.t.padEnd(8, ' ')}</span>{' '}
-            <span className={levelColor[l.level]}>{l.text}</span>
-            {idx === shown && !done && <span className="visible animate-blink text-accent">▍</span>}
+          <p key={`${run}-${idx}`} className={`grid grid-cols-[8ch_1fr] gap-2 ${idx < shown ? 'animate-rise' : 'invisible'}`}>
+            <span className="text-muted">{l.t}</span>
+            <span className={levelColor[l.level]}>
+              {l.text}
+              {idx === shown && !done && <span className="visible animate-blink text-accent">▍</span>}
+            </span>
           </p>
         ))}
       </div>
 
-      <div className="mt-4">
-        <p className="mb-2 font-mono text-[11px] tracking-widest text-muted uppercase">{labels.backoff}</p>
-        <div className="flex h-20 items-end gap-2" role="img" aria-label={`${labels.backoff}: ${i.backoffMinutes.join(', ')}`}>
-          {i.backoffMinutes.map((m, idx) => (
-            <div key={m} className="flex h-full flex-1 flex-col items-center gap-1">
-              <div className="flex w-full flex-1 items-end">
-                <div
-                  className="w-full rounded-t bg-gradient-to-t from-accent/30 to-accent transition-[height] duration-700"
-                  style={{ height: done ? `${(m / max) * 100}%` : '4%', transitionDelay: `${idx * 90}ms` }}
-                />
+      {backoff.length > 0 && (
+        <div className="mt-4">
+          <p className="mb-2 font-mono text-[11px] tracking-widest text-muted uppercase">{labels.backoff}</p>
+          <div className="flex h-20 items-end gap-2" role="img" aria-label={`${labels.backoff}: ${backoff.join(', ')}`}>
+            {backoff.map((m, idx) => (
+              <div key={m} className="flex h-full flex-1 flex-col items-center gap-1">
+                <div className="flex w-full flex-1 items-end">
+                  <div
+                    className="w-full rounded-t bg-gradient-to-t from-accent/30 to-accent transition-[height] duration-700"
+                    style={{ height: done ? `${(m / max) * 100}%` : '4%', transitionDelay: `${idx * 90}ms` }}
+                  />
+                </div>
+                <span className="font-mono text-[11px] text-muted">{m}</span>
               </div>
-              <span className="font-mono text-[11px] text-muted">{m}</span>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
-      </div>
+      )}
 
       <dl className="mt-4 grid gap-3 text-sm sm:grid-cols-3">
         {(

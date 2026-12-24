@@ -21,27 +21,28 @@ export function TopBar({ c, onPalette, onLang, clean, onClean }: Props) {
         uptime {careerUptime(now)}
       </span>
       <span className="hidden sm:inline">· {c.ui.top.since}</span>
-      <span className="ml-auto tabular-nums">
-        <span className="hidden sm:inline">{c.ui.top.local} </span>
+      <span className="ml-auto hidden tabular-nums sm:inline">
+        {c.ui.top.local}{' '}
         {time}
       </span>
-      <button type="button" onClick={onLang} className="rounded border border-line px-2 py-0.5 hover:text-fg lg:hidden">
+      <button type="button" onClick={onLang} className="ml-auto min-h-8 rounded border border-line px-3 hover:text-fg sm:ml-0 lg:hidden">
         {c.ui.switchLang}
       </button>
-      <button type="button" onClick={onPalette} className="rounded border border-line px-2 py-0.5 hover:text-fg lg:hidden">
-        {c.ui.palette.hint}
+      <button type="button" onClick={onPalette} className="min-h-8 rounded border border-accent/50 px-3 text-accent hover:bg-accent/15 lg:hidden">
+        {c.ui.top.menu}
       </button>
       <button
         type="button"
         aria-pressed={clean}
         aria-label={clean ? c.ui.clean.back : c.ui.clean.button}
         onClick={onClean}
-        className={`inline-flex items-center gap-1.5 rounded border px-2 py-0.5 lowercase transition-colors ${
+        // No celular o botão só aparece pra voltar: lá o destaque da barra é o menu.
+        className={`${clean ? 'inline-flex' : 'hidden lg:inline-flex'} items-center gap-1.5 rounded border px-2 py-0.5 lowercase transition-colors ${
           clean ? 'border-accent bg-accent text-bg hover:bg-accent/85' : 'border-accent/50 text-accent hover:bg-accent/15'
         }`}
       >
         <Icon name="eye" className="size-3.5" />
-        <span className="hidden sm:inline">{clean ? c.ui.clean.back : c.ui.clean.button}</span>
+        {clean ? c.ui.clean.back : c.ui.clean.button}
       </button>
     </div>
   )

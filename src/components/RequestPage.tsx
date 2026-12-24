@@ -13,7 +13,7 @@ export function RequestPage({ c }: { c: Content }) {
   const nameId = useId()
   const messageId = useId()
   const ready = message.trim().length > 0
-  const field = 'w-full rounded-lg border border-line bg-bg/70 px-3 py-2 text-sm outline-none focus:border-accent'
+  const field = 'w-full rounded-lg border border-muted/60 bg-bg/70 px-3 py-2 text-base outline-none focus:border-accent lg:text-sm'
 
   return (
     <Section id="requests" title={c.ui.nav.requests}>
@@ -69,7 +69,7 @@ export function RequestPage({ c }: { c: Content }) {
               </>
             ) : (
               <>
-                <button type="button" disabled className="cursor-not-allowed rounded-lg bg-accent/30 px-4 py-2 text-sm font-semibold text-bg">
+                <button type="button" disabled className="cursor-not-allowed rounded-lg border border-line bg-panel-2 px-4 py-2 text-sm font-semibold text-muted">
                   {r.sendWhatsapp} →
                 </button>
                 <button type="button" disabled className="cursor-not-allowed rounded-lg border border-line px-4 py-2 text-sm font-semibold text-muted">

@@ -19,6 +19,8 @@ import { TabBar, type Tab } from './components/TabBar'
 import { TopBar } from './components/TopBar'
 import { activity, privateTotal } from './activity'
 import { useTabs } from './hooks/useTabs'
+import { whatsapp } from './lib/request'
+import { useMeasures, withMeasures } from './lib/status'
 
 // Menu recolhido é preferência de quem visita: fica no navegador dele. Sem storage, abre normal.
 const SIDEBAR_KEY = 'sidebar-collapsed'
@@ -32,10 +34,11 @@ function initialCollapsed(): boolean {
 
 const initialLang = (): Lang => (navigator.language.toLowerCase().startsWith('pt') ? 'pt' : 'en')
 
-// A abertura só roda na primeira visita da sessão e nunca com movimento reduzido.
+// A abertura só roda na primeira visita da sessão, em tela grande e nunca com movimento reduzido.
+// No celular o recrutador tem 30 s: o nome aparece direto.
 function shouldBoot(): boolean {
   try {
-    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return false
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce), (max-width: 1023px)').matches) return false
     return sessionStorage.getItem('booted') !== '1'
   } catch {
     return false
@@ -58,6 +61,12 @@ const ICON: Record<SectionId, IconName> = {
 }
 // O console já abre "povoado": quem chega vê o resumo e as abas principais sem procurar.
 const START_TABS = ['overview', 'work', 'projects', 'now']
+// O que a pessoa digita na busca e não está no nome da aba.
+const KEYWORDS: Partial<Record<string, string>> = {
+  cv: 'cv resume curriculo',
+  requests: 'orcamento site freela quote',
+  contact: 'whatsapp telefone phone',
+}
 
 const SERVICES: Service[] = [...content.pt.work, ...content.pt.projects]
 const isSection = (id: string): id is SectionId => (SECTIONS as readonly string[]).includes(id)
@@ -84,7 +93,8 @@ export default function App() {
   const { tabs, active, open, close } = useTabs(START_TABS, isTab)
   const clean = cleanOn === active
   const closeClean = useCallback(() => setCleanOn(null), [])
-  const c = content[lang]
+  const measures = useMeasures()
+  const c = useMemo(() => withMeasures(content[lang], measures), [lang, measures])
 
   const nav: NavItem[] = useMemo(() => SECTIONS.map((id) => ({ id, label: c.ui.nav[id], icon: ICON[id] })), [c])
   const service = (id: string) => [...c.work, ...c.projects].find((s) => s.id === id)
@@ -134,10 +144,11 @@ export default function App() {
   )
 
   const commands: Command[] = [
-    ...nav.map((n) => ({ id: `go-${n.id}`, label: n.label, hint: '#', run: () => open(n.id) })),
+    ...nav.map((n) => ({ id: `go-${n.id}`, label: n.label, hint: '#', keywords: KEYWORDS[n.id], run: () => open(n.id) })),
     ...[...c.work, ...c.projects].map((s) => ({ id: `svc-${s.id}`, label: s.name, hint: c.ui.statusLabel[s.status], run: () => open(s.id) })),
     { id: 'copy-email', label: c.ui.palette.copyEmail, hint: EMAIL, run: copyEmail },
-    { id: 'cv', label: c.ui.palette.download, hint: 'PDF', run: () => window.open(c.cv.href, '_self') },
+    { id: 'whatsapp', label: 'WhatsApp', hint: '↗', run: () => window.open(whatsapp(c.ui.cta.hello), '_blank') },
+    { id: 'cv', label: c.ui.palette.download, hint: 'PDF', keywords: KEYWORDS.cv, run: () => window.open(c.cv.href, '_self') },
     ...c.contacts.slice(1).map((l) => ({ id: `open-${l.label}`, label: l.label, hint: '↗', run: () => window.open(l.href, '_blank') })),
     { id: 'clean', label: c.ui.clean.button, hint: '◎', run: () => setCleanOn(active) },
     { id: 'lang', label: c.ui.switchLang === 'EN' ? 'English' : 'Português', hint: c.ui.switchLang, run: toggleLang },
@@ -156,7 +167,7 @@ export default function App() {
       <Section id="work" title={c.ui.nav.work}>
         <ul className="grid gap-3">
           {c.work.map((s) => (
-            <ServiceCard key={s.id} service={s} ui={c.ui} />
+            <ServiceCard key={s.id} service={s} ui={c.ui} defaultOpen={Boolean(s.highlights)} />
           ))}
         </ul>
       </Section>
@@ -177,9 +188,11 @@ export default function App() {
     contact: () => <ContactPage c={c} onCopy={copyEmail} />,
     incidents: () => (
       <Section id="incidents" title={c.ui.nav.incidents}>
-        {c.incidents.map((i) => (
-          <IncidentReplay key={i.date + i.service} incident={i} labels={c.ui.incident} />
-        ))}
+        <div className="grid gap-4">
+          {c.incidents.map((i) => (
+            <IncidentReplay key={i.date + i.service} incident={i} labels={c.ui.incident} />
+          ))}
+        </div>
       </Section>
     ),
     stack: () => <StackPage c={c} onOpen={open} />,
