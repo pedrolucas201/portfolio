@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-24T05:36:17.052Z",
-  "total": 61,
+  "generatedAt": "2026-12-24T06:08:59.423Z",
+  "total": 63,
   "perDay": [
     0,
     0,
@@ -91,9 +91,16 @@
     0,
     0,
     0,
-    5
+    7
   ],
   "commits": [
+    {
+      "repo": "portfolio",
+      "sha": "43bee1a",
+      "message": "fix: contato, cartões e diagramas alinhados no celular",
+      "date": "2026-12-24T06:08:52Z",
+      "url": "https://github.com/pedrolucas201/portfolio/commit/43bee1aa5cb51947e448b818c98c486ae6a734a2"
+    },
     {
       "repo": "portfolio",
       "sha": "d7a4ef7",
@@ -128,13 +135,6 @@
       "message": "content: link do site da Lima Paz Advogados",
       "date": "2026-12-09T00:59:43Z",
       "url": "https://github.com/pedrolucas201/portfolio/commit/5dd7354941354de08e3392286cd3bb0fa5254338"
-    },
-    {
-      "repo": "portfolio",
-      "sha": "9914bc6",
-      "message": "feat: commits em repositórios privados somados e rotulados no KPI; retrato pagina a API (sem teto de 100) e conta só commits do autor",
-      "date": "2026-12-09T00:57:48Z",
-      "url": "https://github.com/pedrolucas201/portfolio/commit/9914bc63fd03d6bfbb92df617a743b8415cb8b31"
     }
   ],
   "repos": {
@@ -205,10 +205,15 @@
     },
     "portfolio": {
       "private": false,
-      "total": 56,
+      "total": 58,
       "capped": false,
-      "lastDate": "2026-12-24T05:36:06Z",
+      "lastDate": "2026-12-24T06:08:52Z",
       "recent": [
+        {
+          "date": "2026-12-24T06:08:52Z",
+          "message": "fix: contato, cartões e diagramas alinhados no celular",
+          "url": "https://github.com/pedrolucas201/portfolio/commit/43bee1aa5cb51947e448b818c98c486ae6a734a2"
+        },
         {
           "date": "2026-12-24T05:36:06Z",
           "message": "feat: status medido pelo vigia, fotos dos sites e WhatsApp na primeira tela",
@@ -218,11 +223,6 @@
           "date": "2026-12-24T05:36:06Z",
           "message": "feat: imagem de prévia do link, endereço canônico e cache dos arquivos",
           "url": "https://github.com/pedrolucas201/portfolio/commit/afe43730ef95d2f86745f8399c8b74f4a4900f7a"
-        },
-        {
-          "date": "2026-12-24T05:36:06Z",
-          "message": "fix: aba que fechava ao tocar na borda e voltar que não abria o Início",
-          "url": "https://github.com/pedrolucas201/portfolio/commit/49f93dcb9cd1d887ac30505520e2bb0054e095c6"
         }
       ]
     },
@@ -245,18 +245,18 @@
     },
     "galeteria": {
       "private": true,
-      "total": 161,
+      "total": 163,
       "capped": false,
-      "lastDate": "2026-12-24T03:09:21Z",
+      "lastDate": "2026-12-24T05:39:32Z",
       "recent": [
         {
+          "date": "2026-12-24T05:39:32Z"
+        },
+        {
+          "date": "2026-12-24T05:35:06Z"
+        },
+        {
           "date": "2026-12-24T03:09:21Z"
-        },
-        {
-          "date": "2026-12-24T03:04:07Z"
-        },
-        {
-          "date": "2026-12-13T18:50:16Z"
         }
       ]
     },
@@ -278,5 +278,5 @@
       ]
     }
   },
-  "reposAt": "2026-12-24T05:36:17.052Z"
+  "reposAt": "2026-12-24T06:08:59.423Z"
 }
