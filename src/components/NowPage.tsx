@@ -52,7 +52,7 @@ export function NowPage({ c, lang, onOpen, activity }: Props) {
           {cards.map(({ repo, a, service }) => {
             const name = service ? service.name.split(' · ')[0] : repo
             const head = (
-              <span className="flex flex-wrap items-baseline justify-between gap-x-3">
+              <span className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between sm:gap-3">
                 <span className="font-semibold">{name}</span>
                 {/* Data, não "há X dias": o retrato é do build e a página pode ser lida semanas depois. */}
                 <span className="font-mono text-[11px] whitespace-nowrap text-muted">

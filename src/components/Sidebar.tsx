@@ -38,7 +38,7 @@ export function Sidebar({ c, items, active, openTabs, collapsed, onToggle, onPal
         <img src="/pedro.webp" alt="" width={36} height={36} className="size-9 shrink-0 rounded-lg border border-accent/40 object-cover" />
         <div className={`min-w-0 flex-1 ${hide}`}>
           <p className="truncate text-sm font-semibold">{c.name}</p>
-          <p className="truncate font-mono text-[11px] text-muted">{c.role}</p>
+          <p className="font-mono text-[11px] leading-tight text-muted">{c.role.split(' · ')[0].replace(' (Golang)', '')}</p>
         </div>
         <button
           type="button"

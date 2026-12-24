@@ -17,7 +17,7 @@ type Props = {
 export function TabBar({ tabs, active, onSelect, onClose, closeLabel, ariaLabel }: Props) {
   // No celular a barra rola: a aba aberta por link ou pelo menu precisa aparecer.
   useEffect(() => {
-    document.getElementById(`tab-${active}`)?.scrollIntoView?.({ inline: 'nearest', block: 'nearest' })
+    document.getElementById(`tab-${active}`)?.parentElement?.scrollIntoView?.({ inline: 'nearest', block: 'nearest' })
   }, [active])
 
   return (

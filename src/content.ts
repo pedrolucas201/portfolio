@@ -69,7 +69,7 @@ export type Content = {
     contact: { intro: string; copy: string }
     boot: { skip: string; lines: [string, string][]; done: string }
     top: { since: string; local: string; menu: string }
-    cta: { projects: string; hello: string }
+    cta: { projects: string; hello: string; email: string }
     kpi: { operational: string; commits: string; private: string; incident: string; incidents: string; stack: string }
     service: { open: string; close: string; architecture: string; live: string; code: string; measured: string; fullArchitecture: string }
     incident: { symptom: string; cause: string; fix: string; replay: string; backoff: string; resolved: string }
@@ -240,7 +240,7 @@ export const content: Record<Lang, Content> = {
         done: 'todos os sistemas operacionais',
       },
       top: { since: 'em produção desde nov/2024', local: 'Recife', menu: 'menu' },
-      cta: { projects: 'Ver projetos', hello: 'Oi, Pedro! Vi seu portfólio.' },
+      cta: { projects: 'Ver projetos', hello: 'Oi, Pedro! Vi seu portfólio.', email: 'E-mail' },
       kpi: {
         operational: 'serviços operacionais',
         commits: 'commits públicos · 90 dias',
@@ -523,7 +523,7 @@ export const content: Record<Lang, Content> = {
         done: 'all systems operational',
       },
       top: { since: 'in production since Nov 2024', local: 'Recife', menu: 'menu' },
-      cta: { projects: 'See projects', hello: 'Hi Pedro! I saw your portfolio.' },
+      cta: { projects: 'See projects', hello: 'Hi Pedro! I saw your portfolio.', email: 'Email' },
       kpi: {
         operational: 'operational services',
         commits: 'public commits · 90 days',

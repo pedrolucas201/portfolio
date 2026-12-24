@@ -13,6 +13,8 @@ export function RequestPage({ c }: { c: Content }) {
   const nameId = useId()
   const messageId = useId()
   const ready = message.trim().length > 0
+  // Celular: os dois botões têm a mesma largura.
+  const send = 'inline-flex min-h-11 flex-auto items-center justify-center rounded-lg px-4 text-sm font-semibold sm:min-h-9 sm:flex-none'
   const field = 'w-full rounded-lg border border-muted/60 bg-bg/70 px-3 py-2 text-base outline-none focus:border-accent lg:text-sm'
 
   return (
@@ -49,30 +51,30 @@ export function RequestPage({ c }: { c: Content }) {
           </label>
           <textarea id={messageId} value={message} onChange={(e) => setMessage(e.target.value)} rows={5} className={`${field} resize-y`} />
 
-          <div className="mt-5 flex flex-wrap items-center gap-3">
+          <div className="mt-5 flex flex-wrap items-center gap-2 sm:gap-3">
             {ready ? (
               <>
                 <a
                   href={requestWhatsapp({ type, name, message }, r.signature)}
                   target="_blank"
                   rel="noreferrer"
-                  className="rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-bg hover:bg-accent/85"
+                  className={`${send} bg-accent text-bg hover:bg-accent/85`}
                 >
                   {r.sendWhatsapp} →
                 </a>
                 <a
                   href={requestMailto({ type, name, message }, r.signature)}
-                  className="rounded-lg border border-line px-4 py-2 text-sm font-semibold hover:border-accent hover:text-accent"
+                  className={`${send} border border-line hover:border-accent hover:text-accent`}
                 >
                   {r.send}
                 </a>
               </>
             ) : (
               <>
-                <button type="button" disabled className="cursor-not-allowed rounded-lg border border-line bg-panel-2 px-4 py-2 text-sm font-semibold text-muted">
+                <button type="button" disabled className={`${send} cursor-not-allowed border border-line bg-panel-2 text-muted`}>
                   {r.sendWhatsapp} →
                 </button>
-                <button type="button" disabled className="cursor-not-allowed rounded-lg border border-line px-4 py-2 text-sm font-semibold text-muted">
+                <button type="button" disabled className={`${send} cursor-not-allowed border border-line text-muted`}>
                   {r.send}
                 </button>
               </>

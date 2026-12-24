@@ -1,7 +1,12 @@
 import type { Content } from '../content'
+import { contactIcon } from '../lib/contact'
 import { whatsapp } from '../lib/request'
+import { Dotted } from './Dotted'
 import { DownloadIcon } from './DownloadIcon'
+import { Icon } from './Icon'
 import { Odometer } from './Odometer'
+
+const action = 'inline-flex min-h-11 flex-auto items-center justify-center gap-2 rounded-lg px-3 text-sm font-semibold whitespace-nowrap sm:flex-none sm:px-4'
 
 // roll: primeira visita da sessão (tem abertura); ready: a abertura fechou.
 // asOf: data do retrato dos commits (o número envelhece até o próximo deploy).
@@ -20,43 +25,63 @@ export function Overview({ c, commits, privateCommits, asOf, roll, ready }: Prop
 
   return (
     <div className="grid gap-4">
-      <div className="relative overflow-hidden rounded-2xl border border-line bg-panel/80 p-5 backdrop-blur sm:p-6">
+      <div className="relative overflow-hidden rounded-2xl border border-line bg-panel/80 p-4 backdrop-blur sm:p-6">
         <div aria-hidden className="absolute -top-24 -right-24 size-64 rounded-full bg-accent/10 blur-3xl" />
-        <div className="relative flex flex-wrap items-start gap-4">
-          <img src="/pedro.webp" alt="" width={64} height={64} className="size-16 shrink-0 rounded-2xl border border-accent/40 object-cover" />
-          <div className="min-w-0 flex-1">
-            <p className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-2.5 py-0.5 font-mono text-[11px] text-accent">
-              <span aria-hidden className="size-1.5 shrink-0 animate-pulse-ring rounded-full bg-accent" />
-              {c.availability}
+        {/* Celular: só o nome fica ao lado da foto. Etiqueta e cargo usam a largura toda, senão quebram em três linhas. */}
+        <div className="relative grid grid-cols-[auto_1fr] items-center gap-x-4 sm:items-start">
+          <p className="col-span-2 mb-4 inline-flex items-center gap-2 justify-self-start rounded-full border border-accent/30 bg-accent/10 px-2.5 py-0.5 font-mono text-[11px] text-accent sm:col-span-1 sm:col-start-2 sm:mb-2">
+            <span aria-hidden className="size-1.5 shrink-0 animate-pulse-ring rounded-full bg-accent" />
+            {c.availability}
+          </p>
+          <img
+            src="/pedro.webp"
+            alt=""
+            width={64}
+            height={64}
+            className="size-16 rounded-2xl border border-accent/40 object-cover sm:row-span-3 sm:row-start-1"
+          />
+          <h1 className="text-3xl leading-tight font-bold tracking-tight sm:col-start-2 sm:text-4xl">{c.fullName}</h1>
+          <div className="col-span-2 mt-3 sm:col-span-1 sm:col-start-2 sm:mt-1">
+            <p className="text-lg leading-snug text-fg/80">
+              <Dotted text={c.role} />
             </p>
-            <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">{c.fullName}</h1>
-            <p className="mt-0.5 text-lg text-fg/80">{c.role}</p>
-            <p className="text-sm text-muted">{c.location}</p>
+            <p className="mt-1 text-sm text-muted">{c.location}</p>
           </div>
         </div>
-        <nav aria-label={c.ui.contactNav} className="relative mt-5 flex flex-wrap gap-2">
-          <a href={c.cv.href} download className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-accent px-3 text-sm font-semibold text-bg hover:bg-accent/85">
-            <DownloadIcon />
-            {c.cv.label}
-          </a>
-          <a
-            href={whatsapp(c.ui.cta.hello)}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-accent/60 px-3 text-sm font-semibold text-accent hover:bg-accent/15"
-          >
-            WhatsApp
-          </a>
-          {c.contacts.map((l) => (
-            <a key={l.href} href={l.href} className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-line bg-bg/60 px-3 text-sm font-medium hover:border-accent hover:text-accent">
-              {l.label}
+        {/* Duas ações em destaque; os contatos são links simples, numa linha só. */}
+        <nav aria-label={c.ui.contactNav} className="relative mt-5 flex flex-wrap items-center gap-x-7 gap-y-1">
+          <div className="flex w-full flex-wrap gap-2 sm:w-auto">
+            <a href={c.cv.href} download className={`${action} bg-accent text-bg hover:bg-accent/85`}>
+              <DownloadIcon />
+              {c.cv.label}
             </a>
-          ))}
+            <a href={whatsapp(c.ui.cta.hello)} target="_blank" rel="noreferrer" className={`${action} border border-accent/60 text-accent hover:bg-accent/15`}>
+              <Icon name="chat" className="size-4" />
+              WhatsApp
+            </a>
+          </div>
+          <ul className="flex w-full justify-between sm:w-auto sm:gap-7">
+            {c.contacts.map((l) => (
+              <li key={l.href}>
+                <a href={l.href} className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-fg/90 hover:text-accent">
+                  <Icon name={contactIcon(l.href)} className="size-4 text-muted" />
+                  {l.href.startsWith('mailto:') ? (
+                    <>
+                      <span className="sm:hidden">{c.ui.cta.email}</span>
+                      <span className="hidden sm:inline">{l.label}</span>
+                    </>
+                  ) : (
+                    l.label
+                  )}
+                </a>
+              </li>
+            ))}
+          </ul>
         </nav>
         {/* Segundo público: dono de negócio, que não procura vaga nem lê stack. */}
         <p className="relative mt-4 border-t border-line pt-3 text-sm leading-relaxed text-fg/90">
           {c.business}{' '}
-          <a href="#projects" className="inline-block py-1 font-semibold whitespace-nowrap text-accent underline underline-offset-4 hover:text-fg">
+          <a href="#projects" className="py-1 font-semibold whitespace-nowrap text-accent underline underline-offset-4 hover:text-fg">
             {c.ui.cta.projects}
           </a>
         </p>
@@ -89,7 +114,11 @@ export function Overview({ c, commits, privateCommits, asOf, roll, ready }: Prop
             </dd>
             <dt className="mt-1 text-xs text-muted">
               {label}
-              {note && <span className="block text-[11px] text-muted/80">{note}</span>}
+              {note && (
+                <span className="block text-[11px] text-muted/80">
+                  <Dotted text={note} />
+                </span>
+              )}
             </dt>
           </div>
         ))}

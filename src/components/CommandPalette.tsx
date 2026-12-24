@@ -66,7 +66,7 @@ export function CommandPalette({ onClose, commands, placeholder, empty }: Props)
             setIndex(0)
           }}
           placeholder={placeholder}
-          className="w-full border-b border-line bg-transparent px-4 py-3 font-mono text-base outline-none lg:text-sm placeholder:text-muted"
+          className="w-full border-b border-line bg-transparent px-4 py-3 font-mono text-base text-ellipsis outline-none lg:text-sm placeholder:text-muted"
         />
         <ul id="palette-list" role="listbox" className="max-h-[62vh] overflow-y-auto p-1.5 lg:max-h-80">
           {list.length === 0 && <li className="px-3 py-2 text-sm text-muted">{empty}</li>}

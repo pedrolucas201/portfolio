@@ -53,9 +53,11 @@ export function StackPage({ c, onOpen }: Props) {
       </div>
 
       <div aria-live="polite" className="mt-3 rounded-xl border border-line bg-bg/80 p-4 font-mono text-[12px]">
-        <p className="text-muted">
-          <span className="text-accent">&gt;</span> {p.query} <span className="text-fg">'{tech}'</span>
-          {inProduction(c, tech) && <span className="ml-2 rounded border border-accent/40 px-1.5 text-[11px] text-accent">{p.legend}</span>}
+        <p className="flex flex-wrap items-center gap-x-2 gap-y-1.5 text-muted">
+          <span>
+            <span className="text-accent">&gt;</span> {p.query} <span className="text-fg">'{tech}'</span>
+          </span>
+          {inProduction(c, tech) && <span className="rounded border border-accent/40 px-1.5 text-[11px] text-accent">{p.legend}</span>}
         </p>
         {hits.length ? (
           <>

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import type { Content } from '../content'
 import type { Measured } from '../lib/status'
 import { Diagram } from './Diagram'
+import { Dotted } from './Dotted'
 import { Icon } from './Icon'
 import { StatusDot } from './StatusDot'
 
@@ -28,7 +29,11 @@ export function ServiceCard({ service: s, ui, defaultOpen = false }: Props) {
         {/* Emprego que acabou não é serviço fora do ar: mostra só o período. */}
         {s.status !== 'ended' && <StatusDot status={s.status} label={ui.statusLabel[s.status]} />}
       </span>
-      {(s.role || s.period) && <span className="text-sm text-muted">{[s.role, s.period].filter(Boolean).join(' · ')}</span>}
+      {(s.role || s.period) && (
+        <span className="text-sm text-balance text-muted">
+          <Dotted text={[s.role, s.period].filter(Boolean).join(' · ')} />
+        </span>
+      )}
       {m && (
         <span className="font-mono text-[11px] text-muted">
           {ui.service.measured
@@ -65,7 +70,7 @@ export function ServiceCard({ service: s, ui, defaultOpen = false }: Props) {
             {t}
           </span>
         ))}
-        <span className="ml-auto flex items-center gap-2">
+        <span className="mt-1 flex w-full items-center justify-between gap-2 empty:hidden sm:mt-0 sm:ml-auto sm:w-auto">
           {actions.map(([href, label]) => (
             <a key={href} href={href} target="_blank" rel="noreferrer" className={action}>
               {label}
@@ -78,7 +83,7 @@ export function ServiceCard({ service: s, ui, defaultOpen = false }: Props) {
               aria-expanded={open}
               aria-controls={panelId}
               onClick={() => setOpen(!open)}
-              className="min-h-9 rounded-md px-1.5 font-mono text-[11px] text-accent hover:bg-accent/10"
+              className="-mr-1.5 ml-auto min-h-9 rounded-md px-1.5 font-mono text-[11px] text-accent hover:bg-accent/10"
             >
               {open ? `− ${ui.service.close}` : `+ ${ui.service.open}`}
             </button>

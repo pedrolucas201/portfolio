@@ -37,7 +37,7 @@ describe('App', () => {
   it('mostra contato e CV clicáveis no topo, mesmo durante a abertura', () => {
     render(<App />)
     expect(screen.getByRole('status', { name: /operacionais|operational/ })).toBeTruthy()
-    expect(screen.getAllByRole('link', { name: 'devgomesss@gmail.com' })[0].getAttribute('href')).toBe('mailto:devgomesss@gmail.com')
+    expect(screen.getAllByRole('link', { name: /devgomesss@gmail\.com/ })[0].getAttribute('href')).toBe('mailto:devgomesss@gmail.com')
     // Topo do perfil e atalho na sidebar: os dois baixam o PDF do idioma atual.
     const cvs = screen.getAllByRole('link', { name: /Currículo \(PDF\)|Resume \(PDF\)|Baixar currículo|Download resume/ })
     expect(cvs).toHaveLength(2)

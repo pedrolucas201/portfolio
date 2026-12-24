@@ -174,8 +174,14 @@ export default function App() {
     ),
     projects: () => (
       <Section id="projects" title={c.ui.nav.projects}>
-        <ul className="grid gap-3 md:grid-cols-2">
-          {c.projects.map((s) => (
+        {/* Card com foto e card sem foto não dividem linha: o sem foto esticava e ficava com um buraco no meio. */}
+        <ul className="grid gap-3 md:grid-cols-2 xl:grid-cols-3 md:max-xl:[&>:last-child:nth-child(odd)]:col-span-2 md:max-xl:[&>:last-child:nth-child(odd)_img]:aspect-[16/5]">
+          {c.projects.filter((s) => s.shot).map((s) => (
+            <ServiceCard key={s.id} service={s} ui={c.ui} />
+          ))}
+        </ul>
+        <ul className="mt-3 grid gap-3 md:grid-cols-2">
+          {c.projects.filter((s) => !s.shot).map((s) => (
             <ServiceCard key={s.id} service={s} ui={c.ui} />
           ))}
         </ul>

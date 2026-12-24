@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import type { Content, Incident, LogLine } from '../content'
+import { Dotted } from './Dotted'
 
 const levelColor: Record<LogLine['level'], string> = {
   err: 'text-err',
@@ -42,14 +43,14 @@ export function IncidentReplay({ incident: i, labels }: Props) {
 
   return (
     <article ref={ref} className="rounded-xl border border-line bg-panel/80 p-4 backdrop-blur">
-      <header className="flex flex-wrap items-baseline justify-between gap-2">
-        <div>
-          <p className="font-mono text-[11px] text-muted">
-            {i.date} · {i.service}
+      <header>
+        <div className="flex items-start justify-between gap-2">
+          <p className="py-0.5 font-mono text-[11px] text-muted">
+            <Dotted text={`${i.date} · ${i.service}`} />
           </p>
-          <h3 className="mt-0.5 font-semibold">{i.title}</h3>
+          <span className="shrink-0 rounded-full border border-accent/30 bg-accent/10 px-2 py-0.5 font-mono text-[11px] text-accent">{labels.resolved}</span>
         </div>
-        <span className="rounded-full border border-accent/30 bg-accent/10 px-2 py-0.5 font-mono text-[11px] text-accent">{labels.resolved}</span>
+        <h3 className="mt-0.5 font-semibold">{i.title}</h3>
       </header>
 
       <div className="mt-3 rounded-lg border border-line bg-bg p-3 font-mono text-[12px] leading-relaxed">
