@@ -1,0 +1,49 @@
+<!doctype html>
+<!-- Template da imagem de capa (og.png, 1200×630). Gerado por scripts/og-image.mjs. Só texto que já está em content.ts. -->
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<style>
+  * { margin: 0; box-sizing: border-box; }
+  body {
+    width: 1200px; height: 630px; overflow: hidden; position: relative;
+    background: #06080b; color: #e6edf3;
+    /* Fontes do sistema, as mesmas do site (não há webfont pra esperar carregar). */
+    font-family: 'Segoe UI', system-ui, sans-serif;
+  }
+  .mono { font-family: Consolas, 'Cascadia Mono', ui-monospace, monospace; }
+  .grid {
+    position: absolute; inset: 0; opacity: .55;
+    background-image: linear-gradient(#1d2531 1px, transparent 1px), linear-gradient(90deg, #1d2531 1px, transparent 1px);
+    background-size: 48px 48px; background-position: 24px 27px;
+    mask-image: radial-gradient(ellipse at 50% 45%, black 20%, transparent 75%);
+  }
+  .glow { position: absolute; top: -160px; left: 280px; width: 640px; height: 640px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(96,165,250,.16), transparent 65%); }
+  /* Dois feixes parados nas linhas da grade, como os do site; ficam nas laterais (decoração pode ser cortada). */
+  .beam { position: absolute; }
+  .h { top: 123px; left: 760px; width: 300px; height: 2px; background: linear-gradient(90deg, transparent, rgba(96,165,250,.9) 70%, transparent); }
+  .v { left: 216px; top: 330px; width: 2px; height: 240px; background: linear-gradient(180deg, transparent, rgba(103,232,249,.85) 70%, transparent); }
+  /* Tudo que importa fica no quadrado central de 630 px (recorte da miniatura do WhatsApp). */
+  .content { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .mark { width: 92px; height: 92px; border-radius: 22px; display: grid; place-items: center; font-size: 34px; font-weight: 700;
+    color: #60a5fa; border: 2px solid rgba(96,165,250,.45); background: linear-gradient(135deg, rgba(96,165,250,.28), rgba(103,232,249,.1)); }
+  h1 { margin-top: 34px; font-size: 76px; line-height: 1.04; letter-spacing: -1.5px; font-weight: 700; }
+  .role { margin-top: 20px; font-size: 36px; color: rgba(230,237,243,.85); }
+  .url { margin-top: 34px; font-size: 24px; color: #94a1b2; }
+  .url b { color: #60a5fa; font-weight: 400; }
+</style>
+</head>
+<body>
+  <div class="grid"></div>
+  <div class="glow"></div>
+  <div class="beam h"></div>
+  <div class="beam v"></div>
+  <div class="content">
+    <div class="mark mono">PL</div>
+    <h1>Pedro Lucas<br />Gomes da Silva</h1>
+    <p class="role">Desenvolvedor Go (Golang) · Flutter</p>
+    <p class="url mono"><b>●</b> pedrolucasgomes.vercel.app</p>
+  </div>
+</body>
+</html>

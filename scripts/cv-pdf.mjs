@@ -1,11 +1,10 @@
 // Gera public/cv-pt.pdf e public/cv-en.pdf a partir de cv.html, com o Chrome instalado.
 // Uso: npm run build && npm run preview (outro terminal) && npm run cv
-// CHROME=<caminho> se o Chrome não estiver no lugar padrão do Windows.
 import { execFileSync } from 'node:child_process'
 import { existsSync, rmSync } from 'node:fs'
 import { resolve } from 'node:path'
+import { chrome } from './chrome.mjs'
 
-const chrome = process.env.CHROME ?? 'C:/Program Files/Google/Chrome/Application/chrome.exe'
 const base = process.env.CV_URL ?? 'http://localhost:4173/cv.html'
 
 for (const lang of ['pt', 'en']) {

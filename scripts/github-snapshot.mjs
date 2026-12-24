@@ -1,5 +1,5 @@
 // Grava src/github-snapshot.json no build:
-//  - commits públicos agregados (fallback da aba deploys quando a API ao vivo falha);
+//  - commits públicos agregados (total e gráfico);
 //  - atividade por repositório da aba "agora" (inclui repo privado: só contagem e datas, NUNCA mensagem).
 // Roda no prebuild. O que falhar mantém o valor anterior, sem quebrar o build.
 // Repo privado precisa de token: GITHUB_TOKEN, ou o `gh auth token` da máquina. Sem token (ex.: Vercel),
@@ -17,6 +17,9 @@ const listFrom = (name) =>
 const PUBLIC = listFrom('PUBLIC_REPOS')
 const ACTIVITY = listFrom('ACTIVITY_REPOS')
 const DAYS = 90
+// Ajuste de currículo não é trabalho pra mostrar: mensagem que fala de carreira conta no total, mas não aparece.
+const CAREER = /\b(cvs?|curr[ií]culos?|resume|linkedin|cargos?|per[ií]odos?|trajet[oó]ria|vagas?|pj|invo|pierfans|virtual vision)\b/i
+const showable = (c) => !CAREER.test(c.message) && !/^(Merge |chore)/.test(c.message)
 const now = new Date()
 const since = new Date(now.getTime() - DAYS * 86_400_000).toISOString()
 
@@ -73,7 +76,7 @@ try {
     const age = Math.floor((now - new Date(c.date)) / 86_400_000)
     if (age >= 0 && age < DAYS) perDay[DAYS - 1 - age]++
   }
-  Object.assign(out, { generatedAt: now.toISOString(), total: all.length, perDay, commits: all.slice(0, 6) })
+  Object.assign(out, { generatedAt: now.toISOString(), total: all.length, perDay, commits: all.filter(showable).slice(0, 6) })
   console.log(`github-snapshot: ${all.length} commits públicos`)
 } catch (e) {
   console.warn(`github-snapshot: commits públicos mantidos (${e.message})`)
@@ -94,7 +97,7 @@ for (const repo of ACTIVITY) {
       capped: false,
       lastDate: list[0]?.date ?? null,
       // Repo privado: só a data. Mensagem e link nunca saem daqui.
-      recent: list.slice(0, 3).map((c) => (priv ? { date: c.date } : { date: c.date, message: c.message, url: c.url })),
+      recent: (priv ? list : list.filter(showable)).slice(0, 3).map((c) => (priv ? { date: c.date } : { date: c.date, message: c.message, url: c.url })),
     }
     console.log(`github-snapshot: ${repo} ${list.length} commits${priv ? ' (privado)' : ''}`)
   } catch (e) {

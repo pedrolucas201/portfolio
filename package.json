@@ -11,6 +11,7 @@
     "test": "vitest run",
     "typecheck": "tsc -b",
     "cv": "node scripts/cv-pdf.mjs",
+    "og": "node scripts/og-image.mjs",
     "snapshot": "node scripts/github-snapshot.mjs",
     "prebuild": "node scripts/github-snapshot.mjs"
   },
