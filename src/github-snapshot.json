@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-24T05:11:24.505Z",
-  "total": 58,
+  "generatedAt": "2026-12-24T05:36:17.052Z",
+  "total": 61,
   "perDay": [
     0,
     0,
@@ -91,9 +91,30 @@
     0,
     0,
     0,
-    2
+    5
   ],
   "commits": [
+    {
+      "repo": "portfolio",
+      "sha": "d7a4ef7",
+      "message": "feat: status medido pelo vigia, fotos dos sites e WhatsApp na primeira tela",
+      "date": "2026-12-24T05:36:06Z",
+      "url": "https://github.com/pedrolucas201/portfolio/commit/d7a4ef7f1b995e311652fedaa51991e46feac545"
+    },
+    {
+      "repo": "portfolio",
+      "sha": "afe4373",
+      "message": "feat: imagem de prévia do link, endereço canônico e cache dos arquivos",
+      "date": "2026-12-24T05:36:06Z",
+      "url": "https://github.com/pedrolucas201/portfolio/commit/afe43730ef95d2f86745f8399c8b74f4a4900f7a"
+    },
+    {
+      "repo": "portfolio",
+      "sha": "49f93dc",
+      "message": "fix: aba que fechava ao tocar na borda e voltar que não abria o Início",
+      "date": "2026-12-24T05:36:06Z",
+      "url": "https://github.com/pedrolucas201/portfolio/commit/49f93dcb9cd1d887ac30505520e2bb0054e095c6"
+    },
     {
       "repo": "portfolio",
       "sha": "afcba2b",
@@ -114,27 +135,6 @@
       "message": "feat: commits em repositórios privados somados e rotulados no KPI; retrato pagina a API (sem teto de 100) e conta só commits do autor",
       "date": "2026-12-09T00:57:48Z",
       "url": "https://github.com/pedrolucas201/portfolio/commit/9914bc63fd03d6bfbb92df617a743b8415cb8b31"
-    },
-    {
-      "repo": "portfolio",
-      "sha": "e28a104",
-      "message": "content: texto da prévia do link sem disponibilidade (envelhece no cache)",
-      "date": "2026-12-07T15:01:37Z",
-      "url": "https://github.com/pedrolucas201/portfolio/commit/e28a104f667ca5eb095f0720d9ea4d8a0ada4634"
-    },
-    {
-      "repo": "portfolio",
-      "sha": "f7a1e17",
-      "message": "fix: 'último Xd' conta até a data do retrato, não até hoje",
-      "date": "2026-11-16T15:59:37Z",
-      "url": "https://github.com/pedrolucas201/portfolio/commit/f7a1e17680d6d402e033443f4b74a68175249baa"
-    },
-    {
-      "repo": "portfolio",
-      "sha": "760816e",
-      "message": "feat: data do retrato embaixo do KPI de commits (o número envelhece até o próximo deploy)",
-      "date": "2026-11-16T15:58:18Z",
-      "url": "https://github.com/pedrolucas201/portfolio/commit/760816e3352da028bc87649015978794aad36c09"
     }
   ],
   "repos": {
@@ -188,7 +188,7 @@
     },
     "invo": {
       "private": true,
-      "total": 1510,
+      "total": 1509,
       "capped": false,
       "lastDate": "2026-12-24T02:56:01Z",
       "recent": [
@@ -205,24 +205,24 @@
     },
     "portfolio": {
       "private": false,
-      "total": 53,
+      "total": 56,
       "capped": false,
-      "lastDate": "2026-12-23T17:58:38Z",
+      "lastDate": "2026-12-24T05:36:06Z",
       "recent": [
         {
-          "date": "2026-12-09T02:09:29Z",
-          "message": "feat: diagramas de arquitetura do gás e do portfólio (blocos genéricos com fonte no código); nó do diagrama não encolhe na borda",
-          "url": "https://github.com/pedrolucas201/portfolio/commit/afcba2bec4e7206dd2ecc9323806792d3f6e4f70"
+          "date": "2026-12-24T05:36:06Z",
+          "message": "feat: status medido pelo vigia, fotos dos sites e WhatsApp na primeira tela",
+          "url": "https://github.com/pedrolucas201/portfolio/commit/d7a4ef7f1b995e311652fedaa51991e46feac545"
         },
         {
-          "date": "2026-12-09T00:59:43Z",
-          "message": "content: link do site da Lima Paz Advogados",
-          "url": "https://github.com/pedrolucas201/portfolio/commit/5dd7354941354de08e3392286cd3bb0fa5254338"
+          "date": "2026-12-24T05:36:06Z",
+          "message": "feat: imagem de prévia do link, endereço canônico e cache dos arquivos",
+          "url": "https://github.com/pedrolucas201/portfolio/commit/afe43730ef95d2f86745f8399c8b74f4a4900f7a"
         },
         {
-          "date": "2026-12-09T00:57:48Z",
-          "message": "feat: commits em repositórios privados somados e rotulados no KPI; retrato pagina a API (sem teto de 100) e conta só commits do autor",
-          "url": "https://github.com/pedrolucas201/portfolio/commit/9914bc63fd03d6bfbb92df617a743b8415cb8b31"
+          "date": "2026-12-24T05:36:06Z",
+          "message": "fix: aba que fechava ao tocar na borda e voltar que não abria o Início",
+          "url": "https://github.com/pedrolucas201/portfolio/commit/49f93dcb9cd1d887ac30505520e2bb0054e095c6"
         }
       ]
     },
@@ -278,5 +278,5 @@
       ]
     }
   },
-  "reposAt": "2026-12-24T05:11:24.505Z"
+  "reposAt": "2026-12-24T05:36:17.052Z"
 }
