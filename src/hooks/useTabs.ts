@@ -10,14 +10,21 @@ export function useTabs(initial: string[], isValid: (id: string) => boolean) {
   })
   const [active, setActive] = useState<string>(() => (isValid(fromHash()) ? fromHash() : initial[0]))
 
-  const open = useCallback(
+  const show = useCallback(
     (id: string) => {
       if (!isValid(id)) return
       setTabs((t) => (t.includes(id) ? t : [...t, id]))
       setActive(id)
-      if (fromHash() !== id) history.pushState(null, '', `#${id}`)
     },
     [isValid],
+  )
+
+  const open = useCallback(
+    (id: string) => {
+      show(id)
+      if (isValid(id) && fromHash() !== id) history.pushState(null, '', `#${id}`)
+    },
+    [show, isValid],
   )
 
   const close = (id: string) => {
@@ -33,14 +40,15 @@ export function useTabs(initial: string[], isValid: (id: string) => boolean) {
   }
 
   useEffect(() => {
-    const onHash = () => open(fromHash())
+    // Endereço sem # é a primeira aba. Só mostra, não grava no histórico: gravar prenderia o "voltar" aqui.
+    const onHash = () => show(fromHash() || initial[0])
     window.addEventListener('popstate', onHash)
     window.addEventListener('hashchange', onHash)
     return () => {
       window.removeEventListener('popstate', onHash)
       window.removeEventListener('hashchange', onHash)
     }
-  }, [open])
+  }, [show, initial])
 
   return { tabs, active, open, close }
 }
