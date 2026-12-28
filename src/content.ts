@@ -333,7 +333,7 @@ export const content: Record<Lang, Content> = {
         period: 'nov/2024 – jan/2026',
         role: 'Desenvolvedor Full Stack (presencial, Recife)',
         summary:
-          'ConectaSUAS, SaaS multi-tenant de gestão pública atendendo 5 prefeituras. Também acumulei o papel de QA do time.',
+          'ConectaSUAS, SaaS de gestão pública com servidor central e um servidor por município, atendendo 5 prefeituras. Também acumulei o papel de QA do time.',
         stack: ['Java 11', 'JSP', 'JavaScript', 'PostgreSQL', 'Angular', 'Ionic'],
       },
     ],
@@ -461,7 +461,7 @@ export const content: Record<Lang, Content> = {
     about: [
       { title: 'Hoje', text: 'Disponível para uma vaga remota em tempo integral. Até dezembro de 2026 trabalhei como PJ, remoto, nos projetos da Invo, entregando apps Flutter e backends em Go, do levantamento de requisitos ao suporte. Curso ADS na UNINASSAU.' },
       { title: 'Como trabalho', text: 'Antes de codar, escrevo o critério de pronto, incluindo o que não pode acontecer. Causa raiz eu confiro no código e no estado real, não suponho. Teste verde só prova o que exercita: quando depende do aparelho, valido em aparelho real. E em produção sem staging, subo com o rollback pronto.' },
-      { title: 'Origem', text: 'Na Virtual Vision, em Recife, a partir de novembro de 2024, trabalhei já em produção crítica: o ConectaSUAS, SaaS multi-tenant de gestão pública usado por 5 prefeituras. Ali aprendi a manter sistema no ar, achar causa raiz lendo log e subir hotfix com rollback planejado. Também acumulei o papel de QA do time.' },
+      { title: 'Origem', text: 'Na Virtual Vision, em Recife, a partir de novembro de 2024, trabalhei já em produção crítica: o ConectaSUAS, SaaS de gestão pública usado por 5 prefeituras. Ali aprendi a manter sistema no ar, achar causa raiz lendo log e subir hotfix com rollback planejado. Também acumulei o papel de QA do time.' },
     ],
     business: 'Também faço sites e sistemas para negócios. Três estão no ar, dois deles com pedido pelo WhatsApp e painel da loja.',
     method: [
@@ -616,7 +616,7 @@ export const content: Record<Lang, Content> = {
         period: 'Nov 2024 – Jan 2026',
         role: 'Full Stack Developer (on-site, Recife)',
         summary:
-          'ConectaSUAS, a multi-tenant public-management SaaS serving 5 city governments. I also took on the team’s QA role.',
+          'ConectaSUAS, a public-management SaaS with a central server and one server per municipality, serving 5 city governments. I also took on the team’s QA role.',
         stack: ['Java 11', 'JSP', 'JavaScript', 'PostgreSQL', 'Angular', 'Ionic'],
       },
     ],
@@ -743,7 +743,7 @@ export const content: Record<Lang, Content> = {
     about: [
       { title: 'Today', text: 'Available for a full-time remote role. Until December 2026 I worked as a remote contractor on Invo projects, delivering Flutter apps and Go backends, from requirements to post-launch support. I study Systems Analysis and Development at UNINASSAU.' },
       { title: 'How I work', text: 'Before coding, I write the definition of done, including what must not happen. I check root causes in the code and the live state instead of assuming. A green test proves only what it exercises: when it depends on the device, I validate on a real device. And in production without staging, I ship with the rollback ready.' },
-      { title: 'Origin', text: 'At Virtual Vision, in Recife, from November 2024, I worked straight away on critical production: ConectaSUAS, a multi-tenant public-management SaaS used by 5 city governments. There I learned to keep a system running, find root causes by reading logs and ship hotfixes with a planned rollback. I also took on the team’s QA role.' },
+      { title: 'Origin', text: 'At Virtual Vision, in Recife, from November 2024, I worked straight away on critical production: ConectaSUAS, a public-management SaaS used by 5 city governments. There I learned to keep a system running, find root causes by reading logs and ship hotfixes with a planned rollback. I also took on the team’s QA role.' },
     ],
     business: 'I also build websites and systems for businesses. Three are live, two of them with WhatsApp orders and a store dashboard.',
     method: [
