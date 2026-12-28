@@ -1,11 +1,7 @@
 {
-  "generatedAt": "2026-12-24T06:08:59.423Z",
-  "total": 63,
+  "generatedAt": "2026-12-28T16:38:02.023Z",
+  "total": 65,
   "perDay": [
-    0,
-    0,
-    0,
-    0,
     0,
     0,
     0,
@@ -53,7 +49,6 @@
     0,
     0,
     0,
-    0,
     8,
     0,
     0,
@@ -76,6 +71,7 @@
     0,
     0,
     8,
+    0,
     10,
     0,
     0,
@@ -91,9 +87,20 @@
     0,
     0,
     0,
-    7
+    8,
+    0,
+    0,
+    0,
+    1
   ],
   "commits": [
+    {
+      "repo": "portfolio",
+      "sha": "060f1e5",
+      "message": "fix: descreve melhor o ConectaSUAS, em português e inglês",
+      "date": "2026-12-28T16:37:48Z",
+      "url": "https://github.com/pedrolucas201/portfolio/commit/060f1e5c0603d583c655b51b752168beca2b119f"
+    },
     {
       "repo": "portfolio",
       "sha": "43bee1a",
@@ -128,13 +135,6 @@
       "message": "feat: diagramas de arquitetura do gás e do portfólio (blocos genéricos com fonte no código); nó do diagrama não encolhe na borda",
       "date": "2026-12-09T02:09:29Z",
       "url": "https://github.com/pedrolucas201/portfolio/commit/afcba2bec4e7206dd2ecc9323806792d3f6e4f70"
-    },
-    {
-      "repo": "portfolio",
-      "sha": "5dd7354",
-      "message": "content: link do site da Lima Paz Advogados",
-      "date": "2026-12-09T00:59:43Z",
-      "url": "https://github.com/pedrolucas201/portfolio/commit/5dd7354941354de08e3392286cd3bb0fa5254338"
     }
   ],
   "repos": {
@@ -188,27 +188,32 @@
     },
     "invo": {
       "private": true,
-      "total": 1509,
+      "total": 1494,
       "capped": false,
-      "lastDate": "2026-12-24T02:56:01Z",
+      "lastDate": "2026-12-28T16:04:19Z",
       "recent": [
         {
-          "date": "2026-12-24T02:56:01Z"
+          "date": "2026-12-28T16:04:19Z"
         },
         {
-          "date": "2026-12-24T02:55:48Z"
+          "date": "2026-12-28T16:04:19Z"
         },
         {
-          "date": "2026-12-24T02:49:14Z"
+          "date": "2026-12-28T15:58:57Z"
         }
       ]
     },
     "portfolio": {
       "private": false,
-      "total": 58,
+      "total": 60,
       "capped": false,
-      "lastDate": "2026-12-24T06:08:52Z",
+      "lastDate": "2026-12-28T16:37:48Z",
       "recent": [
+        {
+          "date": "2026-12-28T16:37:48Z",
+          "message": "fix: descreve melhor o ConectaSUAS, em português e inglês",
+          "url": "https://github.com/pedrolucas201/portfolio/commit/060f1e5c0603d583c655b51b752168beca2b119f"
+        },
         {
           "date": "2026-12-24T06:08:52Z",
           "message": "fix: contato, cartões e diagramas alinhados no celular",
@@ -218,45 +223,40 @@
           "date": "2026-12-24T05:36:06Z",
           "message": "feat: status medido pelo vigia, fotos dos sites e WhatsApp na primeira tela",
           "url": "https://github.com/pedrolucas201/portfolio/commit/d7a4ef7f1b995e311652fedaa51991e46feac545"
-        },
-        {
-          "date": "2026-12-24T05:36:06Z",
-          "message": "feat: imagem de prévia do link, endereço canônico e cache dos arquivos",
-          "url": "https://github.com/pedrolucas201/portfolio/commit/afe43730ef95d2f86745f8399c8b74f4a4900f7a"
         }
       ]
     },
     "lacarne": {
       "private": true,
-      "total": 301,
+      "total": 343,
       "capped": false,
-      "lastDate": "2026-12-23T19:22:31Z",
+      "lastDate": "2026-12-28T02:09:06Z",
       "recent": [
         {
-          "date": "2026-12-23T19:22:31Z"
+          "date": "2026-12-28T02:09:06Z"
         },
         {
-          "date": "2026-12-23T19:18:59Z"
+          "date": "2026-12-28T01:25:39Z"
         },
         {
-          "date": "2026-12-23T19:08:56Z"
+          "date": "2026-12-28T01:12:52Z"
         }
       ]
     },
     "galeteria": {
       "private": true,
-      "total": 163,
+      "total": 208,
       "capped": false,
-      "lastDate": "2026-12-24T05:39:32Z",
+      "lastDate": "2026-12-27T20:10:32Z",
       "recent": [
         {
-          "date": "2026-12-24T05:39:32Z"
+          "date": "2026-12-27T20:10:32Z"
         },
         {
-          "date": "2026-12-24T05:35:06Z"
+          "date": "2026-12-27T20:10:24Z"
         },
         {
-          "date": "2026-12-24T03:09:21Z"
+          "date": "2026-12-27T19:59:58Z"
         }
       ]
     },
@@ -278,5 +278,5 @@
       ]
     }
   },
-  "reposAt": "2026-12-24T06:08:59.423Z"
+  "reposAt": "2026-12-28T16:38:02.023Z"
 }
