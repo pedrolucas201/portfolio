@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-29T19:08:35.671Z",
-  "total": 67,
+  "generatedAt": "2026-12-29T22:15:46.546Z",
+  "total": 69,
   "perDay": [
     0,
     0,
@@ -21,8 +21,8 @@
     0,
     0,
     0,
-    0,
     4,
+    0,
     0,
     0,
     0,
@@ -91,9 +91,16 @@
     0,
     0,
     2,
-    1
+    3
   ],
   "commits": [
+    {
+      "repo": "portfolio",
+      "sha": "b06a9d4",
+      "message": "feat: novo endereço, pedrolucasgomes.com.br",
+      "date": "2026-12-29T22:15:08Z",
+      "url": "https://github.com/pedrolucas201/portfolio/commit/b06a9d478774eced91065ca662c32a78e212c685"
+    },
     {
       "repo": "portfolio",
       "sha": "b4955a8",
@@ -128,13 +135,6 @@
       "message": "feat: imagem de prévia do link, endereço canônico e cache dos arquivos",
       "date": "2026-12-24T05:36:06Z",
       "url": "https://github.com/pedrolucas201/portfolio/commit/afe43730ef95d2f86745f8399c8b74f4a4900f7a"
-    },
-    {
-      "repo": "portfolio",
-      "sha": "49f93dc",
-      "message": "fix: aba que fechava ao tocar na borda e voltar que não abria o Início",
-      "date": "2026-12-24T05:36:06Z",
-      "url": "https://github.com/pedrolucas201/portfolio/commit/49f93dcb9cd1d887ac30505520e2bb0054e095c6"
     }
   ],
   "repos": {
@@ -188,27 +188,32 @@
     },
     "invo": {
       "private": true,
-      "total": 1373,
+      "total": 1392,
       "capped": false,
-      "lastDate": "2026-12-28T16:04:19Z",
+      "lastDate": "2026-12-29T20:31:55Z",
       "recent": [
         {
-          "date": "2026-12-28T16:04:19Z"
+          "date": "2026-12-29T20:31:55Z"
         },
         {
-          "date": "2026-12-28T16:04:19Z"
+          "date": "2026-12-29T20:19:54Z"
         },
         {
-          "date": "2026-12-28T15:58:57Z"
+          "date": "2026-12-29T20:19:21Z"
         }
       ]
     },
     "portfolio": {
       "private": false,
-      "total": 62,
+      "total": 64,
       "capped": false,
-      "lastDate": "2026-12-29T19:08:22Z",
+      "lastDate": "2026-12-29T22:15:08Z",
       "recent": [
+        {
+          "date": "2026-12-29T22:15:08Z",
+          "message": "feat: novo endereço, pedrolucasgomes.com.br",
+          "url": "https://github.com/pedrolucas201/portfolio/commit/b06a9d478774eced91065ca662c32a78e212c685"
+        },
         {
           "date": "2026-12-29T19:08:22Z",
           "message": "feat: inclui Capacitor na stack, em português e inglês",
@@ -218,17 +223,12 @@
           "date": "2026-12-28T16:37:48Z",
           "message": "fix: descreve melhor o ConectaSUAS, em português e inglês",
           "url": "https://github.com/pedrolucas201/portfolio/commit/060f1e5c0603d583c655b51b752168beca2b119f"
-        },
-        {
-          "date": "2026-12-24T06:08:52Z",
-          "message": "fix: contato, cartões e diagramas alinhados no celular",
-          "url": "https://github.com/pedrolucas201/portfolio/commit/43bee1aa5cb51947e448b818c98c486ae6a734a2"
         }
       ]
     },
     "lacarne": {
       "private": true,
-      "total": 334,
+      "total": 332,
       "capped": false,
       "lastDate": "2026-12-28T21:16:40Z",
       "recent": [
@@ -278,5 +278,5 @@
       ]
     }
   },
-  "reposAt": "2026-12-29T19:08:35.671Z"
+  "reposAt": "2026-12-29T22:15:46.546Z"
 }
