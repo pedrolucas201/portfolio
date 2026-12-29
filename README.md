@@ -1,6 +1,6 @@
 # pedro-lucas · portfólio
 
-No ar: https://pedrolucasgomes.vercel.app
+No ar: https://pedrolucasgomes.com.br
 
 Portfólio em formato de console de monitoramento: experiências e projetos como serviços com status, casos
 técnicos como incidentes resolvidos (sintoma → causa → correção) e atividade lida do git a cada build.
