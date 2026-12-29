@@ -143,7 +143,7 @@ const repo = (name: string): Link => ({ label: 'GitHub', href: `https://github.c
 
 const stack = {
   prod: ['Flutter', 'Dart', 'Go', 'React', 'React Native', 'PHP / Laravel', 'MySQL', 'PostgreSQL', 'Firebase', 'GCP', 'GitHub Actions', 'TypeScript'],
-  known: ['Docker', 'Node.js', 'Java', 'Angular', 'Ionic'],
+  known: ['Docker', 'Node.js', 'Java', 'Angular', 'Ionic', 'Capacitor'],
 }
 
 // Fonte: gas-manager (privado). App: expo-sqlite + lib/sync/outbox.ts; painel: web/ (React + Vite);
@@ -334,7 +334,7 @@ export const content: Record<Lang, Content> = {
         role: 'Desenvolvedor Full Stack (presencial, Recife)',
         summary:
           'ConectaSUAS, SaaS de gestão pública com servidor central e um servidor por município, atendendo 5 prefeituras. Também acumulei o papel de QA do time.',
-        stack: ['Java 11', 'JSP', 'JavaScript', 'PostgreSQL', 'Angular', 'Ionic'],
+        stack: ['Java 11', 'JSP', 'JavaScript', 'PostgreSQL', 'Angular', 'Ionic', 'Capacitor'],
       },
     ],
     projects: [
@@ -452,7 +452,7 @@ export const content: Record<Lang, Content> = {
     stack,
     stackGroups: [
       { label: 'Linguagens', items: ['Dart', 'Go', 'PHP', 'JavaScript', 'TypeScript', 'Java'] },
-      { label: 'Mobile e front-end', items: ['Flutter', 'React', 'React Native', 'Vite', 'Tailwind CSS', 'Angular', 'Ionic', 'Android'] },
+      { label: 'Mobile e front-end', items: ['Flutter', 'React', 'React Native', 'Vite', 'Tailwind CSS', 'Angular', 'Ionic', 'Capacitor', 'Android'] },
       { label: 'Back-end', items: ['Go', 'Laravel', 'Node.js', 'JSP'] },
       { label: 'Dados', items: ['PostgreSQL', 'MySQL', 'Firebase', 'Firestore'] },
       { label: 'Infra e CI', items: ['GCP', 'Docker', 'GitHub Actions'] },
@@ -617,7 +617,7 @@ export const content: Record<Lang, Content> = {
         role: 'Full Stack Developer (on-site, Recife)',
         summary:
           'ConectaSUAS, a public-management SaaS with a central server and one server per municipality, serving 5 city governments. I also took on the team’s QA role.',
-        stack: ['Java 11', 'JSP', 'JavaScript', 'PostgreSQL', 'Angular', 'Ionic'],
+        stack: ['Java 11', 'JSP', 'JavaScript', 'PostgreSQL', 'Angular', 'Ionic', 'Capacitor'],
       },
     ],
     projects: [
@@ -734,7 +734,7 @@ export const content: Record<Lang, Content> = {
     stack,
     stackGroups: [
       { label: 'Languages', items: ['Dart', 'Go', 'PHP', 'JavaScript', 'TypeScript', 'Java'] },
-      { label: 'Mobile & front-end', items: ['Flutter', 'React', 'React Native', 'Vite', 'Tailwind CSS', 'Angular', 'Ionic', 'Android'] },
+      { label: 'Mobile & front-end', items: ['Flutter', 'React', 'React Native', 'Vite', 'Tailwind CSS', 'Angular', 'Ionic', 'Capacitor', 'Android'] },
       { label: 'Back-end', items: ['Go', 'Laravel', 'Node.js', 'JSP'] },
       { label: 'Data', items: ['PostgreSQL', 'MySQL', 'Firebase', 'Firestore'] },
       { label: 'Infra & CI', items: ['GCP', 'Docker', 'GitHub Actions'] },
