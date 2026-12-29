@@ -1,8 +1,7 @@
 {
-  "generatedAt": "2026-12-28T16:38:02.023Z",
-  "total": 65,
+  "generatedAt": "2026-12-29T19:08:35.671Z",
+  "total": 67,
   "perDay": [
-    0,
     0,
     0,
     0,
@@ -30,8 +29,8 @@
     0,
     0,
     0,
-    0,
     1,
+    0,
     0,
     0,
     0,
@@ -86,14 +85,22 @@
     2,
     0,
     0,
+    2,
+    6,
     0,
-    8,
     0,
     0,
-    0,
+    2,
     1
   ],
   "commits": [
+    {
+      "repo": "portfolio",
+      "sha": "b4955a8",
+      "message": "feat: inclui Capacitor na stack, em português e inglês",
+      "date": "2026-12-29T19:08:22Z",
+      "url": "https://github.com/pedrolucas201/portfolio/commit/b4955a8f663e333e320777d98ce854662870c91a"
+    },
     {
       "repo": "portfolio",
       "sha": "060f1e5",
@@ -128,13 +135,6 @@
       "message": "fix: aba que fechava ao tocar na borda e voltar que não abria o Início",
       "date": "2026-12-24T05:36:06Z",
       "url": "https://github.com/pedrolucas201/portfolio/commit/49f93dcb9cd1d887ac30505520e2bb0054e095c6"
-    },
-    {
-      "repo": "portfolio",
-      "sha": "afcba2b",
-      "message": "feat: diagramas de arquitetura do gás e do portfólio (blocos genéricos com fonte no código); nó do diagrama não encolhe na borda",
-      "date": "2026-12-09T02:09:29Z",
-      "url": "https://github.com/pedrolucas201/portfolio/commit/afcba2bec4e7206dd2ecc9323806792d3f6e4f70"
     }
   ],
   "repos": {
@@ -188,7 +188,7 @@
     },
     "invo": {
       "private": true,
-      "total": 1494,
+      "total": 1373,
       "capped": false,
       "lastDate": "2026-12-28T16:04:19Z",
       "recent": [
@@ -205,10 +205,15 @@
     },
     "portfolio": {
       "private": false,
-      "total": 60,
+      "total": 62,
       "capped": false,
-      "lastDate": "2026-12-28T16:37:48Z",
+      "lastDate": "2026-12-29T19:08:22Z",
       "recent": [
+        {
+          "date": "2026-12-29T19:08:22Z",
+          "message": "feat: inclui Capacitor na stack, em português e inglês",
+          "url": "https://github.com/pedrolucas201/portfolio/commit/b4955a8f663e333e320777d98ce854662870c91a"
+        },
         {
           "date": "2026-12-28T16:37:48Z",
           "message": "fix: descreve melhor o ConectaSUAS, em português e inglês",
@@ -218,45 +223,40 @@
           "date": "2026-12-24T06:08:52Z",
           "message": "fix: contato, cartões e diagramas alinhados no celular",
           "url": "https://github.com/pedrolucas201/portfolio/commit/43bee1aa5cb51947e448b818c98c486ae6a734a2"
-        },
-        {
-          "date": "2026-12-24T05:36:06Z",
-          "message": "feat: status medido pelo vigia, fotos dos sites e WhatsApp na primeira tela",
-          "url": "https://github.com/pedrolucas201/portfolio/commit/d7a4ef7f1b995e311652fedaa51991e46feac545"
         }
       ]
     },
     "lacarne": {
       "private": true,
-      "total": 343,
+      "total": 334,
       "capped": false,
-      "lastDate": "2026-12-28T02:09:06Z",
+      "lastDate": "2026-12-28T21:16:40Z",
       "recent": [
         {
+          "date": "2026-12-28T21:16:40Z"
+        },
+        {
+          "date": "2026-12-28T21:10:02Z"
+        },
+        {
           "date": "2026-12-28T02:09:06Z"
-        },
-        {
-          "date": "2026-12-28T01:25:39Z"
-        },
-        {
-          "date": "2026-12-28T01:12:52Z"
         }
       ]
     },
     "galeteria": {
       "private": true,
-      "total": 208,
+      "total": 212,
       "capped": false,
-      "lastDate": "2026-12-27T20:10:32Z",
+      "lastDate": "2026-12-28T21:45:37Z",
       "recent": [
         {
-          "date": "2026-12-27T20:10:32Z"
+          "date": "2026-12-28T21:45:37Z"
         },
         {
-          "date": "2026-12-27T20:10:24Z"
+          "date": "2026-12-28T21:26:11Z"
         },
         {
-          "date": "2026-12-27T19:59:58Z"
+          "date": "2026-12-28T17:39:09Z"
         }
       ]
     },
@@ -278,5 +278,5 @@
       ]
     }
   },
-  "reposAt": "2026-12-28T16:38:02.023Z"
+  "reposAt": "2026-12-29T19:08:35.671Z"
 }
