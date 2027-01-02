@@ -18,6 +18,7 @@ import { StackPage } from './components/StackPage'
 import { TabBar, type Tab } from './components/TabBar'
 import { TopBar } from './components/TopBar'
 import { activity, privateTotal } from './activity'
+import { useMenu } from './hooks/useMenu'
 import { useTabs } from './hooks/useTabs'
 import { whatsapp } from './lib/request'
 import { useMeasures, withMeasures } from './lib/status'
@@ -76,7 +77,7 @@ export default function App() {
   const [lang, setLang] = useState<Lang>(initialLang)
   const [booting, setBooting] = useState(shouldBoot)
   const [firstVisit] = useState(booting)
-  const [palette, setPalette] = useState(false)
+  const { menu, openMenu, closeMenu } = useMenu()
   const [collapsed, setCollapsed] = useState(initialCollapsed)
   const toggleSidebar = () =>
     setCollapsed((v) => {
@@ -122,12 +123,12 @@ export default function App() {
     const onKey = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault()
-        setPalette((p) => !p)
+        ;(menu ? closeMenu : openMenu)()
       }
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [])
+  }, [menu, openMenu, closeMenu])
 
   useEffect(() => {
     if (!toast) return
@@ -135,6 +136,8 @@ export default function App() {
     return () => clearTimeout(t)
   }, [toast])
 
+  // Só depois do "voltar" que fecha o menu: no mesmo instante, ele cancela a abertura do PDF.
+  const openCv = () => window.addEventListener('popstate', () => window.open(c.cv.href, '_self'), { once: true })
   const copyEmail = () => navigator.clipboard?.writeText(EMAIL).then(() => setToast(c.ui.palette.copied))
 
   const tabBar: Tab[] = tabs.map((id) =>
@@ -148,7 +151,7 @@ export default function App() {
     ...[...c.work, ...c.projects].map((s) => ({ id: `svc-${s.id}`, label: s.name, hint: c.ui.statusLabel[s.status], run: () => open(s.id) })),
     { id: 'copy-email', label: c.ui.palette.copyEmail, hint: EMAIL, run: copyEmail },
     { id: 'whatsapp', label: 'WhatsApp', hint: '↗', run: () => window.open(whatsapp(c.ui.cta.hello), '_blank') },
-    { id: 'cv', label: c.ui.palette.download, hint: 'PDF', keywords: KEYWORDS.cv, run: () => window.open(c.cv.href, '_self') },
+    { id: 'cv', label: c.ui.palette.download, hint: 'PDF', keywords: KEYWORDS.cv, run: openCv },
     ...c.contacts.slice(1).map((l) => ({ id: `open-${l.label}`, label: l.label, hint: '↗', run: () => window.open(l.href, '_blank') })),
     { id: 'clean', label: c.ui.clean.button, hint: '◎', run: () => setCleanOn(active) },
     { id: 'lang', label: c.ui.switchLang === 'EN' ? 'English' : 'Português', hint: c.ui.switchLang, run: toggleLang },
@@ -228,12 +231,12 @@ export default function App() {
           openTabs={tabs}
           collapsed={collapsed}
           onToggle={toggleSidebar}
-          onPalette={() => setPalette(true)}
+          onPalette={openMenu}
           onLang={toggleLang}
         />
         <div className="min-w-0 flex-1">
           <div className="sticky top-0 z-30">
-            <TopBar c={c} onPalette={() => setPalette(true)} onLang={toggleLang} clean={clean} onClean={() => setCleanOn(clean ? null : active)} />
+            <TopBar c={c} onPalette={openMenu} onLang={toggleLang} clean={clean} onClean={() => setCleanOn(clean ? null : active)} />
             <TabBar tabs={tabBar} active={active} onSelect={open} onClose={close} closeLabel={c.ui.service.close} ariaLabel={c.ui.nav.tabs} />
           </div>
           <main
@@ -245,9 +248,9 @@ export default function App() {
         </div>
       </div>
 
-      {palette && (
+      {menu && (
         <CommandPalette
-          onClose={() => setPalette(false)}
+          onClose={closeMenu}
           commands={commands}
           placeholder={c.ui.palette.placeholder}
           empty={c.ui.palette.none}

@@ -28,6 +28,14 @@ function openTab(query: string) {
   fireEvent.change(box, { target: { value: query } })
   fireEvent.keyDown(box, { key: 'Enter' })
 }
+// Voltar no histórico é assíncrono, no jsdom como no navegador: espera chegar.
+const volta = (acao: () => void = () => history.back()) =>
+  act(async () => {
+    const chegou = new Promise((r) => window.addEventListener('popstate', r, { once: true }))
+    acao()
+    await chegou
+  })
+const aba = () => document.querySelector('[aria-current=page]')!.id
 afterEach(() => {
   cleanup()
   vi.unstubAllGlobals()
@@ -64,9 +72,7 @@ describe('App', () => {
     const box = screen.getByRole('combobox')
     fireEvent.change(box, { target: { value: 'mail' } })
     expect(screen.getAllByRole('option')).toHaveLength(1)
-    await act(async () => {
-      fireEvent.keyDown(box, { key: 'Enter' })
-    })
+    await volta(() => fireEvent.keyDown(box, { key: 'Enter' }))
     expect(writeText).toHaveBeenCalledWith('devgomesss@gmail.com')
     expect(screen.queryByRole('dialog')).toBeNull()
   })
@@ -119,7 +125,7 @@ describe('App', () => {
     expect(location.hash).toBe('')
   })
 
-  it('menu do celular: o × fecha e devolve o foco; Enter nele não abre o item selecionado', () => {
+  it('menu do celular: o × fecha e devolve o foco; Enter nele não abre o item selecionado', async () => {
     render(<App />)
     const menu = screen.getByRole('button', { name: 'menu' })
     fireEvent.click(menu)
@@ -127,9 +133,57 @@ describe('App', () => {
     const x = screen.getByRole('button', { name: /^(fechar|close)$/ })
     fireEvent.keyDown(x, { key: 'Enter' })
     expect(document.getElementById('tab-dashunlock')).toBeNull()
-    fireEvent.click(x)
+    await volta(() => fireEvent.click(x))
     expect(screen.queryByRole('dialog')).toBeNull()
     expect(document.activeElement).toBe(menu)
+  })
+
+  it.each<[string, () => void]>([
+    ['o voltar do celular', () => history.back()],
+    ['o ×', () => fireEvent.click(screen.getByRole('button', { name: /^(fechar|close)$/ }))],
+    ['Esc', () => fireEvent.keyDown(screen.getByRole('combobox'), { key: 'Escape' })],
+    ['toque fora', () => fireEvent.click(screen.getByRole('dialog').parentElement!)],
+    ['Ctrl+K', () => fireEvent.keyDown(window, { key: 'k', ctrlKey: true })],
+    ['a aba em que já está', () => fireEvent.click(screen.getByRole('option', { name: /^(Projetos|Projects)/ }))],
+  ])('fechar o menu com %s não muda a aba nem deixa passo sobrando no histórico', async (_, fechar) => {
+    render(<App />)
+    openTab('work')
+    openTab('projects')
+    fireEvent.click(screen.getByRole('button', { name: 'menu' }))
+    await volta(fechar)
+    expect(screen.queryByRole('dialog')).toBeNull()
+    expect([aba(), location.hash]).toEqual(['tab-projects', '#projects'])
+    // Aba escolhida no menu: voltar leva pra de antes, com o menu fechado, até o endereço de chegada.
+    await volta()
+    expect([aba(), location.hash, screen.queryByRole('dialog')]).toEqual(['tab-work', '#work', null])
+    await volta()
+    expect([aba(), location.hash, screen.queryByRole('dialog')]).toEqual(['tab-overview', '', null])
+  })
+
+  it('aba escolhida no menu fica aberta: fechar o menu não desfaz a escolha', async () => {
+    render(<App />)
+    openTab('projects')
+    await act(() => new Promise((r) => setTimeout(r, 20)))
+    expect([aba(), location.hash]).toEqual(['tab-projects', '#projects'])
+  })
+
+  it('escolher Início no menu, já no Início, não deixa passo sobrando', async () => {
+    render(<App />)
+    const passos = history.length
+    fireEvent.click(screen.getByRole('button', { name: 'menu' }))
+    await volta(() => fireEvent.keyDown(screen.getByRole('combobox'), { key: 'Enter' }))
+    expect([aba(), location.hash, history.state]).toEqual(['tab-overview', '', null])
+    expect(history.length).toBeLessThanOrEqual(passos + 1)
+  })
+
+  it('currículo pelo menu: o PDF só abre depois que a entrada do menu saiu do histórico', async () => {
+    const abre = vi.fn(() => expect(history.state).toBeNull())
+    vi.stubGlobal('open', abre)
+    render(<App />)
+    fireEvent.click(screen.getByRole('button', { name: 'menu' }))
+    fireEvent.change(screen.getByRole('combobox'), { target: { value: content.en.ui.palette.download } })
+    await volta(() => fireEvent.keyDown(screen.getByRole('combobox'), { key: 'Enter' }))
+    expect(abre).toHaveBeenCalledExactlyOnceWith('/cv-en.pdf', '_self')
   })
 
   it.each(['curriculo', 'cv', 'email', 'whatsapp', 'orçamento'])('busca do menu acha "%s"', (query) => {

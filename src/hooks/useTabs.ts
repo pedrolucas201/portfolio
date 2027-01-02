@@ -22,9 +22,11 @@ export function useTabs(initial: string[], isValid: (id: string) => boolean) {
   const open = useCallback(
     (id: string) => {
       show(id)
-      if (isValid(id) && fromHash() !== id) history.pushState(null, '', `#${id}`)
+      if (!isValid(id) || (fromHash() || initial[0]) === id) return
+      // Aba escolhida no menu ocupa a entrada do menu (useMenu): voltar leva pra aba de antes, não pro menu aberto.
+      history[history.state?.menu ? 'replaceState' : 'pushState'](null, '', `#${id}`)
     },
-    [show, isValid],
+    [show, isValid, initial],
   )
 
   const close = (id: string) => {

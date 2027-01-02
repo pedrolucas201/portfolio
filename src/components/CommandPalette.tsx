@@ -29,8 +29,9 @@ export function CommandPalette({ onClose, commands, placeholder, empty, closeLab
 
   const run = (c?: Command) => {
     if (!c) return
-    onClose()
+    // Antes de fechar: a aba escolhida ocupa a entrada do menu no histórico.
     c.run()
+    onClose()
   }
 
   const move = (step: number) => setIndex((current + step + list.length) % Math.max(1, list.length))
