@@ -1,10 +1,7 @@
 {
-  "generatedAt": "2026-12-29T22:15:46.546Z",
-  "total": 69,
+  "generatedAt": "2027-01-02T02:19:12.030Z",
+  "total": 73,
   "perDay": [
-    0,
-    0,
-    0,
     0,
     0,
     0,
@@ -70,7 +67,6 @@
     0,
     0,
     8,
-    0,
     10,
     0,
     0,
@@ -82,6 +78,7 @@
     0,
     0,
     2,
+    0,
     2,
     0,
     0,
@@ -91,9 +88,33 @@
     0,
     0,
     2,
+    4,
+    0,
+    0,
     3
   ],
   "commits": [
+    {
+      "repo": "portfolio",
+      "sha": "06afd39",
+      "message": "fix: × do menu mais visível e dica da busca que cabe no celular",
+      "date": "2027-01-02T02:00:11Z",
+      "url": "https://github.com/pedrolucas201/portfolio/commit/06afd3916efaa345fa29b5af897ee06b4ed0e7e2"
+    },
+    {
+      "repo": "portfolio",
+      "sha": "17cb88b",
+      "message": "fix: voltar do celular fecha o menu em vez de sair do site",
+      "date": "2027-01-02T01:58:11Z",
+      "url": "https://github.com/pedrolucas201/portfolio/commit/17cb88b8eb0a27a0cdfc3b2aad1d3bdbaebd5cd2"
+    },
+    {
+      "repo": "portfolio",
+      "sha": "73ec642",
+      "message": "fix: menu do celular ganha botão de fechar",
+      "date": "2027-01-02T01:47:08Z",
+      "url": "https://github.com/pedrolucas201/portfolio/commit/73ec6422a140fc89cf2b180c46f3a55912ed60fc"
+    },
     {
       "repo": "portfolio",
       "sha": "b06a9d4",
@@ -114,27 +135,6 @@
       "message": "fix: descreve melhor o ConectaSUAS, em português e inglês",
       "date": "2026-12-28T16:37:48Z",
       "url": "https://github.com/pedrolucas201/portfolio/commit/060f1e5c0603d583c655b51b752168beca2b119f"
-    },
-    {
-      "repo": "portfolio",
-      "sha": "43bee1a",
-      "message": "fix: contato, cartões e diagramas alinhados no celular",
-      "date": "2026-12-24T06:08:52Z",
-      "url": "https://github.com/pedrolucas201/portfolio/commit/43bee1aa5cb51947e448b818c98c486ae6a734a2"
-    },
-    {
-      "repo": "portfolio",
-      "sha": "d7a4ef7",
-      "message": "feat: status medido pelo vigia, fotos dos sites e WhatsApp na primeira tela",
-      "date": "2026-12-24T05:36:06Z",
-      "url": "https://github.com/pedrolucas201/portfolio/commit/d7a4ef7f1b995e311652fedaa51991e46feac545"
-    },
-    {
-      "repo": "portfolio",
-      "sha": "afe4373",
-      "message": "feat: imagem de prévia do link, endereço canônico e cache dos arquivos",
-      "date": "2026-12-24T05:36:06Z",
-      "url": "https://github.com/pedrolucas201/portfolio/commit/afe43730ef95d2f86745f8399c8b74f4a4900f7a"
     }
   ],
   "repos": {
@@ -188,58 +188,58 @@
     },
     "invo": {
       "private": true,
-      "total": 1392,
+      "total": 1427,
       "capped": false,
-      "lastDate": "2026-12-29T20:31:55Z",
+      "lastDate": "2026-12-31T02:12:32Z",
       "recent": [
         {
-          "date": "2026-12-29T20:31:55Z"
+          "date": "2026-12-31T02:12:32Z"
         },
         {
-          "date": "2026-12-29T20:19:54Z"
+          "date": "2026-12-31T01:55:21Z"
         },
         {
-          "date": "2026-12-29T20:19:21Z"
+          "date": "2026-12-30T23:25:13Z"
         }
       ]
     },
     "portfolio": {
       "private": false,
-      "total": 64,
+      "total": 68,
       "capped": false,
-      "lastDate": "2026-12-29T22:15:08Z",
+      "lastDate": "2027-01-02T02:00:11Z",
       "recent": [
         {
-          "date": "2026-12-29T22:15:08Z",
-          "message": "feat: novo endereço, pedrolucasgomes.com.br",
-          "url": "https://github.com/pedrolucas201/portfolio/commit/b06a9d478774eced91065ca662c32a78e212c685"
+          "date": "2027-01-02T02:00:11Z",
+          "message": "fix: × do menu mais visível e dica da busca que cabe no celular",
+          "url": "https://github.com/pedrolucas201/portfolio/commit/06afd3916efaa345fa29b5af897ee06b4ed0e7e2"
         },
         {
-          "date": "2026-12-29T19:08:22Z",
-          "message": "feat: inclui Capacitor na stack, em português e inglês",
-          "url": "https://github.com/pedrolucas201/portfolio/commit/b4955a8f663e333e320777d98ce854662870c91a"
+          "date": "2027-01-02T01:58:11Z",
+          "message": "fix: voltar do celular fecha o menu em vez de sair do site",
+          "url": "https://github.com/pedrolucas201/portfolio/commit/17cb88b8eb0a27a0cdfc3b2aad1d3bdbaebd5cd2"
         },
         {
-          "date": "2026-12-28T16:37:48Z",
-          "message": "fix: descreve melhor o ConectaSUAS, em português e inglês",
-          "url": "https://github.com/pedrolucas201/portfolio/commit/060f1e5c0603d583c655b51b752168beca2b119f"
+          "date": "2027-01-02T01:47:08Z",
+          "message": "fix: menu do celular ganha botão de fechar",
+          "url": "https://github.com/pedrolucas201/portfolio/commit/73ec6422a140fc89cf2b180c46f3a55912ed60fc"
         }
       ]
     },
     "lacarne": {
       "private": true,
-      "total": 332,
+      "total": 244,
       "capped": false,
-      "lastDate": "2026-12-28T21:16:40Z",
+      "lastDate": "2026-12-30T23:18:42Z",
       "recent": [
         {
-          "date": "2026-12-28T21:16:40Z"
+          "date": "2026-12-30T23:18:42Z"
         },
         {
-          "date": "2026-12-28T21:10:02Z"
+          "date": "2026-12-30T23:10:29Z"
         },
         {
-          "date": "2026-12-28T02:09:06Z"
+          "date": "2026-12-30T22:28:23Z"
         }
       ]
     },
@@ -278,5 +278,5 @@
       ]
     }
   },
-  "reposAt": "2026-12-29T22:15:46.546Z"
+  "reposAt": "2027-01-02T02:19:12.030Z"
 }
