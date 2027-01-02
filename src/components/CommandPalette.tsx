@@ -76,7 +76,7 @@ export function CommandPalette({ onClose, commands, placeholder, empty, closeLab
             onClick={onClose}
             // Sem isto, o Enter daqui chega no onKey do diálogo e abre o item selecionado.
             onKeyDown={(e) => e.key === 'Enter' && e.stopPropagation()}
-            className="grid size-11 shrink-0 place-items-center text-xl leading-none text-muted hover:text-fg lg:hidden"
+            className="grid size-11 shrink-0 place-items-center text-xl leading-none text-fg hover:text-accent lg:hidden"
           >
             ×
           </button>

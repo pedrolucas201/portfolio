@@ -261,7 +261,7 @@ export const content: Record<Lang, Content> = {
       activity: { title: 'commits públicos · 90 dias', snapshot: 'retrato de' },
       palette: {
         hint: 'comandos',
-        placeholder: 'Ir para, copiar e-mail, baixar currículo…',
+        placeholder: 'Buscar, baixar currículo…',
         copyEmail: 'Copiar e-mail',
         copied: 'e-mail copiado',
         download: 'Baixar currículo',
@@ -544,7 +544,7 @@ export const content: Record<Lang, Content> = {
       activity: { title: 'public commits · 90 days', snapshot: 'snapshot from' },
       palette: {
         hint: 'commands',
-        placeholder: 'Go to, copy email, download resume…',
+        placeholder: 'Search, download resume…',
         copyEmail: 'Copy email',
         copied: 'email copied',
         download: 'Download resume',
