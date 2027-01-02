@@ -119,6 +119,19 @@ describe('App', () => {
     expect(location.hash).toBe('')
   })
 
+  it('menu do celular: o × fecha e devolve o foco; Enter nele não abre o item selecionado', () => {
+    render(<App />)
+    const menu = screen.getByRole('button', { name: 'menu' })
+    fireEvent.click(menu)
+    fireEvent.change(screen.getByRole('combobox'), { target: { value: 'DashUnlock' } })
+    const x = screen.getByRole('button', { name: /^(fechar|close)$/ })
+    fireEvent.keyDown(x, { key: 'Enter' })
+    expect(document.getElementById('tab-dashunlock')).toBeNull()
+    fireEvent.click(x)
+    expect(screen.queryByRole('dialog')).toBeNull()
+    expect(document.activeElement).toBe(menu)
+  })
+
   it.each(['curriculo', 'cv', 'email', 'whatsapp', 'orçamento'])('busca do menu acha "%s"', (query) => {
     render(<App />)
     fireEvent.keyDown(window, { key: 'k', ctrlKey: true })

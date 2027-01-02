@@ -28,7 +28,15 @@ export function TopBar({ c, onPalette, onLang, clean, onClean }: Props) {
       <button type="button" onClick={onLang} className="ml-auto min-h-8 rounded border border-line px-3 hover:text-fg sm:ml-0 lg:hidden">
         {c.ui.switchLang}
       </button>
-      <button type="button" onClick={onPalette} className="min-h-8 rounded border border-accent/50 px-3 text-accent hover:bg-accent/15 lg:hidden">
+      <button
+        type="button"
+        // O Safari não foca botão tocado: sem isto, fechar o menu não devolve o foco pra cá.
+        onClick={(e) => {
+          e.currentTarget.focus()
+          onPalette()
+        }}
+        className="min-h-8 rounded border border-accent/50 px-3 text-accent hover:bg-accent/15 lg:hidden"
+      >
         {c.ui.top.menu}
       </button>
       <button

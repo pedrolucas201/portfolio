@@ -2,14 +2,14 @@ import { useEffect, useRef, useState } from 'react'
 
 export type Command = { id: string; label: string; hint?: string; keywords?: string; run: () => void }
 
-type Props = { onClose: () => void; commands: Command[]; placeholder: string; empty: string }
+type Props = { onClose: () => void; commands: Command[]; placeholder: string; empty: string; closeLabel: string }
 
 // Paleta Ctrl+K. Também é o menu no celular. Teclado: ↑ ↓ Enter Esc.
 // Montada só quando aberta: cada abertura começa com busca vazia.
 // "curriculo" acha "Currículo" e "email" acha "e-mail".
 const plain = (s: string) => s.normalize('NFD').replace(/[\p{M}-]/gu, '').toLowerCase()
 
-export function CommandPalette({ onClose, commands, placeholder, empty }: Props) {
+export function CommandPalette({ onClose, commands, placeholder, empty, closeLabel }: Props) {
   const [query, setQuery] = useState('')
   const [index, setIndex] = useState(0)
   const input = useRef<HTMLInputElement>(null)
@@ -54,20 +54,32 @@ export function CommandPalette({ onClose, commands, placeholder, empty }: Props)
         onKeyDown={onKey}
         className="w-full max-w-lg animate-rise overflow-hidden rounded-xl border border-line bg-panel shadow-2xl outline-none shadow-black/70"
       >
-        <input
-          ref={input}
-          role="combobox"
-          aria-expanded="true"
-          aria-controls="palette-list"
-          aria-activedescendant={list[current] ? `cmd-${list[current].id}` : undefined}
-          value={query}
-          onChange={(e) => {
-            setQuery(e.target.value)
-            setIndex(0)
-          }}
-          placeholder={placeholder}
-          className="w-full border-b border-line bg-transparent px-4 py-3 font-mono text-base text-ellipsis outline-none lg:text-sm placeholder:text-muted"
-        />
+        <div className="flex items-center border-b border-line">
+          <input
+            ref={input}
+            role="combobox"
+            aria-expanded="true"
+            aria-controls="palette-list"
+            aria-activedescendant={list[current] ? `cmd-${list[current].id}` : undefined}
+            value={query}
+            onChange={(e) => {
+              setQuery(e.target.value)
+              setIndex(0)
+            }}
+            placeholder={placeholder}
+            className="min-w-0 flex-1 bg-transparent px-4 py-3 font-mono text-base text-ellipsis outline-none lg:text-sm placeholder:text-muted"
+          />
+          <button
+            type="button"
+            aria-label={closeLabel}
+            onClick={onClose}
+            // Sem isto, o Enter daqui chega no onKey do diálogo e abre o item selecionado.
+            onKeyDown={(e) => e.key === 'Enter' && e.stopPropagation()}
+            className="grid size-11 shrink-0 place-items-center text-xl leading-none text-muted hover:text-fg lg:hidden"
+          >
+            ×
+          </button>
+        </div>
         <ul id="palette-list" role="listbox" className="max-h-[62vh] overflow-y-auto p-1.5 lg:max-h-80">
           {list.length === 0 && <li className="px-3 py-2 text-sm text-muted">{empty}</li>}
           {list.map((c, i) => (

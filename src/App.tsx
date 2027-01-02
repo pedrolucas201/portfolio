@@ -251,6 +251,7 @@ export default function App() {
           commands={commands}
           placeholder={c.ui.palette.placeholder}
           empty={c.ui.palette.none}
+          closeLabel={c.ui.service.close}
         />
       )}
       {toast && (
